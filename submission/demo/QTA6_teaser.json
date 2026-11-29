@@ -1,0 +1,94 @@
+{
+  "source": "current local production build",
+  "sourceCommit": "dab1df88c865f9259861a960dfb94427205492cb",
+  "missions": 45,
+  "viewport": [
+    1280,
+    720
+  ],
+  "scripted": true,
+  "seededShowcaseSave": true,
+  "originalIntroUnchanged": true,
+  "errors": [],
+  "video": "QTA6_teaser.mp4",
+  "sha256": "ebba1aaf992e306dd1687f110317ed1ca6ba8b4c4aa70ba9acdb2ff2d7080570",
+  "duration_seconds": 57.96,
+  "size_bytes": 4244651,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": "25/1",
+  "captions": "English, burned in and supplied as SRT",
+  "audio": "Project-original menu music, rendered with the existing audio lab; edited music bed, not captured live effects. No narration.",
+  "timeline": [
+    {
+      "name": "intro",
+      "start": 0.0,
+      "end": 14.223,
+      "caption": "GTU QOS GAMES — QTA6: Quantum City"
+    },
+    {
+      "name": "menu",
+      "start": 14.223,
+      "end": 17.224,
+      "caption": "Restore a city through quantum physics."
+    },
+    {
+      "name": "city",
+      "start": 17.224,
+      "end": 21.227,
+      "caption": "6 districts · 45 missions · 8 optional operations"
+    },
+    {
+      "name": "phone",
+      "start": 21.227,
+      "end": 24.229,
+      "caption": "Q-PHONE: your story, contacts and research log"
+    },
+    {
+      "name": "workshop",
+      "start": 24.229,
+      "end": 35.721,
+      "caption": "Circuit Workshop: build and run your quantum circuit."
+    },
+    {
+      "name": "result",
+      "start": 35.721,
+      "end": 38.728,
+      "caption": "Track your goals, results and resource efficiency."
+    },
+    {
+      "name": "science",
+      "start": 38.728,
+      "end": 42.733,
+      "caption": "Explore correlations. Compare quantum decoders."
+    },
+    {
+      "name": "fault",
+      "start": 42.733,
+      "end": 45.868,
+      "caption": "Fault Lab: follow an error through the circuit."
+    },
+    {
+      "name": "crisis",
+      "start": 45.868,
+      "end": 50.872,
+      "caption": "Crisis Mode: manage a shared budget as noise drifts."
+    },
+    {
+      "name": "math",
+      "start": 50.872,
+      "end": 53.875,
+      "caption": "Scientific concepts. Clear assumptions. Real mathematics."
+    },
+    {
+      "name": "play",
+      "start": 53.875,
+      "end": 57.876,
+      "caption": "Play in your browser: emreq3.github.io/QTA6/"
+    }
+  ]
+}

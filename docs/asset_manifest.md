@@ -46,3 +46,9 @@ Third-party licence texts for the bundled components are shipped inside the arch
 | Typeset formulas on the posters | `PosterMath` in `src/art/physicists.tsx` | KaTeX (already a dependency, MIT) renders the LaTeX over the SVG | MIT |
 
 The previous studio intro (emblem, skyline, emergency broadcast, title reveal) and its `StudioEmblem` artwork were **removed**; the opening is now: black screen → studio logo (5 s) → four physicists → menu (`art_direction.md` §5). Reference photographs for likeness were retrieved from Wikimedia Commons (public domain, CC BY 3.0, CC BY 4.0) and **looked at only**; the table, authors and licences are in `portrait_provenance.md`. The music for it is original (`frontend/src/audio/tracks.ts`, track `menu`) and shares no melody with any existing piece, including the *Grand Theft Auto: San Andreas* theme, which was not consulted or reproduced; QTA6 remains independent of Rockstar Games and Take-Two Interactive.
+
+## Current integrated gameplay trailer
+
+`submission/demo/QTA6_teaser.mp4` is an AI-assisted, Playwright-driven capture and ffmpeg edit of the current integrated production build, with English captions. It retains the original studio/scientist intro and uses the project-original menu track rendered by the existing offline audio laboratory. No stock footage, generated replacement artwork, external music or human narration was added. The showcase save unlocks screens in an isolated browser. [Capture metadata and checksums](../submission/demo/QTA6_teaser.json) · [Reproduction notes](../submission/demo/README.md).
+
+The same encoded MP4 is copied into `frontend/public/media/` for the dedicated Pages player; it is not requested by the game entry point. The historical `QTA6_demo.mp4` is retained byte-for-byte and is 127.96 seconds (the older 1:44 descriptions above are superseded by this measured duration).

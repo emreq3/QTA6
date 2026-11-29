@@ -1,6 +1,6 @@
 # Demo script, Quick Demo walkthrough and presentation outline
 
-No video was produced (no screen-recording tool was run). Everything below can be performed live from the production build (`cd frontend && npm run build && npm run preview`, or the hosted site if the owner has enabled Pages). Timings are **estimates for a presenter who knows the game**, not measurements with players; the automated play-through of the Quick Demo takes about 4 s because a script does not think.
+A [current short trailer](../submission/demo/QTA6_teaser.mp4) and an [archival longer recording](../submission/demo/QTA6_demo.mp4) are available. The presenter script below is historical. Everything below can be performed live from the production build (`cd frontend && npm run build && npm run preview`, or the hosted site if the owner has enabled Pages). Timings are **estimates for a presenter who knows the game**, not measurements with players; the automated play-through of the Quick Demo takes about 4 s because a script does not think.
 
 ## A. Three-minute judge demo (spoken)
 

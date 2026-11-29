@@ -7,10 +7,11 @@ One coherent package for the QuantumGrad Qiskit Fall Fest 2026 entry (Beyond tra
 | [`SUBMIT_THIS.md`](SUBMIT_THIS.md) | exact form answers, link decision, owner actions |
 | [`project_writeup.md`](project_writeup.md) / [`.pdf`](project_writeup.pdf) / [`.tex`](project_writeup.tex) | the short write-up (the `.tex` is pandoc-generated and not compiled) |
 | [`presentation/`](presentation) | seven-slide deck (`.pptx` and a PDF export), built from the real screenshots and benchmark data |
-| [`demo/QTA6_demo.mp4`](demo/QTA6_demo.mp4) | scripted, silent, caption-annotated recording of the production build (1 min 44 s) |
+| [`demo/QTA6_teaser.mp4`](demo/QTA6_teaser.mp4) | current short trailer: English captions, original game music, real production footage; [watch online](https://emreq3.github.io/QTA6/video.html) |
+| [`demo/QTA6_demo.mp4`](demo/QTA6_demo.mp4) | archival scripted, silent recording, also present on mnoxu-features (2 min 8 s; older UI) |
 | [`release/`](release) | `QTA6-v1.0-static.zip` (the playable game, no install) and its SHA-256 |
 | [`screenshots/`](screenshots), [`figures/`](figures) | the images used by the write-up (the full set is in `../docs/screenshots/current/`) |
-| [`release_manifest.json`](release_manifest.json) | every file above with size and SHA-256, and the commit it was verified at |
+| [`release_manifest.json`](release_manifest.json) | historical package inventory and verification commit; current trailer checksums are in `demo/QTA6_teaser.json` |
 
 The runnable notebook is [`../notebooks/qta6_scientific_demo.ipynb`](../notebooks/qta6_scientific_demo.ipynb). Rebuild commands: `python scripts/build_writeup.py`, `python scripts/build_presentation.py`, `node frontend/e2e/record_demo.cjs`, `python scripts/make_release.py`, `python scripts/make_notebook.py --execute`, `python scripts/make_manifest.py`.
 
@@ -35,4 +36,4 @@ The four members are credited collectively; no undocumented individual role allo
 
 An AI coding assistant contributed substantially to software implementation, procedural SVG artwork, Web Audio sound synthesis, debugging, documentation, test automation, and execution of numerical and browser-based validation. The team provided the game concept, creative direction, narrative and mission goals, UI/UX decisions, technical requirements, and project management. AI-assisted checks support reproducibility but do not constitute independent scientific peer review or establish educational effectiveness. No quantum-hardware execution is reported. Detailed attribution, evidence limits, and the historical assistance record are documented in [AI Assistance](../docs/ai_assistance.md).
 
-The release ZIP and demo recording remain historical artifacts. The report and presentation are refreshed for this documentation revision; the release ZIP is not silently replaced.
+The release ZIP and original `QTA6_demo.mp4` remain historical artifacts. The separate `QTA6_teaser.mp4` shows the current integrated build. The report and presentation are refreshed for this documentation revision; the release ZIP is not silently replaced.

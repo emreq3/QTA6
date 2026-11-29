@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "width": 1280,
+      "overflow": 0,
+      "duration": 57.96,
+      "playing": true,
+      "error": null,
+      "videoWidth": 1280,
+      "videoHeight": 720
+    },
+    {
+      "width": 360,
+      "overflow": 0,
+      "duration": 57.96,
+      "playing": true,
+      "error": null,
+      "videoWidth": 1280,
+      "videoHeight": 720
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

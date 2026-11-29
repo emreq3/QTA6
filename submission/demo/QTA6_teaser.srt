@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:14,223
+GTU QOS GAMES — QTA6: Quantum City
+
+2
+00:00:14,223 --> 00:00:17,224
+Restore a city through quantum physics.
+
+3
+00:00:17,224 --> 00:00:21,227
+6 districts · 45 missions · 8 optional operations
+
+4
+00:00:21,227 --> 00:00:24,229
+Q-PHONE: your story, contacts and research log
+
+5
+00:00:24,229 --> 00:00:35,721
+Circuit Workshop: build and run your quantum circuit.
+
+6
+00:00:35,721 --> 00:00:38,728
+Track your goals, results and resource efficiency.
+
+7
+00:00:38,728 --> 00:00:42,733
+Explore correlations. Compare quantum decoders.
+
+8
+00:00:42,733 --> 00:00:45,868
+Fault Lab: follow an error through the circuit.
+
+9
+00:00:45,868 --> 00:00:50,872
+Crisis Mode: manage a shared budget as noise drifts.
+
+10
+00:00:50,872 --> 00:00:53,875
+Scientific concepts. Clear assumptions. Real mathematics.
+
+11
+00:00:53,875 --> 00:00:57,876
+Play in your browser: emreq3.github.io/QTA6/

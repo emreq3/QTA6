@@ -29,6 +29,13 @@ Both PNG and SVG QR codes are decoded back to the exact game/demo URLs during do
 
 ## Gameplay Preview
 
+**[▶ Watch the one-minute gameplay trailer](https://emreq3.github.io/QTA6/video.html)** — English captions, original game music and real footage of the current 45-mission build.
+
+[![QTA6: Quantum City gameplay trailer](frontend/public/media/QTA6_teaser.webp)](https://emreq3.github.io/QTA6/video.html)
+
+[Download MP4](submission/demo/QTA6_teaser.mp4) · [English captions](submission/demo/QTA6_teaser.srt) · [Capture and editing notes](submission/demo/README.md) · [Archival branch demo (2:08)](submission/demo/QTA6_demo.mp4)
+
+
 The following are **real captures of the current local production build**, not mock-ups or screenshots claimed to be from the live site. [Capture manifest](docs/screenshots/current/manifest.json).
 
 | Screen | Current production capture |
