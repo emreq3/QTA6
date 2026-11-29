@@ -10,7 +10,7 @@ const { drivers, loadCampaign, cheapestWin } = require("./drivers.cjs");
   const data = loadCampaign();
   const M = (id) => data.missions.find((m) => m.id === id);
   const save = (ids) => ({ schema: "qta6.save/2", failures: {}, difficulty: "beginner", tutorial_done: true, completed: Object.fromEntries(ids.map((id) => [id, { best_score: 60 + (id.charCodeAt(0) % 30), attempts: 1 }])) });
-  const ids = data.missions.filter((m) => m.role !== "side_operation").map((m) => m.id); // the 29 story missions in unlock order (side operations are optional)
+  const ids = data.missions.filter((m) => m.role !== "side_operation").map((m) => m.id); // story missions in source unlock order (side operations are optional)
   const browser = await browsers.launch();
   const issues = [];
   const mk = async (w, h, scale, seed, skipIntro = true) => {
@@ -105,7 +105,7 @@ const { drivers, loadCampaign, cheapestWin } = require("./drivers.cjs");
   await shot(p, "09_circuit_harbor_optimization", true); await p.context().close();
 
   // 10: Nexus Downtown final mission: stage 3 planner and outcome
-  p = await mk(1280, 800, 2, save(ids.slice(0, 28)));
+  p = await mk(1280, 800, 2, save(ids.filter((id) => id !== "N1")));
   await openMission(p, "N1");
   await shot(p, "10a_nexus_central_briefing");
   await drivers.integrated(p, M("N1"), { beforeExecute: async () => { await shot(p, "10b_nexus_central_review", true); }, afterExecute: async () => { await p.waitForTimeout(900); await shot(p, "10_nexus_central_final", true); } });
@@ -123,7 +123,7 @@ const { drivers, loadCampaign, cheapestWin } = require("./drivers.cjs");
   await openMission(p, "C3"); await shot(p, "14c_mobile_decoder", true); await p.context().close();
 
   // 15: campaign completion (finish N1 through the UI, then the completion screen)
-  p = await mk(1280, 800, 2, save(ids.slice(0, 28)));
+  p = await mk(1280, 800, 2, save(ids.filter((id) => id !== "N1")));
   await openMission(p, "N1");
   await drivers.integrated(p, M("N1"), {});
   await p.getByRole("button", { name: "Finish campaign" }).click(); await p.waitForTimeout(700); await shot(p, "15_campaign_completion");

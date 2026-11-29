@@ -1,0 +1,46 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('button[data-mission="N1"]:visible').first()[22m
+[2m    - locator resolved to <button data-mission="N1" aria-disabled="true" class="mission-btn   locked">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    55 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at pick (/workspace/QTA6/frontend/e2e/a11y.cjs:36:19)
+    at async go (/workspace/QTA6/frontend/e2e/a11y.cjs:38:123)
+    at async /workspace/QTA6/frontend/e2e/a11y.cjs:52:5 {
+  log: [
+    `  - waiting for locator('button[data-mission="N1"]:visible').first()`,
+    '    - locator resolved to <button data-mission="N1" aria-disabled="true" class="mission-btn   locked">…</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    55 × waiting for element to be visible, enabled and stable',
+    '       - element is not enabled',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

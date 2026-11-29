@@ -1,0 +1,17 @@
+ok   facilitator link: http://127.0.0.1:4173/?lesson=C5&variant=3&sample=2
+ok   fresh browser: no opening sequence in front of the lesson
+ok   fresh browser: briefing marked as a lesson
+ok   fresh browser: opens on syndrome 2
+ok   browser with a campaign save: no opening sequence in front of the lesson
+ok   browser with a campaign save: briefing marked as a lesson
+ok   browser with a campaign save: opens on syndrome 2
+ok   fresh browser: alarms 1,3 = variant 3's syndrome 1,3
+ok   both players start on the same syndrome (1,3)
+ok   the variant's syndrome differs from the original scenario's (0,1), so the variant really was loaded
+ok   fresh browser tried the trap correction: alarms cleared, logical qubit lost
+ok   second player tried the other correction: logical qubit saved
+ok   campaign save unchanged by the lesson
+ok   fresh browser: nothing written to a campaign
+ok   lesson progress kept in the tab session (sessionStorage)
+ok   no page errors
+{"lesson_link":"pass","failures":[]}

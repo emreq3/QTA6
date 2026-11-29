@@ -62,6 +62,14 @@ export const OPERATIONS: Record<string, Operation> = {
   O5: O("HARDWARE SHORTAGE", "Protect the core on only five physical qubits: choose the one sentinel that fits and see what the shortage costs.", "A storm took half of the harbor's processors. The core needs protection, but there is room for one sentinel."),
   O7: O("EFFICIENT FACTORY", "Meet the production spec on fidelity and acceptance with the least overhead in sentinels and gates.", "The factory sells protected circuits. Every spare qubit and gate comes out of the margin."),
   N1: O("QUANTUM MELTDOWN", "Detect, mitigate and correct across three failing systems, spending one shared budget in a single run, and verify each target.", "NEXUS-1 is failing in three ways at once. Diagnose, protect, mitigate, correct and check the processor before it is too late."),
+  A8: O("CIRCUIT WORKSHOP", "Bring the Ocean District's entanglement source back online: prepare all four Bell states, each within its gate limit.", "The district's entanglement source is dark. Rebuild it gate by gate: a superposition first, then let it control a flip."),
+  A9: O("ECHO CHAMBER", "Keep the memory qubit coherent long enough for the next computation, choosing the refocusing protocol and the hold time.", "A slow, random frequency offset winds the qubit's phase away. Echo pulses wind it back, but every pulse is a gate with its own error."),
+  M7: O("COHERENT BUILD-UP", "Stop the control line's tiny over-rotations from piling up: decide on twirling and run the circuit deep enough.", "Every gate over-rotates by the same tiny angle. One layer looks harmless; thirty do not."),
+  M8: O("PEC BUDGET", "Cancel the sensor circuit's noise exactly with probabilistic error cancellation, if the shot budget can pay for it.", "A ten-layer sensor circuit has lost almost half its signal. The cure is unbiased, but its variance grows with every noisy layer."),
+  C9: O("DECODER DUEL", "Install the memory controller's decoder: accurate enough to meet the failure target, cheap enough to run every round.", "Matching finds the best correction; union-find is almost linear-time. Pick a decoder and a distance."),
+  C10: O("AMBIGUOUS SYNDROME", "Decide an ambiguous syndrome by the most likely class of errors, not by the single lightest error.", "Two corrections silence the same alarms. One is a single lighter error; the other stands for a crowd of slightly heavier ones."),
+  C11: O("CORRELATIONS MATTER", "Buy the noise knowledge that lets the decoder use correlations, and meet the failure target inside the qubit budget.", "A Y error flips both kinds of checks. Treat its two halves as strangers, or pay for a model that knows they travel together."),
+  C12: O("TWIN ERRORS", "Find the memory chip whose neighbouring qubits fail together and give it a decoder that knows.", "Two chips with the same error rate on every qubit. On one of them a neighbouring pair flips together: the alarm logs give it away."),
 };
 
 /** The kind of mini-game a mission is, by what the player actually does in it. */
@@ -76,6 +84,8 @@ export function miniGame(m: Json): { name: string; verb: string } {
     case "drift": return { name: "Decoherence Control Room", verb: "re-tune for the drifted noise" };
     case "optimization": case "joint": return { name: "Resource Command", verb: "plan under qubit, shot and credit limits" };
     case "puzzle": return { name: "Quantum Circuit Puzzle", verb: "build the circuit, reach the target state" };
+    case "circuit": return { name: "Quantum Circuit Puzzle", verb: "wire the gates, prepare the Bell state" };
+    case "choice": return m.id === "A9" ? { name: "Decoherence Control Room", verb: "choose the protocol and the hold time" } : { name: "Strategy Lab", verb: "choose the method, read its limits" };
     case "triage": return { name: "Error Hunter", verb: "sort the alarm's suspects: real or phantom" };
     case "portfolio": return m.pillar === "mitigation" ? { name: "Error Mitigation Challenge", verb: "choose methods and shots for several systems" } : { name: "Resource Command", verb: "plan several systems under one budget" };
     case "integrated": return { name: "Final Boss: Quantum Meltdown", verb: "diagnose, detect, mitigate, correct, verify" };

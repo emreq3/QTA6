@@ -3,7 +3,7 @@
  "version": "155.0",
  "totals": {
   "screens": 66,
-  "katex": 336,
+  "katex": 339,
   "errors": 0,
   "raw": 0,
   "overflow": 0,
@@ -53,8 +53,8 @@
   {
    "viewport": "desktop",
    "label": "A2: result",
-   "katex": 3,
-   "mathml": 3,
+   "katex": 4,
+   "mathml": 4,
    "errors": 0,
    "rawHits": [],
    "htmlHidden": true,
@@ -317,8 +317,8 @@
   {
    "viewport": "phone",
    "label": "A2: result",
-   "katex": 3,
-   "mathml": 3,
+   "katex": 4,
+   "mathml": 4,
    "errors": 0,
    "rawHits": [],
    "htmlHidden": true,
@@ -581,8 +581,8 @@
   {
    "viewport": "phone-large-text",
    "label": "A2: result",
-   "katex": 3,
-   "mathml": 3,
+   "katex": 4,
+   "mathml": 4,
    "errors": 0,
    "rawHits": [],
    "htmlHidden": true,

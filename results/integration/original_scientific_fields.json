@@ -1,0 +1,9 @@
+{
+  "checked_original_missions": 37,
+  "compared_selected_scientific_fields": 766,
+  "roundoff_scale_differences": 125,
+  "max_scalar_absolute_difference": 5.329070518200751e-15,
+  "relative_and_absolute_tolerance": 1e-12,
+  "meaningful_differences": [],
+  "scope": "Matching original mission/action IDs and selected physical outcome fields. New grading, descriptions and mission metadata deliberately differ."
+}

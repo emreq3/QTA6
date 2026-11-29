@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "../art";
+import { emptyBlind, type BlindState } from "../blindDiagnosis";
 import { ENDINGS, N1_STAGES } from "../content/narrative";
 import type { Json } from "../engine";
 import { useSettings } from "../settings";
 import { useGame } from "../store";
+import { BlindDiagnosis } from "./BlindDiagnosis";
 import { BarList } from "./charts";
 import { CircuitView } from "./CircuitView";
 import { ConfirmDialog, Details, Metric, Panel, ProvenanceBadge, ResultPanel, f3 } from "./common";
@@ -17,9 +19,20 @@ const STRATEGY_TEXT: Record<string, string> = {
   zne_rich3_adaptive: "Noise scales 1, 3, 5 with Richardson extrapolation and adaptive shot allocation (5 % pilot).",
 };
 
+const stage0Blind = (mode: "standard" | "blind", s: BlindState) => mode === "blind" && !s.decided;
+
 export function FinalMission() {
-  const { mission, run, last, state, wallet, lastSpend } = useGame();
+  const { mission, run, last, state, wallet, lastSpend, startSample, progress } = useGame();
   const ui = mission!.ui as Json;
+  // Blind Diagnosis (optional, chosen at the start): one of three verified incidents; a lesson link picks it, otherwise each attempt moves on
+  const blind = ui.blind as Json | undefined;
+  const cases: Json[] = blind?.cases ?? [];
+  const attempts = (progress.completed[mission!.id]?.attempts ?? 0) + (progress.failures[mission!.id] ?? 0);
+  const blindCase = cases.length ? cases[(startSample ?? attempts) % cases.length] : null;
+  const refCase = blindCase ? (mission!.reference.blind_cases as Json[]).find((r) => r.id === blindCase.id) : null;
+  const [startMode, setStartMode] = useState<"standard" | "blind">(() => (blind && startSample !== null ? "blind" : "standard"));
+  const [bs, setBs] = useState<BlindState>(emptyBlind);
+  const blindPending = stage0Blind(startMode, bs);
   const dkeys = useMemo(() => Object.keys(ui.detection_options).sort((a, b) => ui.detection_options[a].ancillas - ui.detection_options[b].ancillas || a.localeCompare(b, undefined, { numeric: true })), [ui]);
   const [stage, setStage] = useState(0);
   const [confirmRun, setConfirmRun] = useState(false);
@@ -45,16 +58,43 @@ export function FinalMission() {
         {N1_STAGES.map((s, i) => <li key={s.id} className={i === stage ? "now" : i < stage ? "done" : ""} aria-current={i === stage ? "step" : undefined}>{s.title}</li>)}
       </ol>
       <Panel title={`Stage ${stage + 1} — ${N1_STAGES[stage].title}`} accent="purple">
-        {N1_STAGES[stage].text && <p>{N1_STAGES[stage].text}</p>}
+        {N1_STAGES[stage].text && <p>{stage === 0 && startMode === "blind" ? "An incident report has come in, and nobody knows yet which subsystem is failing. Read the symptoms, take at most two measurements, decide the dominant fault, then plan the protection." : N1_STAGES[stage].text}</p>}
 
-        {stage === 0 && (
+        {stage === 0 && blind && blindCase && (
+          <fieldset className="choice-dim">
+            <legend>How do you start?</legend>
+            <div role="radiogroup" aria-label="Start mode" className="row">
+              <label className="radio"><input type="radio" name="n1-start" checked={startMode === "standard"} disabled={bs.measured.length > 0} onChange={() => setStartMode("standard")} /> Standard briefing (the diagnosis is given)</label>
+              <label className="radio"><input type="radio" name="n1-start" checked={startMode === "blind"} disabled={bs.measured.length > 0} onChange={() => setStartMode("blind")} /> Blind Diagnosis (find the fault yourself)</label>
+            </div>
+          </fieldset>
+        )}
+
+        {stage === 0 && startMode === "blind" && blindCase && refCase && (
+          <BlindDiagnosis blind={blind} c={blindCase} refCase={refCase} s={bs} setS={setBs} />
+        )}
+
+        {stage === 0 && startMode === "standard" && (
           <>
             <div className="metrics">
               <Metric label="shared shot budget" value={ui.caps.shots} /><Metric label="physical qubit cap" value={ui.caps.qubits} /><Metric label="quantum credits (fictional)" value={mission!.resources.credits} /><Metric label="ancilla cap (detection)" value={ui.caps.ancillas} />
             </div>
+            <h4>Diagnosis: every subsystem fails without protection</h4>
+            <ul className="conds diagnosis">
+              {(() => {
+                const cfg = mission!.config_public as Json, un = ui.detection_options["0|none"], small = ui.correction_rows[String(Math.min(...ui.distances))];
+                return [
+                  [`Core circuit: unprotected fidelity ${un ? un.fidelity.toFixed(3) : "n/a"}, target ${cfg.detection.min_fidelity}`, un && un.fidelity >= cfg.detection.min_fidelity],
+                  [`Sensor lab: without mitigation the error stays at 1.00x its own MSE, target ${cfg.mitigation.target_ratio}x`, false],
+                  [`Logical memory: the smallest code (d = ${small?.d}) fails with up to ${small ? (100 * small.wilson95[1]).toFixed(2) : "n/a"} %, target ${(100 * cfg.correction.target_pl).toFixed(1)} %`, small && small.wilson95[1] <= cfg.correction.target_pl],
+                ].map(([t, ok]) => <li key={String(t)} className={ok ? "ok" : "bad"}><Icon name={ok ? "check" : "cross"} label={ok ? "within target" : "failing"} /> <span>{t}</span></li>);
+              })()}
+            </ul>
+            <p className="muted small">These are the engine's own numbers for the unprotected systems (exact density matrix, repeated trials, Stim + PyMatching), not a scripted alarm.</p>
             <h4>Subsystem 1 hardware: the core circuit</h4>
             <CircuitView gates={ui.payload_gates} nData={ui.n} />
             <p className="muted small">{dkeys.length} sentinel layouts, {ui.mitigation_options.length} mitigation strategies × {ui.mitigation_totals.length} shot allocations and {ui.distances.length} code distances make {Object.keys(mission!.outcomes).length} plans. Each was simulated ahead of time, so the result you get is the real outcome of the plan you choose.</p>
+            <p className="muted small">What N1 is: three separate scientific tasks (a detection circuit, a measurement lab, a logical memory) judged on their own metrics and coupled only by the shared budget. It is not one circuit protected by detection, then mitigation, then correction: stacking the three on the same circuit is a research extension that has not been designed or validated here.</p>
           </>
         )}
 
@@ -135,7 +175,7 @@ export function FinalMission() {
               <div className="metrics">
                 <Metric label="detection: raw shots" value={out.detection.raw_shots} />
                 <Metric label="qubits / shots / credits" value={`${out.totals.qubits} / ${out.totals.shots} / ${out.totals.credits.toFixed(1)}`} />
-                <Metric label="plan score (pedagogical, separate from the three outcomes)" value={f3(out.score, 1)} hint="game-design weights, not a physical quantity" />
+                <Metric label="plan score (0 unless every goal is met; then 60-100 by efficiency)" value={f3(out.score, 1)} hint="game-design weights, not a physical quantity" />
               </div>
               <ProvenanceBadge kind="monte_carlo" />
             </Details>
@@ -145,7 +185,7 @@ export function FinalMission() {
 
         <div className="row" style={{ justifyContent: "space-between" }}>
           {!showResult ? <button onClick={back} disabled={stage === 0 || state !== "strategy_configuration"}>← Back</button> : <span />}
-          {stage < 5 && <button className="primary" onClick={next}>Continue →</button>}
+          {stage < 5 && <button className="primary" onClick={next} disabled={stage === 0 && blindPending} title={stage === 0 && blindPending ? "Decide the diagnosis first" : undefined}>Continue →</button>}
         </div>
       </Panel>
       {showResult && out && <ResultPanel outcome={out} />}

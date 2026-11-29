@@ -1,0 +1,22 @@
+
+> qta6-frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/QTA6/frontend
+
+
+ Test Files  32 passed (32)
+      Tests  354 passed (354)
+   Start at  15:18:49
+   Duration  39.38s (tests 49%, environment 38%, setup 5%, import 5%, transform 3%)
+
+Environment  jsdom was created 32 times · 41.57s total, 38% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

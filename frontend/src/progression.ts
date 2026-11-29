@@ -25,7 +25,7 @@ export interface Performance {
 /** How many executed runs the third star allows for this mission. */
 export function solvingLimit(mission: Json): number {
   const required = (mission?.ui?.instances ?? []).filter((i: Json) => i.required !== false).length;
-  return (mission?.kind === "decoding" || mission?.kind === "repetition" || mission?.kind === "puzzle") && required > 0 ? required + 1 : SOLVING_RUNS;
+  return (mission?.kind === "decoding" || mission?.kind === "repetition" || mission?.kind === "puzzle" || mission?.kind === "circuit") && required > 0 ? required + 1 : SOLVING_RUNS;
 }
 
 export function evaluatePerformance(mission: Json, last: Json | null, wallet: Wallet | null, runs: number, success: boolean): Performance {

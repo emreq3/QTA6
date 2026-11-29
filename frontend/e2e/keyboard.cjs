@@ -8,7 +8,7 @@ const { loadCampaign } = require("./drivers.cjs");
   const base = process.argv[2] || "http://127.0.0.1:4173/";
   const outJson = process.argv[3] || "../results/e2e/keyboard_test.json";
   const data = loadCampaign();
-  const ids = data.missions.filter((m) => m.role !== "side_operation").map((m) => m.id); // the 29 story missions in unlock order (side operations are optional)
+  const ids = data.missions.filter((m) => m.role !== "side_operation").map((m) => m.id); // story missions in source unlock order (side operations are optional)
   const browser = await browsers.launch();
   const results = [];
   const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); console.log(ok ? "PASS" : "FAIL", name, detail); };
@@ -60,7 +60,7 @@ const { loadCampaign } = require("./drivers.cjs");
 
   // 2. surface-code correction with the keyboard (focus lattice error targets, toggle with Enter / Space, undo with Ctrl+Z)
   try {
-    const save = { schema: "qta6.save/2", failures: {}, difficulty: "beginner", tutorial_done: true, completed: Object.fromEntries(ids.slice(0, 18).map((id) => [id, { best_score: 70, attempts: 1 }])) };
+    const save = { schema: "qta6.save/2", failures: {}, difficulty: "beginner", tutorial_done: true, completed: Object.fromEntries(ids.filter((id) => !id.startsWith("C") && !["O1", "O2", "O3", "O4", "N1"].includes(id) || ["C1", "C2"].includes(id)).map((id) => [id, { best_score: 70, attempts: 0 }])) };
     const page = await newPage(save);
     await tabTo(page, (i) => /^City Map$/.test(i.name)); await page.keyboard.press("Enter");
     await tabTo(page, (i) => /^Crystal Heights/.test(i.name)); await page.keyboard.press("Enter");

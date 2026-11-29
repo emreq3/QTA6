@@ -1,0 +1,309 @@
+{
+  "checks": [
+    {
+      "name": "crisis winning solver plan through actual UI",
+      "ok": true
+    },
+    {
+      "name": "crisis leaves campaign save intact",
+      "ok": true
+    },
+    {
+      "name": "fault lab interactive trace",
+      "ok": true
+    }
+  ],
+  "rows": [
+    {
+      "label": "crisis entry",
+      "width": 640,
+      "height": 360,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis entry",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis entry",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis entry",
+      "width": 2560,
+      "height": 1440,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis entry",
+      "width": 3840,
+      "height": 2160,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis entry",
+      "width": 360,
+      "height": 800,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 1",
+      "width": 640,
+      "height": 360,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 1",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 1",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 1",
+      "width": 2560,
+      "height": 1440,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 1",
+      "width": 3840,
+      "height": 2160,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 1",
+      "width": 360,
+      "height": 800,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 2",
+      "width": 640,
+      "height": 360,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 2",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 2",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 2",
+      "width": 2560,
+      "height": 1440,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 2",
+      "width": 3840,
+      "height": 2160,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 2",
+      "width": 360,
+      "height": 800,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 3",
+      "width": 640,
+      "height": 360,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 3",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 3",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 3",
+      "width": 2560,
+      "height": 1440,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 3",
+      "width": 3840,
+      "height": 2160,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 3",
+      "width": 360,
+      "height": 800,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 4",
+      "width": 640,
+      "height": 360,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 4",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 4",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 4",
+      "width": 2560,
+      "height": 1440,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 4",
+      "width": 3840,
+      "height": 2160,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "crisis round 4",
+      "width": 360,
+      "height": 800,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "fault propagation",
+      "width": 640,
+      "height": 360,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "fault propagation",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "fault propagation",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "fault propagation",
+      "width": 2560,
+      "height": 1440,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "fault propagation",
+      "width": 3840,
+      "height": 2160,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    },
+    {
+      "label": "fault propagation",
+      "width": 360,
+      "height": 800,
+      "overflow": 0,
+      "raw": [],
+      "metric": []
+    }
+  ],
+  "bad": [],
+  "errors": [],
+  "ok": true
+}

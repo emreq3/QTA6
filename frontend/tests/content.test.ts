@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(resolve(process.cwd(), "public/data/campaig
 
 describe("narrative content", () => {
   it("every one of the 37 missions has a scenario, briefing, hint, success and failure line from a known speaker", () => {
-    expect(data.missions).toHaveLength(37); // the 29 story missions and eight optional Phase VI side operations (A5, A7, D7, D12, M11, M12, O5, O7)
+    expect(data.missions).toHaveLength(45); // the 37 story missions and eight optional Phase VI side operations (A5, A7, D7, D12, M11, M12, O5, O7)
     for (const m of data.missions) {
       const n = MISSION_NARRATIVE[m.id];
       expect(n, `narrative for ${m.id}`).toBeTruthy();

@@ -57,7 +57,7 @@ def test_the_two_phase6_missions_are_in_the_data_and_the_originals_are_untouched
     ids = [m["id"] for m in DATA["missions"]]
     assert [i for i in ids if i in ("A5", "A7")] == ["A5", "A7"]
     assert ids[:6] == ["A1", "A2", "A3", "A4", "A5", "A7"]
-    assert len(ids) == 37 and len(set(ids)) == 37
+    assert len(ids) == 45 and len(set(ids)) == 45
     for m in PUZZLES:
         assert m["role"] == "side_operation"  # nothing in the original unlock tree depends on them
         assert not any(m["id"] in o["unlock_requires"] for o in DATA["missions"])

@@ -1,0 +1,5 @@
+new feature audit false bad [] errors [
+  'TimeoutError: locator.click: Timeout 30000ms exceeded.\n' +
+    'Call log:\n' +
+    "\x1B[2m  - waiting for getByRole('button', { name: 'Crisis Mode', exact: true })\x1B[22m\n"
+]

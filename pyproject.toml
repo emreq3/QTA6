@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qta6"
-version = "0.1.0"
+version = "1.0.0"
 description = "QTA6: a simulation-backed strategy game about quantum error detection, mitigation and correction"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"

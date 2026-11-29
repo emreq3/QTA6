@@ -44,7 +44,7 @@ export function MainMenu() {
   useEffect(() => { warmOverlays(); }, []);
   const done = Object.keys(progress.completed).length;
   const hasSave = done > 0 || Object.keys(progress.failures).length > 0;
-  const total = data?.missions.length ?? 37;
+  const total = data?.missions.length ?? 45;
   const toMap = () => { sfx("confirm"); go("district_selection"); };
   const start = (name: string, avatar: string) => { saveProfile({ name: sanitizeName(name), avatar }); setCreating(false); if (hasSave) resetCampaign(); sfx("confirm"); go("district_selection"); };
   return (
@@ -59,6 +59,7 @@ export function MainMenu() {
           <button className="demo wide" onClick={() => { sfx("confirm"); startDemo(); }}><Icon name="star" /> Quick Demo <small>6 missions, guided</small></button>
           <button onClick={toMap}><Icon name="map" /> City Map</button>
           <button onClick={() => open("lab")}><Icon name="chip" /> Circuit Lab</button>
+          <button onClick={() => open("crisis")}><Icon name="chip" /> Crisis Mode</button>
           <button onClick={() => open("challenge")}><Icon name="flask" /> Challenge Mode</button>
           <button onClick={() => open("sandbox")}><Icon name="flask" /> Scientific Sandbox</button>
           <button onClick={() => open("codex")}><Icon name="book" /> Quantum Codex</button>

@@ -15,7 +15,7 @@ const VIEWPORTS = [[320, 568], [360, 800], [390, 844], [430, 932], [768, 1024], 
   const outJson = process.argv[3] || "../results/e2e/responsive_audit.json";
   const data = loadCampaign();
   const M = (id) => data.missions.find((m) => m.id === id);
-  const ids = data.missions.filter((m) => m.role !== "side_operation").map((m) => m.id); // the 29 story missions in unlock order (side operations are optional)
+  const ids = data.missions.filter((m) => m.role !== "side_operation").map((m) => m.id); // story missions in source unlock order (side operations are optional)
   const save = (n) => ({ schema: "qta6.save/2", failures: {}, difficulty: "beginner", tutorial_done: true, completed: Object.fromEntries(ids.slice(0, n).map((id) => [id, { best_score: 70, attempts: 1 }])) });
   const browser = await browsers.launch();
   const rows = [];
@@ -45,7 +45,7 @@ const VIEWPORTS = [[320, 568], [360, 800], [390, 844], [430, 932], [768, 1024], 
     // WebKit reports the optional-API health probe (made when the Sandbox opens) as a page error when this audit navigates away while the request is
     // still in flight ("Fetch API cannot load .../api/health due to access control checks"): a cancelled request, not an application error.
     page.on("pageerror", (e) => { const m = String(e); if (!/Fetch API cannot load .*\/api\/health/.test(m)) errs.push(m); });
-    await page.addInitScript(([s]) => { sessionStorage.setItem("qta6.intro.seen", "1"); localStorage.setItem("qta6.save", JSON.stringify(s)); }, [save(28)]);
+    await page.addInitScript(([s]) => { sessionStorage.setItem("qta6.intro.seen", "1"); localStorage.setItem("qta6.save", JSON.stringify(s)); }, [save(ids.filter((id) => id !== "N1").length)]);
     const record = async (name) => { rows.push({ viewport: `${w}x${h}`, screen: name, ...(await probe(page)) }); };
     const go = async (id) => { await gotoApp(page, base); await page.getByRole("button", { name: /^City Map$/ }).click(); await pick(page, id, w); await page.getByRole("button", { name: /Begin mission/ }).click(); };
     // intro gate

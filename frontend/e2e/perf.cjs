@@ -20,8 +20,8 @@ const stats = (a) => { const s = [...a].sort((x, y) => x - y); const q = (p) => 
   out.build = { js: sum(/\.js$/), css: sum(/\.css$/), fonts_woff2: sum(/\.woff2$/), fonts_woff_unused_fallback: sum(/\.woff$/), campaign_json: sum(/campaign\.json$/), total: sum(/.*/), files: files.length };
   const browser = await browsers.launch();
   const data = loadCampaign();
-  const ids = data.missions.filter((m) => m.role !== "side_operation").map((m) => m.id); // the 29 story missions in unlock order (side operations are optional)
-  const save = { schema: "qta6.save/2", failures: {}, difficulty: "beginner", tutorial_done: true, completed: Object.fromEntries(ids.slice(0, 28).map((id) => [id, { best_score: 70, attempts: 1 }])) };
+  const ids = data.missions.filter((m) => m.role !== "side_operation").map((m) => m.id); // story missions in source unlock order (side operations are optional)
+  const save = { schema: "qta6.save/2", failures: {}, difficulty: "beginner", tutorial_done: true, completed: Object.fromEntries(ids.filter((id) => id !== "N1").map((id) => [id, { best_score: 70, attempts: 1 }])) };
   // 2. cold load, desktop vs throttled
   for (const [name, throttle] of [["desktop", false], ["mobile_like_throttled", true]]) {
     const times = [], bytes = [];

@@ -1,0 +1,2 @@
+scanned 68 screens; distinct violated rules: 1
+serious:aria-prohibited-attr - Elements must only use permitted ARIA attributes (2 nodes on 2 screens, e.g. 1280x720 intro gate)

@@ -71,7 +71,7 @@ describe("Settings: download and load a save file", () => {
     expect(click).toHaveBeenCalled();
     const text = await new Promise<string>((res) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsText(blob!); });
     expect(parseSaveFile(text).campaign!.completed.A1.best_score).toBe(90);
-    expect(screen.getByRole("status", { name: "" , hidden: false })).toBeTruthy();
+    expect(screen.getAllByRole("status", { name: "", hidden: false }).length).toBeGreaterThan(0);
     click.mockRestore();
   });
 

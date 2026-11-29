@@ -1,0 +1,22 @@
+[
+  {
+    "script": "demo",
+    "exit": 0
+  },
+  {
+    "script": "n1_paths",
+    "exit": 0
+  },
+  {
+    "script": "keyboard",
+    "exit": 0
+  },
+  {
+    "script": "a11y_tree",
+    "exit": 0
+  },
+  {
+    "script": "subpath",
+    "exit": 0
+  }
+]

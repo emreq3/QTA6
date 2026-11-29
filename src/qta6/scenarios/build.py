@@ -23,7 +23,7 @@ from ..circuits.clifford import PayloadSpec, random_clifford_payload
 from ..core.provenance import git_revision, software_versions
 from ..core.rng import stream
 from ..correction.manual import (class_probabilities, code_capacity_edge_qubits, enumerate_corrections, evaluate_correction,
-                                 sample_code_capacity_instance, sample_instance)
+                                 residual_analysis, sample_code_capacity_instance, sample_instance, x_check_supports)
 from ..correction.repetition import run_with_recovery, run_single_error
 from ..correction.surface import build_experiment, geometry, run_memory
 from ..game.engine import _units
@@ -34,6 +34,7 @@ from ..game import feedback as fb
 from ..game.economy import CREDIT_PRICES, credit_cost
 from ..game.engine import TRANSITIONS, evaluate_decoding, finalize_decoding
 from ..game.missions import DISTRICTS, GLOSSARY, MISSIONS
+from ..game.grading import grade_table
 from ..game.scoring import Component, higher_better, lower_better, score_from_components
 from ..mitigation.experiments import (Strategy, evaluate_strategy, make_task, prepare_task_data)
 from ..noise.aer_builder import build_aer_noise_model
@@ -43,8 +44,8 @@ from ..optimization.strategies import regret as score_regret
 from ..statistics.intervals import wilson_interval
 
 PROFILE_SIZES = {
-    "smoke": {"trials": 60, "dist_shots": 6000, "stat_shots": 4000},
-    "standard": {"trials": 300, "dist_shots": 40000, "stat_shots": 20000},
+    "smoke": {"profile": "smoke", "trials": 60, "dist_shots": 6000, "stat_shots": 4000},
+    "standard": {"profile": "standard", "trials": 300, "dist_shots": 40000, "stat_shots": 20000},
 }
 
 MISSION_NOISE: dict[str, dict] = {
@@ -61,6 +62,10 @@ MISSION_NOISE: dict[str, dict] = {
     "code_capacity": {"category": "analytically derived", "description": "Independent X errors on data qubits with perfect syndrome measurement (code-capacity simplification); detector structure from the real Stim circuit."},
     "circuit_depolarizing": {"category": "synthetic", "description": "Stim circuit-level uniform depolarizing noise (gates, resets, measurement, idle data)."},
     "phenomenological": {"category": "synthetic", "description": "Data depolarization plus measurement flips each round (no gate noise); detector error model from Stim."},
+    "coherent_x": {"category": "analytically derived", "description": r"A fixed coherent over-rotation $e^{-i\theta X/2}$ ($\theta=0.06$ rad) after every layer of a single qubit; exact density matrices."},
+    "pec_toy": {"category": "synthetic", "description": "Single-qubit depolarizing noise (4% per Hadamard layer), Pauli-frame simulation with a known noise model."},
+    "decoherence_demo": {"category": "synthetic", "description": r"One qubit with $T_1=T_2=100\,\mu$s and a quasi-static Gaussian frequency offset (0.25 rad/$\mu$s rms); pi pulses with 0.2% depolarizing error."},
+    "correlated_pair": {"category": "synthetic", "description": r"Distance-3 code, X errors only: data qubits 8 and 15 flip with $p=5\%$ each (independently on one device, always together on the other); every other data qubit with 1%."},
     "mixed": {"category": "synthetic", "description": "Gate-dominated profile for the circuit, same for the lab, circuit-level depolarizing for the memory."},
 }
 
@@ -78,6 +83,48 @@ def gates_of(circ: QuantumCircuit) -> list[list]:
     return [[i.operation.name, *[idx[q] for q in i.qubits]] for i in circ.data if i.operation.name not in ("barrier", "measure")]
 
 
+def gate_data_index(circ: QuantumCircuit) -> list[int]:
+    """``circuit.data`` index of every gate exported by :func:`gates_of` (same order)."""
+    return [k for k, i in enumerate(circ.data) if i.operation.name not in ("barrier", "measure")]
+
+
+def data_stabilizers(pc: ProtectedCircuit) -> list[str] | None:
+    """Stabilizer generators of the ideal data state, sign dropped, character i = data qubit i (None for non-Clifford payloads)."""
+    from ..circuits.reference import stabilizer_generators
+    try:
+        return [g.lstrip("+-")[::-1] for g in stabilizer_generators(pc.data_circuit)]
+    except Exception:
+        return None
+
+
+FAULT_VECTOR_STRIDE = 3
+
+
+def fault_vectors(pc: ProtectedCircuit, key: str) -> list[dict]:
+    """Single-fault propagation results of the Python engine for a sample of locations (conformance vectors for the browser's fault lab).
+
+    Location = (qubit, after exported gate ``after``; -1 is the input wire). ``final`` is the propagated Pauli (character i = qubit i),
+    ``syndrome`` the ancilla bits it flips, ``outcome`` the exact Clifford classification."""
+    from ..detection.faults import FaultLocation, classify_clifford
+    from ..detection.pauli import propagate_error
+    gates = gates_of(pc.circuit)
+    dix = gate_data_index(pc.circuit)
+    out, k = [], 0
+    for g in range(-1, len(gates)):
+        qubits = range(pc.n_data) if g < 0 else gates[g][1:]
+        for q in qubits:
+            for p in "XZY":
+                k += 1
+                if k % FAULT_VECTOR_STRIDE:
+                    continue
+                after = None if g < 0 else dix[g]
+                fin = propagate_error(pc.circuit, q, p, after)
+                res = classify_clifford(pc, FaultLocation(q, after, p, "payload"))
+                out.append({"key": key, "qubit": int(q), "after": g, "pauli": p, "final": fin.label()[::-1],
+                            "syndrome": [int(fin.x[a]) for a in pc.ancillas], "outcome": res.outcome})
+    return out
+
+
 def noise_info(name: str) -> dict:
     return {"profile": name, "category": MISSION_NOISE[name]["category"], "description": MISSION_NOISE[name]["description"],
             "provenance": "synthetic game scenario; not a measured calibration of any device (in particular not IQM)"}
@@ -87,8 +134,12 @@ def noise_info(name: str) -> dict:
 # generic scoring helpers
 # =================================================================================================
 
-def cond(id: str, text: str, met: bool) -> dict:
-    return {"id": id, "text": text, "met": bool(met)}
+def cond(id: str, text: str, met: bool, value: str | None = None) -> dict:
+    """A success condition; ``value`` is the measured quantity in words (shown next to a missed goal)."""
+    d = {"id": id, "text": text, "met": bool(met)}
+    if value is not None:
+        d["value"] = value
+    return d
 
 
 # =================================================================================================
@@ -147,6 +198,7 @@ def build_experiment_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
                     est = {"observable": basis, "value": corr, "ideal": ideal, "stderr": se, "sigma_from_ideal": dev}
                     success = dev >= cfg["sigma_goal"]
                     summary = f"<{basis}> = {corr:+.3f} (ideal {ideal:+.0f})"
+                    conds = [cond("deviation", rf"Deviation from the ideal $\ge {cfg['sigma_goal']:g}$ standard errors", success, f"yours: {dev:.1f} standard errors")]
                 else:
                     ones = sum(v for k, v in counts.items() if k == "1") / shots
                     if mode == "bitflip":
@@ -158,6 +210,7 @@ def build_experiment_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
                                "wilson95": [lo, hi]}
                         success = half <= cfg["tolerance"]
                         summary = f"P(1) = {p1:.3f}, 95% Wilson interval [{lo:.3f}, {hi:.3f}]"
+                        conds = [cond("precision", rf"95% interval narrower than $\pm {cfg['tolerance']}$", success, f"yours: ±{half:.3f}")]
                     else:
                         if basis == "Z":
                             val, ideal = 1 - 2 * ones, 0.0  # <Z> of |+> is 0 in both ideal and noisy cases
@@ -169,12 +222,13 @@ def build_experiment_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
                         est = {"observable": f"<{basis}>", "value": val, "ideal": ideal, "stderr": se, "sigma_from_ideal": dev}
                         success = dev >= cfg["sigma_goal"]
                         summary = f"<{basis}> = {val:+.3f} (ideal {ideal:+.0f})"
+                        conds = [cond("deviation", rf"Deviation from the ideal $\ge {cfg['sigma_goal']:g}$ standard errors", success, f"yours: {dev:.1f} standard errors")]
                 cap = m["resources"]["caps"]["shots"]
                 sc = score_from_components([Component("goal reached", float(success), float(success), 0.7, "statistical", "a single run; sigma-based criterion"),
                                             Component("shot efficiency", shots, lower_better(shots, 0, cap), 0.3, "deterministic rule")])
                 outcomes[f"{basis}|{shots}|{run}"] = {
                     "counts": counts, "shots": shots, "basis": basis, "estimate": est, "summary": summary, "score": sc["score"], "score_breakdown": sc,
-                    "success": bool(success), "resources": {"shots": shots}, "result_kind": "monte_carlo",
+                    "success": bool(success), "conditions": conds, "resources": {"shots": shots}, "result_kind": "monte_carlo",
                     "seed": seed,
                     "explanation": {
                         "plain": ("Success: this measurement revealed the error." if success else
@@ -208,6 +262,7 @@ def build_repetition_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
                 plain = "That recovery does not match the error; the logical state is damaged."
             sc = score_from_components([Component("logical fidelity after recovery", o.logical_fidelity_after_recovery, o.logical_fidelity_after_recovery, 1.0, "exact")])
             outcomes[key] = {"instance": inst["id"], "recovery": rec, "injected_error": inst["error"], "score": sc["score"], "score_breakdown": sc,
+                             "conditions": [cond("restored", "Logical state restored with fidelity 1", o.corrected, f"fidelity {o.logical_fidelity_after_recovery:.3f}")],
                              "syndrome": list(base.syndrome), "fidelity": o.logical_fidelity_after_recovery,
                              "corrected": o.corrected, "success": o.corrected, "result_kind": "exact_numerical",
                              "explanation": {"plain": plain, "scientific": "The repetition code corrects single X errors only; Z errors act as logical Z and are undetected.",
@@ -229,6 +284,7 @@ def detection_table(cfg: dict, m: dict) -> tuple[dict, dict, dict]:
     cap_gates = caps.get("extra_two_qubit_gates", 10**6)
     modes = cfg["modes"]
     raw: dict[str, dict] = {}
+    pcs: dict[str, ProtectedCircuit] = {}
     for mode in modes:
         for mask in range(2**n):
             targets = [q for q in range(n) if (mask >> q) & 1]
@@ -251,10 +307,13 @@ def detection_table(cfg: dict, m: dict) -> tuple[dict, dict, dict]:
                         q, i = sites[int(j)]
                         pc = force_t_gate(pc, q, i)
                 r = evaluate_protected(pc, prof)
+                pcs[key] = pc
                 d = r.to_dict()
                 d |= {"baseline_note": "unprotected_fidelity is for the data gates of this protected circuit (Paulice may re-synthesize single-qubit gates); gameplay conditions use the original payload baseline",
                       "key": key, "mask": mask, "mode": mode, "targets": targets, "feasible": True, "gates": gates_of(pc.circuit),
-                      "n_data": n, "ancilla_qubits": r.ancilla_qubits, "result_kind": "exact_numerical"}
+                      "n_data": n, "ancilla_qubits": r.ancilla_qubits, "result_kind": "exact_numerical",
+                      # fault lab: the browser propagates single Paulis through these gates (conformance-tested against fault_vectors)
+                      "ancillas": [int(a) for a in pc.ancillas], "stabilizers": data_stabilizers(pc)}
                 raw[key] = d
             except ValueError as e:
                 raw[key] = {"key": key, "mask": mask, "mode": mode, "targets": targets, "feasible": False,
@@ -280,22 +339,28 @@ def detection_table(cfg: dict, m: dict) -> tuple[dict, dict, dict]:
         b = base[o["mode"]]
         within = o["ancilla_qubits"] <= cap_anc and o["extra_two_qubit_gates"] <= cap_gates
         fps = o["postselected_fidelity"]
-        conds = [cond("valid", "All checks valid for the actual circuit", o["validity"]["checks_valid"]),
-                 cond("budget", rf"Within budget ($\le {cap_anc}$ ancillas, $\le {cap_gates}$ extra two-qubit gates)", within)]
+        conds = [cond("valid", "All checks valid for the actual circuit", o["validity"]["checks_valid"],
+                      None if o["validity"]["checks_valid"] else "at least one sentinel no longer checks a stabilizer"),
+                 cond("budget", rf"Within budget ($\le {cap_anc}$ ancillas, $\le {cap_gates}$ extra two-qubit gates)", within,
+                      f"yours: {o['ancilla_qubits']} ancillas, {o['extra_two_qubit_gates']} extra gates")]
         # The improvement condition is ALWAYS evaluated, including for the zero-check (unprotected) configuration:
         # an earlier version skipped it when no checks were placed, so "do nothing" won the improvement missions.
         gain = (fps - b["unprotected_fidelity"]) if fps is not None else float("-inf")
         conds.append(cond("gain", (f"Fidelity not below the unprotected circuit" if cfg.get("no_worse_than_baseline") else
                                    rf"Fidelity beats the unprotected circuit by more than ${cfg['min_gain']}$"),
-                          gain >= -1e-9 if cfg.get("no_worse_than_baseline") else gain > cfg["min_gain"]))
-        conds.append(cond("acceptance", rf"Acceptance $\kappa\ge {cfg['min_acceptance']}$", o["acceptance"] >= cfg["min_acceptance"]))
+                          gain >= -1e-9 if cfg.get("no_worse_than_baseline") else gain > cfg["min_gain"],
+                          f"yours: {gain + 0.0:+.4f} against the unprotected circuit".replace("-0.0000", "+0.0000") if fps is not None else "no shot accepted"))
+        conds.append(cond("acceptance", rf"Acceptance $\kappa\ge {cfg['min_acceptance']}$", o["acceptance"] >= cfg["min_acceptance"],
+                          f"yours: κ = {o['acceptance']:.3f}"))
         if cfg.get("target_fidelity") is not None:
-            conds.append(cond("target", rf"Post-selected fidelity $F_{{\mathrm{{ps}}}}\ge {cfg['target_fidelity']}$", fps is not None and fps >= cfg["target_fidelity"]))
+            conds.append(cond("target", rf"Post-selected fidelity $F_{{\mathrm{{ps}}}}\ge {cfg['target_fidelity']}$", fps is not None and fps >= cfg["target_fidelity"],
+                              f"yours: F = {fps:.4f}" if fps is not None else "no shot accepted"))
         if cfg.get("require_efficient"):
             cheaper = [r for r in raw.values() if r.get("feasible") and r["validity"]["checks_valid"] and r.get("postselected_fidelity") is not None
                        and r["postselected_fidelity"] >= cfg["target_fidelity"] and r["acceptance"] >= cfg["min_acceptance"]
                        and r["ancilla_qubits"] < o["ancilla_qubits"] and r["mode"] == o["mode"]]
-            conds.append(cond("efficient", "No cheaper (fewer ancillas) candidate also meets the targets", not cheaper))
+            conds.append(cond("efficient", "No cheaper (fewer ancillas) candidate also meets the targets", not cheaper,
+                              f"a plan with {min(r['ancilla_qubits'] for r in cheaper)} ancillas also meets them" if cheaper else None))
         comps = [
             Component("post-selected fidelity", fps, higher_better(fps or 0, b["unprotected_fidelity"], max(f_max, b["unprotected_fidelity"] + 1e-6)), 0.35, "exact",
                       "normalized between the unprotected fidelity and the best fidelity in this scenario"),
@@ -317,7 +382,10 @@ def detection_table(cfg: dict, m: dict) -> tuple[dict, dict, dict]:
                                                              "shots": math.ceil(2000 / max(o["acceptance"], 1e-9)) if o["accepted"] else 0})}
     ui = {"n": n, "payload_gates": gates_of(payload), "modes": modes, "budget": {"ancilla_qubits": cap_anc, "extra_two_qubit_gates": cap_gates},
           "t_count": cfg.get("t_count", 0), "min_acceptance": cfg["min_acceptance"], "profile": cfg["profile"]}
-    ref = {"pareto_front": sorted(front_keys), "baseline": {mode: base[mode]["key"] for mode in modes},
+    lab = [k for k in pcs if raw[k].get("feasible") and raw[k]["validity"]["checks_valid"] and raw[k].get("stabilizers")]
+    fv = fault_vectors(pcs[max(lab, key=lambda k: (raw[k]["ancilla_qubits"], k))], max(lab, key=lambda k: (raw[k]["ancilla_qubits"], k))) \
+        if lab and not any(g[0] == "rz" for g in raw[lab[0]]["gates"]) else []
+    ref = {"fault_vectors": fv, "pareto_front": sorted(front_keys), "baseline": {mode: base[mode]["key"] for mode in modes},
            "best_by_score": max((k for k, o in outcomes.items() if o.get("score") is not None), key=lambda k: outcomes[k]["score"]),
            "winning_keys": sorted(k for k, o in outcomes.items() if o.get("success"))}
     return ui, outcomes, ref
@@ -427,12 +495,15 @@ def build_mitigation_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
         s = o["summary"]
         conds = []
         if "target_ratio" in cfg:
-            conds.append(cond("mse", rf"$\mathrm{{MSE}}\le {cfg['target_ratio']}\times$ the unmitigated MSE", s["mse"] <= cfg["target_ratio"] * base["mse"]))
+            conds.append(cond("mse", rf"$\mathrm{{MSE}}\le {cfg['target_ratio']}\times$ the unmitigated MSE", s["mse"] <= cfg["target_ratio"] * base["mse"],
+                              f"yours: {s['mse'] / base['mse']:.2f}x the unmitigated MSE"))
         if cfg.get("target") == "bias_half":
-            conds.append(cond("bias", r"$|\mathrm{bias}|<\tfrac{1}{2}|\mathrm{bias}_{\mathrm{unmit}}|$ (less than half of the unmitigated bias)", abs(s["bias"]) < 0.5 * abs(base["bias"])))
+            conds.append(cond("bias", r"$|\mathrm{bias}|<\tfrac{1}{2}|\mathrm{bias}_{\mathrm{unmit}}|$ (less than half of the unmitigated bias)", abs(s["bias"]) < 0.5 * abs(base["bias"]),
+                              f"yours: |bias| {abs(s['bias']):.4f}, unmitigated {abs(base['bias']):.4f}"))
         if "baseline_alloc" in cfg:
             uni = next(v for v in out.values() if v.get("choice", {}).get("alloc") == "uniform")
-            conds.append(cond("beats_uniform", "MSE below uniform allocation", s["mse"] < uni["summary"]["mse"] and o["choice"]["alloc"] != "uniform"))
+            conds.append(cond("beats_uniform", "MSE below uniform allocation", s["mse"] < uni["summary"]["mse"] and o["choice"]["alloc"] != "uniform",
+                              f"yours: {s['mse']:.3g}, uniform {uni['summary']['mse']:.3g}"))
         comps = [Component("MSE vs unmitigated", s["mse"], lower_better(s["mse"] / base["mse"], 0.0, 1.5), 0.6, "statistical",
                            f"{meta['trials']} independent trials, same total shots"),
                  Component(r"$|\mathrm{bias}|$", abs(s["bias"]), lower_better(abs(s["bias"]), 0.0, abs(base["bias"]) * 1.2 + 1e-12), 0.2, "statistical"),
@@ -487,6 +558,17 @@ def build_decoding_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
             wrong = [c for c in corr if c["logical_flip"] != inst.hidden_logical_flip]
             ref["equivalent_correct_example"] = min(right, key=lambda c: c["cost"])["edges"] if right else None
             ref["syndrome_clearing_but_logically_wrong_example"] = min(wrong, key=lambda c: c["cost"])["edges"] if wrong else None
+        if inst.hidden_error is not None:
+            # revealed after a submission: the injected error and, for two syndrome-clearing corrections of opposite logical class,
+            # the residual operator error x correction (a product of X checks, or a logical X)
+            checks = x_check_supports(cfg["d"])
+            ref["hidden_error"] = inst.hidden_error
+            saves = ref.get("equivalent_correct_example")
+            if small:  # prefer a saving correction that differs from the injected error, so the residual is a visible product of checks
+                other = [c for c in corr if c["logical_flip"] == inst.hidden_logical_flip and sorted(c["edges"]) != sorted(inst.hidden_error)]
+                saves = min(other, key=lambda c: c["cost"])["edges"] if other else saves
+            ref["paths"] = {name: {"edges": list(c)} | residual_analysis(inst.edges, checks, inst.hidden_error, list(c))
+                            for name, c in (("saves", saves), ("trap", ref.get("syndrome_clearing_but_logically_wrong_example"))) if c is not None}
         refs.append(ref)
         # conformance vectors (Python is the reference implementation; the TypeScript evaluator must agree)
         sets = [inst.mwpm_edges, [], [10**6]]
@@ -501,6 +583,7 @@ def build_decoding_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
           "model": NOISE_MODELS["code_capacity" if cfg["graph"] == "code_capacity" else "phenomenological"]}
     if cfg["graph"] == "code_capacity":
         ui["geometry"] = geometry(cfg["d"])
+        ui["x_checks"] = x_check_supports(cfg["d"])  # which data qubits (edges) each X-type check touches
     return ui, {}, {"instances": refs, "test_vectors": vectors}
 
 
@@ -529,8 +612,9 @@ def build_distance_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
     best_d = min((d for d in rows if feas[d]), key=lambda d: rows[d]["p_logical"], default=None)
     outcomes = {}
     for d, r in rows.items():
-        conds = [cond("budget", f"Within the {cfg['qubit_budget']}-qubit budget", feas[d]),
-                 cond("target", rf"Logical failure $p_L\le {cfg['target_pl'] * 100:.1f}\%$ (the 95% upper bound is used)", r["wilson95"][1] <= cfg["target_pl"])]
+        conds = [cond("budget", f"Within the {cfg['qubit_budget']}-qubit budget", feas[d], f"yours: {r['physical_qubits']} physical qubits"),
+                 cond("target", rf"Logical failure $p_L\le {cfg['target_pl'] * 100:.1f}\%$ (the 95% upper bound is used)", r["wilson95"][1] <= cfg["target_pl"],
+                      f"yours: p_L = {100 * r['p_logical']:.3f}%, 95% upper bound {100 * r['wilson95'][1]:.3f}%")]
         comps = [Component("logical failure", r["p_logical"], lower_better(r["p_logical"], 0.0, 0.03), 0.5, "statistical", "Monte Carlo; Wilson interval shown"),
                  Component("qubit-rounds", r["qubit_rounds"], lower_better(r["qubit_rounds"], 0, 700), 0.3, "exact"),
                  Component("decoder workload (matching-graph edges)", r["matching_edges"], lower_better(r["matching_edges"], 0, 2500), 0.2, "exact",
@@ -575,10 +659,13 @@ def build_optimization_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
             feas_text = rf"Fits the hardware ($\le {cap_phys}$ physical qubits: {n_core} core qubits plus at most {cap_anc} sentinel), valid checks"
         else:
             feas_text = rf"Feasible ($\le {cfg['cap_ancilla']}$ ancillas, valid checks)"
-        conds = [cond("feasible", feas_text, o["within_budget"] and o["validity"]["checks_valid"]),
-                 cond("efficient", "Pareto-efficient among feasible candidates", o["on_pareto_front"] and o["within_budget"])]
+        conds = [cond("feasible", feas_text, o["within_budget"] and o["validity"]["checks_valid"],
+                      f"yours: {o['ancilla_qubits']} ancillas" if cap_phys is None else f"yours: {n_core + o['ancilla_qubits']} physical qubits"),
+                 cond("efficient", "Pareto-efficient among feasible candidates", o["on_pareto_front"] and o["within_budget"],
+                      f"dominated by {', '.join(o['dominated_by'][:2])}" if o.get("dominated_by") else None)]
         if "min_fidelity" in cfg:
-            conds.append(cond("fidelity", rf"Fidelity $\ge {cfg['min_fidelity']}$", o["postselected_fidelity"] is not None and o["postselected_fidelity"] >= cfg["min_fidelity"]))
+            conds.append(cond("fidelity", rf"Fidelity $\ge {cfg['min_fidelity']}$", o["postselected_fidelity"] is not None and o["postselected_fidelity"] >= cfg["min_fidelity"],
+                              f"yours: F = {o['postselected_fidelity']:.4f}" if o["postselected_fidelity"] is not None else "no shot accepted"))
         if "min_acceptance" in cfg:
             conds.append(cond("acceptance", rf"Acceptance $\kappa\ge {cfg['min_acceptance']}$", o["acceptance"] >= cfg["min_acceptance"]))
         if spec:
@@ -671,8 +758,8 @@ def build_drift_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
             extra = {"shots": cal_cost, "calibration_refresh": 1} if bought else {}
             credits = credit_cost({"shots": total, **({"calibration_refresh": 1} if bought else {})})
             dom = dominated_by(Candidate(k, {"mse": mse, "gates": src["resources"]["two_qubit_gates"]}), cands, objs)
-            conds = [cond("regret", r"Regret $\le 15\%$ of the best achievable true MSE", reg_ratio <= 0.15),
-                     cond("not_dominated", "Not dominated under the true noise", not dom)]
+            conds = [cond("regret", r"Regret $\le 15\%$ of the best achievable true MSE", reg_ratio <= 0.15, f"yours: {100 * reg_ratio:.0f}%"),
+                     cond("not_dominated", "Not dominated under the true noise", not dom, f"dominated by {', '.join(dom[:2])}" if dom else None)]
             outcomes[f"{k}#{'fresh' if bought else 'stale'}"] = {
                 "key": k, "bought_calibration": bought, "estimated_summary": old_t[k]["summary"], "true_summary": src["summary"],
                 "true_resources": src["resources"], "regret_ratio": reg_ratio, "absolute_regret_mse": abs_regret, "best_mse_reference": ref_best,
@@ -739,11 +826,14 @@ def build_joint_mission(m: dict, size: dict, integrated: bool = False) -> tuple[
                 det_ok = dobj["postselected_fidelity"] >= dcfg["min_fidelity"] and dobj["acceptance"] >= dcfg["min_acceptance"]
                 mit_ok = mrow["mse_ratio"] <= mcfg["target_ratio"]
                 cor_ok = (cor[d]["wilson95"][1] <= cfg["correction"]["target_pl"]) if d else True
-                conds = [cond("budget", "Within the shared budget (ancillas, shots, qubits, credits)", feas),
-                         cond("detection", rf"Detection fidelity $\ge {dcfg['min_fidelity']}$ with acceptance $\ge {dcfg['min_acceptance']}$", det_ok),
-                         cond("mitigation", rf"Estimation $\mathrm{{MSE}}\le {mcfg['target_ratio']}\times$ unmitigated", mit_ok)]
+                conds = [cond("budget", "Within the shared budget (ancillas, shots, qubits, credits)", feas,
+                              f"yours: {k_anc} ancillas, {shots} shots" + (f", {qubits} qubits" if qcap else "") + (f", {credits:.1f} credits" if ccap else "")),
+                         cond("detection", rf"Detection fidelity $\ge {dcfg['min_fidelity']}$ with acceptance $\ge {dcfg['min_acceptance']}$", det_ok,
+                              f"yours: F = {dobj['postselected_fidelity']:.3f}, κ = {dobj['acceptance']:.2f}"),
+                         cond("mitigation", rf"Estimation $\mathrm{{MSE}}\le {mcfg['target_ratio']}\times$ unmitigated", mit_ok, f"yours: {mrow['mse_ratio']:.2f}x")]
                 if d:
-                    conds.append(cond("correction", rf"Logical failure $p_L\le {cfg['correction']['target_pl'] * 100:.1f}\%$", cor_ok))
+                    conds.append(cond("correction", rf"Logical failure $p_L\le {cfg['correction']['target_pl'] * 100:.1f}\%$", cor_ok,
+                                      f"yours: d = {d}, 95% upper bound {100 * cor[d]['wilson95'][1]:.3f}%"))
                 margins = [higher_better(dobj["postselected_fidelity"], 0.9, 1.0), lower_better(mrow["mse_ratio"], 0.0, 1.5)]
                 if d:
                     margins.append(lower_better(cor[d]["p_logical"], 0.0, 0.03))
@@ -771,6 +861,7 @@ def build_joint_mission(m: dict, size: dict, integrated: bool = False) -> tuple[
                     "mitigation_metrics": mrow, "correction": cor.get(d) if d else None,
                     "totals": {"qubits": qubits, "shots": shots, "credits": credits}, "conditions": conds,
                     "success": feas and all(c["met"] for c in conds), "score": sc["score"], "score_breakdown": sc}
+    grade_table(rows, dict(m["resources"]["caps"]), m["resources"].get("credits"), credit_cost)
     feas_rows = {k: r for k, r in rows.items() if r["feasible"]}
     winners = [k for k, r in feas_rows.items() if r["success"]]
     rng = np.random.default_rng(0)
@@ -799,7 +890,10 @@ def build_joint_mission(m: dict, size: dict, integrated: bool = False) -> tuple[
 
 
 def build_integrated_mission(m: dict, size: dict) -> tuple[dict, dict, dict]:
-    return build_joint_mission(m, size, integrated=True)
+    from .blind_diagnosis import build_blind_diagnosis
+    ui, rows, ref = build_joint_mission(m, size, integrated=True)
+    ui["blind"], ref["blind_cases"] = build_blind_diagnosis()  # optional Blind Diagnosis stage (three verified incidents)
+    return ui, rows, ref
 
 
 # The three decoding models are NOT scientifically interchangeable; the interface names which one is in play.
@@ -820,41 +914,75 @@ NOISE_MODELS = {
 
 REGRET_MSE_FLOOR = 1e-6  # MSE below this is numerically indistinguishable from zero for the budgets used here
 
-BUILDERS = {"experiment": build_experiment_mission, "repetition": build_repetition_mission, "detection": build_detection_mission,
+from .circuit_puzzle import build_circuit_mission  # noqa: E402
+from .extension_missions import build_choice_mission  # noqa: E402
+
+BUILDERS = {"circuit": build_circuit_mission, "choice": build_choice_mission, "experiment": build_experiment_mission, "repetition": build_repetition_mission, "detection": build_detection_mission,
             "diagnosis": build_diagnosis_mission, "mitigation": build_mitigation_mission, "decoding": build_decoding_mission,
             "distance": build_distance_mission, "optimization": build_optimization_mission, "drift": build_drift_mission,
             "joint": build_joint_mission, "integrated": build_integrated_mission}
 
 
-def build_campaign(profile: str = "standard", only: list[str] | None = None, progress=None) -> dict:
+def build_entry(m: dict, size: dict, profile: str) -> tuple[dict, dict]:
+    """Run the scientific builder of one mission definition and return (exported entry, conformance vectors).
+
+    Separation of concerns: the builder (science + conditions) returns ui / outcomes / reference; this function attaches the resource
+    units of every action and grades the action table (``qta6.game.grading``); presentation text lives in the mission definition."""
+    t0 = time.perf_counter()
+    ui, outcomes, ref = BUILDERS[m["kind"]](m, size)
+    vec = {"test_vectors": ref.pop("test_vectors", []), "fault_vectors": [v | {"mission": m["id"]} for v in ref.pop("fault_vectors", [])],
+           "circuit_vectors": ref.pop("circuit_vectors", [])}
+    for o in outcomes.values():  # every executed action exports the resource units it consumes (single source of truth)
+        if o.get("feasible") is not False and "units" not in o:
+            o["units"] = _units({"kind": m["kind"]}, o)
+    if outcomes:  # mission result first, efficiency among passing plans second (qta6.game.grading)
+        ref["grading"] = grade_table(outcomes, dict(m["resources"]["caps"]), m["resources"].get("credits"), credit_cost)
+    elapsed = time.perf_counter() - t0
+    entry = {k: v for k, v in m.items() if k != "config"}
+    entry["noise"] = noise_info(m["noise_profile"])
+    entry["provenance"] = {"kind": "precomputed", "result_kinds": sorted({o.get("result_kind") for o in outcomes.values() if o.get("result_kind")} or {"exact_numerical"}),
+                           "build_profile": profile, "seconds": round(elapsed, 2), "n_outcomes": len(outcomes)}
+    entry |= {"ui": ui, "outcomes": outcomes, "reference": ref, "config_public": {k: v for k, v in m["config"].items() if k not in ("instances",)}}
+    return entry, vec
+
+
+def build_campaign(profile: str = "standard", only: list[str] | None = None, progress=None, variants: bool = True) -> dict:
+    """The campaign data. Verified variants (``qta6.scenarios.variants``) are returned under ``_variants`` ({district: {mission: [...]}})
+    and written to separate files by the exporter, so the first page load does not grow with the number of variants."""
+    from .variants import build_variants
     size = PROFILE_SIZES[profile]
     missions = []
     vectors: list[dict] = []
+    fvectors: list[dict] = []
+    cvectors: list[dict] = []
+    variant_files: dict[str, dict[str, list]] = {}
+    variant_report: dict[str, dict] = {}
     for m in MISSIONS:
         if only and m["id"] not in only:
             continue
         t0 = time.perf_counter()
-        ui, outcomes, ref = BUILDERS[m["kind"]](m, size)
-        vectors += ref.pop("test_vectors", [])
-        elapsed = time.perf_counter() - t0
-        for o in outcomes.values():  # every executed action exports the resource units it consumes (single source of truth)
-            if o.get("feasible") is not False and "units" not in o:
-                o["units"] = _units({"kind": m["kind"]}, o)
-        entry = {k: v for k, v in m.items() if k != "config"}
-        entry["noise"] = noise_info(m["noise_profile"])
-        entry["provenance"] = {"kind": "precomputed", "result_kinds": sorted({o.get("result_kind") for o in outcomes.values() if o.get("result_kind")} or {"exact_numerical"}),
-                               "build_profile": profile, "seconds": round(elapsed, 2), "n_outcomes": len(outcomes)}
-        entry |= {"ui": ui, "outcomes": outcomes, "reference": ref, "config_public": {k: v for k, v in m["config"].items() if k not in ("instances",)}}
+        entry, vec = build_entry(m, size, profile)
+        vectors += vec["test_vectors"]
+        fvectors += vec["fault_vectors"]
+        cvectors += vec["circuit_vectors"]
+        if variants:
+            vs, rep = build_variants(m, size, lambda md: build_entry(md, size, profile)[0])
+            if vs:
+                entry["variants_index"] = [{"id": v["id"], "label": v["label"], "params": v["params"], "lesson": v["lesson"]} for v in vs]
+                entry["variants_file"] = f"data/variants/{m['district']}.json"
+                variant_files.setdefault(m["district"], {})[m["id"]] = vs
+            if rep:
+                variant_report[m["id"]] = rep
         missions.append(entry)
         if progress:
-            progress(m["id"], elapsed, len(outcomes))
+            progress(m["id"], time.perf_counter() - t0, len(entry["outcomes"]))
     issues = {m["id"]: mission_issues(m) for m in missions}
     issues = {k: v for k, v in issues.items() if v}
     if issues and profile == "standard" and not only:
         raise RuntimeError(f"unsolvable or inconsistent missions: {issues}")  # build-time gate: never ship an unwinnable mission
     return {"schema": DATA_SCHEMA_VERSION, "generator": {"qta6": __version__, "profile": profile, "source_revision": git_revision(),
-                                                          "software": software_versions(), "solvability_issues": issues},
+                                                          "software": software_versions(), "solvability_issues": issues, "variants": variant_report},
             "notice": "All results were produced by running the QTA6 scientific engine (precomputed, not live). Noise profiles are synthetic game scenarios.",
-            "districts": DISTRICTS, "missions": missions, "glossary": GLOSSARY, "test_vectors": vectors,
+            "districts": DISTRICTS, "missions": missions, "glossary": GLOSSARY, "test_vectors": vectors, "fault_vectors": fvectors, "circuit_vectors": cvectors,
             "state_machine": {k.value: sorted(t.value for t in v) for k, v in TRANSITIONS.items()},
-            "credit_prices": CREDIT_PRICES}
+            "credit_prices": CREDIT_PRICES, "_variants": variant_files}

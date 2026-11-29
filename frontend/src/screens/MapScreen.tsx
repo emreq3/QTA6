@@ -9,6 +9,7 @@ import { lockReason, type Json } from "../engine";
 import { preloadMath } from "../math";
 import { useSettings } from "../settings";
 import { useGame } from "../store";
+import { useUi } from "../ui";
 import { useEffect } from "react";
 import { DemoHub } from "./DemoHub";
 import { loadMissionScreen } from "./lazy";
@@ -27,7 +28,8 @@ export function MapScreen() {
 }
 
 function CampaignMap() {
-  const { data, progress, selectMission, go, isUnlocked, notice, mode } = useGame();
+  const { open } = useUi();
+  const { data, progress, selectMission, go, isUnlocked, notice, mode, dataIssues } = useGame();
   const { sfx } = useSettings();
   const missions: Json[] = data?.missions ?? [];
   const districts: Json[] = data?.districts ?? [];
@@ -53,12 +55,13 @@ function CampaignMap() {
   return (
     <div>
       <div className="row spread">
-        <div className="row"><button onClick={() => go("main_menu")}>← Menu</button><h2 style={{ margin: 0 }}>Quantum City</h2></div>
+        <div className="row"><button onClick={() => go("main_menu")}>← Menu</button><h2 style={{ margin: 0 }}>Quantum City</h2><button onClick={() => open("crisis")}>Crisis Mode</button></div>
         <span className="row tight">
           {mode !== "demo" && <span className="chip hot" data-restoration={city.status} title="How much of the city's quantum network works again: 70 points per solved mission plus 10 per star, averaged over all missions. Replaying can add stars, never more than three per mission."><Icon name="chip" /> City restoration {city.percent} % · {city.status}</span>}
           <span className="chip"><Icon name="star" /> {total} / {missions.length} missions</span>
         </span>
       </div>
+      {dataIssues.length > 0 && <p className="warn small" role="status">{dataIssues.length} mission{dataIssues.length > 1 ? "s are" : " is"} unavailable because {dataIssues.length > 1 ? "their" : "its"} data failed validation: {dataIssues.map((d) => `${d.id} (${d.errors[0]})`).join("; ")}.</p>}
       {notice && <p className="notice" role="alert">{notice}</p>}
       {mode !== "demo" && <OperatorPanel />}
       {objective && (

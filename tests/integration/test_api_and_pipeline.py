@@ -13,7 +13,7 @@ def test_health_version_and_listings():
     assert v["data_schema"] == "qta6.data/1" and "qiskit" in v["software"]
     assert len(client.get("/api/districts").json()) == 6
     ms = client.get("/api/missions").json()
-    assert len(ms) == 37 and "outcomes" not in ms[0]  # 29 story missions + eight optional Phase VI side operations
+    assert len(ms) == 45 and "outcomes" not in ms[0]  # 37 story missions + eight optional Phase VI side operations
 
 
 def test_mission_description_does_not_leak_answers():

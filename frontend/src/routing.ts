@@ -1,13 +1,13 @@
 // Hash routes for the static deployment. A hash route needs no server support (GitHub Pages serves one index.html), survives a reload and can be shared as
 // a link. Routes only choose WHERE the game opens: a mission link never bypasses the unlock rules (selectMission refuses a locked mission and says why),
 // and the Quick Demo keeps its own progress. The opening plays first, as for any visit, and the route is applied when it ends.
-export type OverlayRoute = "lab" | "codex" | "sandbox" | "settings" | "credits" | "share" | "challenge";
+export type OverlayRoute = "lab" | "codex" | "sandbox" | "settings" | "credits" | "share" | "challenge" | "crisis";
 export type Route =
   | { kind: "menu" } | { kind: "city" } | { kind: "demo" }
   | { kind: "overlay"; overlay: OverlayRoute; tab?: string }
   | { kind: "mission"; id: string };
 
-const OVERLAYS: Record<string, OverlayRoute> = { lab: "lab", "circuit-lab": "lab", codex: "codex", sandbox: "sandbox", settings: "settings", credits: "credits", share: "share", challenge: "challenge" };
+const OVERLAYS: Record<string, OverlayRoute> = { lab: "lab", "circuit-lab": "lab", codex: "codex", sandbox: "sandbox", settings: "settings", credits: "credits", share: "share", challenge: "challenge", crisis: "crisis" };
 const MISSION_ID = /^[A-Z][0-9]{1,2}$/;
 
 /** `#/demo`, `#/city`, `#/lab`, `#/codex`, `#/codex/research`, `#/mission/A1` ... Anything else (including no hash) is "no route". */

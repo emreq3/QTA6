@@ -38,10 +38,13 @@ export function monitoredRegions(gates: Json[], nData: number, nq: number): { an
 
 /** A suspect fault drawn on the diagram: wire `qubit`, right after gate `after` (null = at the start of the wire). */
 export interface FaultMarker { id: string; n: number; qubit: number; after: number | null; tone?: "real" | "phantom" | "inconsistent" | "none"; label: string }
-const MARK_FILL: Record<string, string> = { none: "#FFC857", real: "#E5395E", phantom: "#0FA573", inconsistent: "#8E84BD" };
+const MARKER_FILL: Record<string, string> = { none: "#FFC857", real: "#E5395E", phantom: "#0FA573", inconsistent: "#8E84BD" };
+/** A small labelled marker on a wire at a (possibly fractional) column: the injected error, the propagated Pauli, or an alarm (fault lab). */
+export interface Mark { q: number; col: number; label: string; tone: "inject" | "pauli" | "alarm" }
+const MARK_FILL = { inject: "#E0489E", pauli: "#FFC857", alarm: "#E0489E" } as const;
 
-export function CircuitView({ gates, nData, nAncilla = 0, selected = [], onToggle, showRegions = false, playKey, fired, markers = [] }:
-  { gates: Json[]; nData: number; nAncilla?: number; selected?: number[]; onToggle?: (q: number) => void; showRegions?: boolean; playKey?: number | string; fired?: number[]; markers?: FaultMarker[] }) {
+export function CircuitView({ gates, nData, nAncilla = 0, selected = [], onToggle, showRegions = false, playKey, fired, markers = [], marks = [] }:
+  { gates: Json[]; nData: number; nAncilla?: number; selected?: number[]; onToggle?: (q: number) => void; showRegions?: boolean; playKey?: number | string; fired?: number[]; markers?: FaultMarker[]; marks?: Mark[] }) {
   const { reducedMotion } = useSettings();
   const nq = nData + nAncilla;
   const { colOf, cols } = schedule(gates, nq);
@@ -83,7 +86,7 @@ export function CircuitView({ gates, nData, nAncilla = 0, selected = [], onToggl
               {interactive && <rect data-drop="sentinel" data-q={q} x={PAD_L - 8} y={y(q) - 22} width={W - PAD_L - 2} height={44} fill="transparent" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); if (!sel) onToggle!(q); }} />}{/* drop zone: a sentinel check dragged from the palette onto the wire */}
               <g className={interactive ? "edge-target" : undefined} onClick={() => interactive && onToggle!(q)} tabIndex={interactive ? 0 : undefined}
                  onKeyDown={(e) => { if (interactive && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onToggle!(q); } }}
-                 role={interactive ? "button" : undefined} aria-label={anc ? `ancilla ${q - nData}` : `q${q}: toggle sentinel on qubit ${q}`} aria-pressed={interactive ? sel : undefined}>
+                 role={interactive ? "button" : undefined} aria-label={anc ? `ancilla ${q - nData}` : interactive ? `q${q}: toggle sentinel on qubit ${q}` : `qubit ${q}`} aria-pressed={interactive ? sel : undefined}>
                 {interactive && <rect x={0} y={y(q) - 22} width={60} height={44} fill="transparent" />}{/* 44 px touch target around the 30 px label */}
                 <rect className="hit" x={4} y={y(q) - 15} width={52} height={30} rx={7} fill={sel ? "#FF71CE" : anc ? "#E3F8FF" : "#F3EDFF"} stroke={sel ? "#E0489E" : anc ? "#0092BB" : "#9F86E8"} strokeWidth={interactive ? 1.5 : 1} />
                 <text x={30} y={y(q) + 5} textAnchor="middle" fill="#1B1446" fontSize={12} fontFamily="JetBrains Mono, monospace">{anc ? `a${q - nData}` : `q${q}`}</text>
@@ -125,11 +128,18 @@ export function CircuitView({ gates, nData, nAncilla = 0, selected = [], onToggl
           return (
             <g key={mk.id} className="fault-marker">
               <title>{mk.label}</title>
-              <path d={`M${mx} ${my - 9}l9 9-9 9-9-9z`} fill={MARK_FILL[mk.tone ?? "none"]} stroke="#1B1446" strokeWidth={1.2} />
+              <path d={`M${mx} ${my - 9}l9 9-9 9-9-9z`} fill={MARKER_FILL[mk.tone ?? "none"]} stroke="#1B1446" strokeWidth={1.2} />
               <text x={mx} y={my + 3.5} textAnchor="middle" fontSize={10} fontWeight={700} fill="#1B1446" fontFamily="JetBrains Mono, monospace" aria-hidden="true">{mk.n}</text>
             </g>
           );
         })}
+        {marks.map((m, i) => (
+          <g key={`m${i}`} aria-hidden="true">
+            {m.tone === "inject" ? <circle cx={x(m.col)} cy={y(m.q)} r={13} fill="none" stroke={MARK_FILL.inject} strokeWidth={2.5} strokeDasharray="3 2" />
+              : <rect x={x(m.col) - 9} y={y(m.q) - 9} width={18} height={18} rx={4} fill={MARK_FILL[m.tone]} stroke="#1B1446" />}
+            <text x={x(m.col)} y={y(m.q) + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={m.tone === "inject" ? "#E0489E" : "#1B1446"} fontFamily="JetBrains Mono, monospace">{m.label}</text>
+          </g>
+        ))}
         {ph !== null && <line x1={PAD_L + ph * GATE_W} x2={PAD_L + ph * GATE_W} y1={PAD_T - 14} y2={H - 6} stroke="#E0489E" strokeWidth={2} strokeDasharray="4 3" />}
       </svg>
     </div>

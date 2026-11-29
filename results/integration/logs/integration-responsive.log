@@ -1,0 +1,11 @@
+viewport 320x568
+viewport 360x800
+viewport 390x844
+viewport 430x932
+viewport 768x1024
+viewport 1024x768
+viewport 844x390
+viewport 1280x720
+viewport 1366x768
+viewport 1920x1080
+checked 200 screen/viewport combinations; with problems: 0

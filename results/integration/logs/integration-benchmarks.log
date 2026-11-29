@@ -1,0 +1,6 @@
+results/correction/correction_fixed_rounds_standard.json: 415 numeric/text leaves compared, 0 differences, worst relative difference 0.00e+00
+results/correction/correction_standard.json: 538 numeric/text leaves compared, 0 differences, worst relative difference 0.00e+00
+results/detection/detection_standard.json: 8474 numeric/text leaves compared, 0 differences, worst relative difference 0.00e+00
+results/mitigation/mitigation_standard.json: 6139 numeric/text leaves compared, 0 differences, worst relative difference 0.00e+00
+results/optimization/optimization_standard.json: 357 numeric/text leaves compared, 0 differences, worst relative difference 0.00e+00
+TOTAL 5 protected benchmark files, 15923 leaves, 0 differences -> IDENTICAL (timings, revisions and machine fields ignored)

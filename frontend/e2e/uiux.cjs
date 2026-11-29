@@ -102,7 +102,14 @@ const sizes = [
           (document.querySelector("main")?.innerText || "").match(
             /\$[^$\n]{1,120}\$|\\(?:frac|sqrt|ket|rho|psi|begin)\b/g,
           ) || [];
+        const chartProblems = [];
+        for (const svg of document.querySelectorAll('.linechart svg')) {
+          const b=svg.getBoundingClientRect();
+          for(const t of svg.querySelectorAll('text')) { const a=t.getBoundingClientRect(); if(a.width && (a.left<b.left-1 || a.right>b.right+1 || a.top<b.top-1 || a.bottom>b.bottom+1)) chartProblems.push(t.textContent); }
+          for(const path of svg.querySelectorAll('path')) if(/NaN|Infinity/.test(path.getAttribute('d')||'')) chartProblems.push('non-finite chart path');
+        }
         return {
+          chartProblems,
           pageOverflow: document.documentElement.scrollWidth - innerWidth,
           metricProblems,
           labelProblems,
@@ -155,7 +162,7 @@ const sizes = [
   }
   const bad = rows.filter(
       (r) =>
-        r.pageOverflow > 1 ||
+        r.chartProblems.length || r.pageOverflow > 1 ||
         r.metricProblems.length ||
         r.labelProblems.length ||
         r.unequal.length ||

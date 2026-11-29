@@ -1,0 +1,22 @@
+audited A1
+audited A2
+audited A3
+audited A4
+audited A5
+audited A7
+audited A8
+audited A9
+audited D1
+audited D2
+audited D3
+audited D4
+audited D5
+audited D6
+audited D7
+audited D12
+audited M1
+rows 378 bad 0 errors [
+  'Error: page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at http://127.0.0.1:4173/\n' +
+    'Call log:\n' +
+    '\x1B[2m  - navigating to "http://127.0.0.1:4173/", waiting until "load"\x1B[22m\n'
+]

@@ -1,0 +1,944 @@
+{
+  "browser": "chromium",
+  "version": "156.0.8078.79",
+  "checks": [
+    {
+      "name": "1280x720 immediate studio",
+      "ok": true
+    },
+    {
+      "name": "1280x720 immediate skip preserves save",
+      "ok": true
+    },
+    {
+      "name": "1280x720 no session replay",
+      "ok": true
+    },
+    {
+      "name": "1280x720 studio one bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 studio fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 studio percentage",
+      "ok": true
+    },
+    {
+      "name": "1280x720 studio skip visible",
+      "ok": true
+    },
+    {
+      "name": "1280x720 studio layout",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bohr one bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bohr fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bohr percentage",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bohr skip visible",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bohr layout",
+      "ok": true
+    },
+    {
+      "name": "1280x720 feynman one bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 feynman fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 feynman percentage",
+      "ok": true
+    },
+    {
+      "name": "1280x720 feynman skip visible",
+      "ok": true
+    },
+    {
+      "name": "1280x720 feynman layout",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bell one bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bell fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bell percentage",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bell skip visible",
+      "ok": true
+    },
+    {
+      "name": "1280x720 bell layout",
+      "ok": true
+    },
+    {
+      "name": "1280x720 shor one bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 shor fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1280x720 shor percentage",
+      "ok": true
+    },
+    {
+      "name": "1280x720 shor skip visible",
+      "ok": true
+    },
+    {
+      "name": "1280x720 shor layout",
+      "ok": true
+    },
+    {
+      "name": "1280x720 ordered scientists",
+      "ok": true
+    },
+    {
+      "name": "1280x720 studio 2–3 seconds",
+      "ok": true
+    },
+    {
+      "name": "360x800 immediate studio",
+      "ok": true
+    },
+    {
+      "name": "360x800 immediate skip preserves save",
+      "ok": true
+    },
+    {
+      "name": "360x800 no session replay",
+      "ok": true
+    },
+    {
+      "name": "360x800 studio one bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 studio fixed bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 studio percentage",
+      "ok": true
+    },
+    {
+      "name": "360x800 studio skip visible",
+      "ok": true
+    },
+    {
+      "name": "360x800 studio layout",
+      "ok": true
+    },
+    {
+      "name": "360x800 bohr one bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 bohr fixed bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 bohr percentage",
+      "ok": true
+    },
+    {
+      "name": "360x800 bohr skip visible",
+      "ok": true
+    },
+    {
+      "name": "360x800 bohr layout",
+      "ok": true
+    },
+    {
+      "name": "360x800 feynman one bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 feynman fixed bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 feynman percentage",
+      "ok": true
+    },
+    {
+      "name": "360x800 feynman skip visible",
+      "ok": true
+    },
+    {
+      "name": "360x800 feynman layout",
+      "ok": true
+    },
+    {
+      "name": "360x800 bell one bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 bell fixed bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 bell percentage",
+      "ok": true
+    },
+    {
+      "name": "360x800 bell skip visible",
+      "ok": true
+    },
+    {
+      "name": "360x800 bell layout",
+      "ok": true
+    },
+    {
+      "name": "360x800 shor one bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 shor fixed bar",
+      "ok": true
+    },
+    {
+      "name": "360x800 shor percentage",
+      "ok": true
+    },
+    {
+      "name": "360x800 shor skip visible",
+      "ok": true
+    },
+    {
+      "name": "360x800 shor layout",
+      "ok": true
+    },
+    {
+      "name": "360x800 ordered scientists",
+      "ok": true
+    },
+    {
+      "name": "360x800 studio 2–3 seconds",
+      "ok": true
+    },
+    {
+      "name": "640x360 immediate studio",
+      "ok": true
+    },
+    {
+      "name": "640x360 immediate skip preserves save",
+      "ok": true
+    },
+    {
+      "name": "640x360 no session replay",
+      "ok": true
+    },
+    {
+      "name": "640x360 studio one bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 studio fixed bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 studio percentage",
+      "ok": true
+    },
+    {
+      "name": "640x360 studio skip visible",
+      "ok": true
+    },
+    {
+      "name": "640x360 studio layout",
+      "ok": true
+    },
+    {
+      "name": "640x360 bohr one bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 bohr fixed bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 bohr percentage",
+      "ok": true
+    },
+    {
+      "name": "640x360 bohr skip visible",
+      "ok": true
+    },
+    {
+      "name": "640x360 bohr layout",
+      "ok": true
+    },
+    {
+      "name": "640x360 feynman one bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 feynman fixed bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 feynman percentage",
+      "ok": true
+    },
+    {
+      "name": "640x360 feynman skip visible",
+      "ok": true
+    },
+    {
+      "name": "640x360 feynman layout",
+      "ok": true
+    },
+    {
+      "name": "640x360 bell one bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 bell fixed bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 bell percentage",
+      "ok": true
+    },
+    {
+      "name": "640x360 bell skip visible",
+      "ok": true
+    },
+    {
+      "name": "640x360 bell layout",
+      "ok": true
+    },
+    {
+      "name": "640x360 shor one bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 shor fixed bar",
+      "ok": true
+    },
+    {
+      "name": "640x360 shor percentage",
+      "ok": true
+    },
+    {
+      "name": "640x360 shor skip visible",
+      "ok": true
+    },
+    {
+      "name": "640x360 shor layout",
+      "ok": true
+    },
+    {
+      "name": "640x360 ordered scientists",
+      "ok": true
+    },
+    {
+      "name": "640x360 studio 2–3 seconds",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 immediate studio",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 immediate skip preserves save",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 no session replay",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 studio one bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 studio fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 studio percentage",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 studio skip visible",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 studio layout",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bohr one bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bohr fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bohr percentage",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bohr skip visible",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bohr layout",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 feynman one bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 feynman fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 feynman percentage",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 feynman skip visible",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 feynman layout",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bell one bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bell fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bell percentage",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bell skip visible",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 bell layout",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 shor one bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 shor fixed bar",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 shor percentage",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 shor skip visible",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 shor layout",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 ordered scientists",
+      "ok": true
+    },
+    {
+      "name": "1920x1080 studio 2–3 seconds",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 immediate studio",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 immediate skip preserves save",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 no session replay",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 studio one bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 studio fixed bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 studio percentage",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 studio skip visible",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 studio layout",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bohr one bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bohr fixed bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bohr percentage",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bohr skip visible",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bohr layout",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 feynman one bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 feynman fixed bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 feynman percentage",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 feynman skip visible",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 feynman layout",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bell one bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bell fixed bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bell percentage",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bell skip visible",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 bell layout",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 shor one bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 shor fixed bar",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 shor percentage",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 shor skip visible",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 shor layout",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 ordered scientists",
+      "ok": true
+    },
+    {
+      "name": "2560x1440 studio 2–3 seconds",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 immediate studio",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 immediate skip preserves save",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 no session replay",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 studio one bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 studio fixed bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 studio percentage",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 studio skip visible",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 studio layout",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bohr one bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bohr fixed bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bohr percentage",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bohr skip visible",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bohr layout",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 feynman one bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 feynman fixed bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 feynman percentage",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 feynman skip visible",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 feynman layout",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bell one bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bell fixed bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bell percentage",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bell skip visible",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 bell layout",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 shor one bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 shor fixed bar",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 shor percentage",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 shor skip visible",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 shor layout",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 ordered scientists",
+      "ok": true
+    },
+    {
+      "name": "3840x2160 studio 2–3 seconds",
+      "ok": true
+    },
+    {
+      "name": "studio skip preserves existing progress",
+      "ok": true
+    },
+    {
+      "name": "bohr skip preserves existing progress",
+      "ok": true
+    },
+    {
+      "name": "feynman skip preserves existing progress",
+      "ok": true
+    },
+    {
+      "name": "bell skip preserves existing progress",
+      "ok": true
+    },
+    {
+      "name": "shor skip preserves existing progress",
+      "ok": true
+    },
+    {
+      "name": "reduced motion no studio fade",
+      "ok": true
+    },
+    {
+      "name": "reduced motion automatic menu",
+      "ok": true
+    }
+  ],
+  "measurements": [
+    {
+      "viewport": "1280x720",
+      "studioTime": 2.6715,
+      "seen": [
+        {
+          "scene": "studio",
+          "time": 697.1999999992549,
+          "percent": 0
+        },
+        {
+          "scene": "bohr",
+          "time": 3368.699999999255,
+          "percent": 25
+        },
+        {
+          "scene": "feynman",
+          "time": 6026.0999999996275,
+          "percent": 50
+        },
+        {
+          "scene": "bell",
+          "time": 8691.5,
+          "percent": 75
+        },
+        {
+          "scene": "shor",
+          "time": 11356.099999999627,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "viewport": "360x800",
+      "studioTime": 2.599,
+      "seen": [
+        {
+          "scene": "studio",
+          "time": 290.90000000037253,
+          "percent": 0
+        },
+        {
+          "scene": "bohr",
+          "time": 2889.9000000003725,
+          "percent": 25
+        },
+        {
+          "scene": "feynman",
+          "time": 5548,
+          "percent": 50
+        },
+        {
+          "scene": "bell",
+          "time": 8237.400000000373,
+          "percent": 75
+        },
+        {
+          "scene": "shor",
+          "time": 10911.700000000186,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "viewport": "640x360",
+      "studioTime": 2.6565,
+      "seen": [
+        {
+          "scene": "studio",
+          "time": 659.5999999996275,
+          "percent": 0
+        },
+        {
+          "scene": "bohr",
+          "time": 3316.0999999996275,
+          "percent": 25
+        },
+        {
+          "scene": "feynman",
+          "time": 5994.0999999996275,
+          "percent": 50
+        },
+        {
+          "scene": "bell",
+          "time": 8640,
+          "percent": 75
+        },
+        {
+          "scene": "shor",
+          "time": 11331.099999999627,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "viewport": "1920x1080",
+      "studioTime": 2.8062999999998137,
+      "seen": [
+        {
+          "scene": "studio",
+          "time": 555.2999999998137,
+          "percent": 0
+        },
+        {
+          "scene": "bohr",
+          "time": 3361.5999999996275,
+          "percent": 25
+        },
+        {
+          "scene": "feynman",
+          "time": 6052.799999999814,
+          "percent": 50
+        },
+        {
+          "scene": "bell",
+          "time": 8690.299999999814,
+          "percent": 75
+        },
+        {
+          "scene": "shor",
+          "time": 11340.5,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "viewport": "2560x1440",
+      "studioTime": 2.6745,
+      "seen": [
+        {
+          "scene": "studio",
+          "time": 935,
+          "percent": 0
+        },
+        {
+          "scene": "bohr",
+          "time": 3609.5,
+          "percent": 25
+        },
+        {
+          "scene": "feynman",
+          "time": 6489.299999999814,
+          "percent": 50
+        },
+        {
+          "scene": "bell",
+          "time": 8944.600000000559,
+          "percent": 75
+        },
+        {
+          "scene": "shor",
+          "time": 11744.400000000373,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "viewport": "3840x2160",
+      "studioTime": 2.5732999999998136,
+      "seen": [
+        {
+          "scene": "studio",
+          "time": 327,
+          "percent": 0
+        },
+        {
+          "scene": "bohr",
+          "time": 2900.2999999998137,
+          "percent": 25
+        },
+        {
+          "scene": "feynman",
+          "time": 5599.4000000003725,
+          "percent": 50
+        },
+        {
+          "scene": "bell",
+          "time": 8230.900000000373,
+          "percent": 75
+        },
+        {
+          "scene": "shor",
+          "time": 10867.100000000559,
+          "percent": 100
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "ok": true
+}

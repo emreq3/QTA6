@@ -1,4 +1,4 @@
-// Scientific regression guard for the shipped campaign data: the 29 ORIGINAL missions (immutable) and the Phase VI side operations added later (A5, A7, ...).
+// Scientific regression guard for the shipped campaign data: the 37 story missions (immutable) and the Phase VI side operations added later (A5, A7, ...).
 //
 // WHAT THIS IS: a change detector. Every mission's scientific content (noise, resources, allowed actions, constraints, success conditions, the executed outcomes
 // and reference solutions replayed by the game, unlock rules) is hashed and compared with a golden digest committed with the code. If any of it changes, even by
@@ -29,14 +29,15 @@ const sha = (v: unknown) => createHash("sha256").update(canon(v)).digest("hex");
 const SCIENCE_FIELDS = ["id", "district", "order", "difficulty", "pillar", "kind", "noise_profile", "resources", "allowed_actions", "constraints", "success_conditions", "unlock_requires", "replay", "noise", "provenance", "ui", "outcomes", "reference", "config_public"] as const;
 const missionDigest = (m: Record<string, unknown>) => sha(Object.fromEntries(SCIENCE_FIELDS.map((k) => [k, m[k] ?? null])));
 
-/** The 29 missions of the original campaign. Their digests were recorded before any Phase VI work and must never change; later missions are listed separately. */
-export const ORIGINAL_29 = ["A1", "A2", "A3", "A4", "D1", "D2", "D3", "D4", "D5", "D6", "M1", "M2", "M3", "M4", "M5", "M6", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "O1", "O2", "O3", "O4", "N1"];
+/** The 37 story missions (the 29 of the original campaign plus the release-1.0 missions A8, A9, M7, M8, C9-C12, merged from mnoxu/qta6). Their digests must
+ *  not change without a review; the optional Phase VI side operations are listed separately. */
+export const STORY = ["A1", "A2", "A3", "A4", "A8", "A9", "D1", "D2", "D3", "D4", "D5", "D6", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "O1", "O2", "O3", "O4", "N1"];
 const all = campaign.missions as Record<string, unknown>[];
 const digestsOf = (pick: (id: string) => boolean) => Object.fromEntries(all.filter((m) => pick(m.id as string)).map((m) => [m.id as string, missionDigest(m)]));
 const current = {
   schema: campaign.schema,
-  missions: digestsOf((id) => ORIGINAL_29.includes(id)),
-  phase6_missions: digestsOf((id) => !ORIGINAL_29.includes(id)),
+  missions: digestsOf((id) => STORY.includes(id)),
+  phase6_missions: digestsOf((id) => !STORY.includes(id)),
   credit_prices: sha(campaign.credit_prices),
   test_vectors: sha(campaign.test_vectors),
   state_machine: sha(campaign.state_machine),
@@ -46,13 +47,13 @@ if (process.env.UPDATE_GOLDEN === "1") writeFileSync(goldenPath, JSON.stringify(
 const golden = JSON.parse(readFileSync(goldenPath, "utf8"));
 
 describe("scientific regression: shipped campaign data", () => {
-  it("has the 29 original missions in their original order, every other mission is a recorded Phase VI side operation, and ids are unique", () => {
+  it("has the 37 story missions in their order, every other mission is a recorded Phase VI side operation, and ids are unique", () => {
     const ids = all.map((m) => m.id as string);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.filter((i) => ORIGINAL_29.includes(i))).toEqual(ORIGINAL_29);
-    expect(Object.keys(golden.missions)).toEqual(ORIGINAL_29);
-    expect(Object.keys(golden.phase6_missions).sort()).toEqual(ids.filter((i) => !ORIGINAL_29.includes(i)).sort()); // nothing is counted that has no recorded digest
-    for (const m of all.filter((x) => !ORIGINAL_29.includes(x.id as string))) expect(m.role, `${m.id} must be an optional side operation`).toBe("side_operation");
+    expect(ids.filter((i) => STORY.includes(i))).toEqual(STORY);
+    expect(Object.keys(golden.missions)).toEqual(STORY);
+    expect(Object.keys(golden.phase6_missions).sort()).toEqual(ids.filter((i) => !STORY.includes(i)).sort()); // nothing is counted that has no recorded digest
+    for (const m of all.filter((x) => !STORY.includes(x.id as string))) expect(m.role, `${m.id} must be an optional side operation`).toBe("side_operation");
   });
 
   it("every mission's scientific content matches its golden digest (names the mission that changed)", () => {

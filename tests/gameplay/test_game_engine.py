@@ -30,8 +30,8 @@ def play(g: Game, mid: str) -> None:
 
 def test_campaign_data_validates_and_is_complete():
     validate(DATA)
-    assert len(DATA["missions"]) == 37 and len(DATA["districts"]) == 6  # 29 story missions + eight optional Phase VI side operations (A5, A7, D7, D12, M11, M12, O5, O7)
-    assert sum(1 for m in DATA["missions"] if m.get("role") != "side_operation") == 29
+    assert len(DATA["missions"]) == 45 and len(DATA["districts"]) == 6  # 37 story missions + eight optional Phase VI side operations (A5, A7, D7, D12, M11, M12, O5, O7)
+    assert sum(1 for m in DATA["missions"] if m.get("role") != "side_operation") == 37
     kinds = {m["kind"] for m in DATA["missions"]}
     assert {"detection", "mitigation", "decoding", "integrated", "experiment", "optimization"} <= kinds
     for m in DATA["missions"]:

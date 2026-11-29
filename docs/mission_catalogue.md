@@ -1,6 +1,6 @@
 # Current mission catalogue
 
-Verified against `frontend/public/data/campaign.json`: 6 districts, 29 main-story missions, 8 optional side operations, 37 total. Mission names, district membership, types and learning targets below follow the shipped data. No planned/unbuilt mission is counted.
+Verified shipped data: 6 districts, 37 story missions, 8 optional side operations, 45 total. The Quick Demo remains 6 original guided missions.
 
 | Mission ID | Mission name | District | Quantum physics concept | Gameplay objective (source learning target) | Mission type |
 |---|---|---|---|---|---|
@@ -10,6 +10,8 @@ Verified against `frontend/public/data/campaign.json`: 6 districts, 29 main-stor
 | A4 | Protect the Message | Ocean District | Three-qubit repetition code | The three-qubit repetition code corrects any single bit-flip but not phase errors. | Main story · repetition |
 | A5 | Spin the Sphere | Ocean District | Bloch-sphere rotations | Reach a target single-qubit state with as few gates as possible; see how each gate turns the Bloch vector. | Optional side operation · puzzle |
 | A7 | Quantum Link | Ocean District | Bell-state preparation | Build Bell states with H, CNOT and single-qubit gates; correlations in different bases tell the four Bell states apart. | Optional side operation · puzzle |
+| A8 | Circuit Workshop | Ocean District | Exact circuit state-vector simulation | Gates are operations: H makes a superposition, CNOT copies a bit into entanglement, X and Z flip a bit or a sign. | Main story · circuit |
+| A9 | Decoherence Control Room | Ocean District | Relaxation, dephasing and echo control | A slow frequency offset dephases a qubit (T2*); echo pulses refocus it, but cannot undo T1/T2 decay and add their own errors. | Main story · choice |
 | D1 | Sentinel Deployment | Neon Heights | Spacetime Pauli checks | Spacetime Pauli checks detect faults on the wires they monitor; post-selection keeps only quiet shots. | Main story · detection |
 | D2 | The Ancilla Budget | Neon Heights | Detection overhead and acceptance | Detection shows diminishing returns: each extra check adds gates that add faults and removes accepted shots. | Main story · detection |
 | D3 | Hidden Fault | Neon Heights | Syndrome-based fault diagnosis | A syndrome is consistent with many fault locations; only locations whose flow anticommutes with the fired checks qualify. | Main story · diagnosis |
@@ -24,6 +26,8 @@ Verified against `frontend/public/data/campaign.json`: 6 districts, 29 main-stor
 | M4 | The Variance Trap | Sunset Keys | Bias–variance trade-off | With few shots, a high-order extrapolation can increase total error because it amplifies statistical noise. | Main story · mitigation |
 | M5 | Adaptive Calibration | Sunset Keys | Neyman/adaptive allocation | Neyman allocation gives more shots to the terms that contribute most variance; pilot shots are an overhead. | Main story · mitigation |
 | M6 | Precision Under Pressure | Sunset Keys | Joint mitigation optimisation | Compose readout mitigation, ZNE and allocation under a fixed shot budget and compare against the Pareto front. | Main story · mitigation |
+| M7 | Coherent Build-up | Sunset Keys | Coherent error and Pauli twirling | Coherent errors add in amplitude and grow like the square of the depth; Pauli twirling turns them into random flips that add in probability. | Main story · choice |
+| M8 | PEC Budget | Sunset Keys | Probabilistic error cancellation and sampling variance | PEC is unbiased with the right noise model, but its variance grows exponentially with the number of noisy layers; a stale noise model leaves a bias no shot budget removes. | Main story · choice |
 | M11 | The Perfect Estimate | Sunset Keys | Noise-dependent mitigation portfolios | Compare no mitigation, readout calibration, zero-noise extrapolation and their combination by accuracy and by QPU time. On a quiet day, doing nothing can be the best answer. | Optional side operation · portfolio |
 | M12 | Operation Lost Frequencies | Sunset Keys | Multi-system shot allocation | Limited shots must be allocated across systems with different noise: calibration and extrapolation pay off only where the noise is, and only with enough shots to afford them. | Optional side operation · portfolio |
 | C1 | Syndrome Initiation | Crystal Heights | Repetition-code recovery | Syndromes locate single bit flips; a correct recovery restores the logical state exactly. | Main story · repetition |
@@ -34,10 +38,14 @@ Verified against `frontend/public/data/campaign.json`: 6 districts, 29 main-stor
 | C6 | Distance Decision | Crystal Heights | Code distance and qubit overhead | Larger distance needs more qubits; below the crossover noise level it suppresses logical errors, above it it does not. | Main story · distance |
 | C7 | Time Is a Resource | Crystal Heights | Space–time decoding | Repeated rounds expose measurement errors as time-like edges; the decoder must match in space-time. | Main story · decoding |
 | C8 | Human vs MWPM | Crystal Heights | Minimum-weight perfect matching | Compare validity, path cost and logical outcome; alternative corrections can be equally valid. | Main story · decoding |
+| C9 | Decoder Duel | Crystal Heights | MWPM versus union-find decoding | Decoders trade accuracy for computation: compare exact logical failure rates with the cost of each decoder. | Main story · choice |
+| C10 | Ambiguous Syndrome | Crystal Heights | Degeneracy and maximum-likelihood logical classes | The most likely single error is not always in the most likely logical class: decoding is about classes of errors (degeneracy). | Main story · choice |
+| C11 | Correlations Matter | Crystal Heights | Correlated matching in circuit-level noise | Correlated matching uses the decomposition of X-and-Z errors; better noise knowledge buys a lower logical failure at the same distance. | Main story · choice |
+| C12 | Twin Errors | Crystal Heights | Correlated pair errors and decoding assumptions | Equal single-qubit error rates do not mean equal noise: correlations show up in checks that compare qubits, and a decoder must know them. | Main story · choice |
 | O1 | Limited Qubits | Circuit Harbor | Constrained protection design | Constrained optimization over an enumerated action space. | Main story · optimization |
 | O2 | Calibration Drift | Circuit Harbor | Calibration drift and regret | Strategies tuned to stale noise estimates can lose to robust choices when the true noise has drifted. | Main story · drift |
 | O3 | Pareto Challenge | Circuit Harbor | Pareto dominance | Pareto dominance: no free lunch between fidelity, acceptance, gates and ancillas. | Main story · optimization |
 | O4 | Resource Crisis | Circuit Harbor | Shared detection/mitigation/correction budget | Allocate a shared budget across tasks while keeping their scientific metrics separate. | Main story · joint |
 | O5 | Hardware Shortage | Circuit Harbor | Physical-qubit constraints | A hardware limit counts physical qubits, not just ancillas. The best protection that fits is often far from the best protection that exists. | Optional side operation · optimization |
 | O7 | Efficient Factory | Circuit Harbor | Cost-efficient Pareto design | Multi-objective optimisation: fidelity, acceptance, extra gates and ancillas trade off; the best design inside a specification is the cheapest efficient one. | Optional side operation · optimization |
-| N1 | City-Wide Blackout | Nexus Downtown | Integrated quantum error budget | Allocate qubits, shots, rounds and credits across detection, mitigation and correction; each task keeps its own metric. | Main story · integrated |
+| N1 | Quantum Meltdown | Nexus Downtown | Integrated quantum error budget | Allocate qubits, shots, rounds and credits across detection, mitigation and correction; each task keeps its own metric. N1 judges three separate scientific tasks that share one budget: it does not apply detection, mitigation and correction one after another to the same circuit, which would be a research extension that has not been designed or validated here. | Main story · integrated |

@@ -43,3 +43,6 @@ results/uiux/screenshots/
 
 # Generated cinematic browser captures; selected WebP images are kept in docs.
 results/cinematic/screenshots/
+
+# Reproducible integration captures; selected WebP images are kept in docs.
+results/integration/screenshots/

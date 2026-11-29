@@ -40,14 +40,14 @@ describe("player profile", () => {
 });
 
 describe("main menu", () => {
-  it("offers the ten entries, Continue Game first when a save exists, and Quick Demo is prominent", () => {
+  it("offers the original entries plus Crisis Mode, Continue Game first when a save exists, and Quick Demo is prominent", () => {
     localStorage.setItem(SAVE_KEY, JSON.stringify(save(["A1"])));
     render(<App initialData={data} skipIntro />);
     const nav = screen.getByRole("navigation", { name: "Main menu" });
     const names = within(nav).getAllByRole("button").map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim());
     expect(names[0]).toMatch(/^Continue Game/);
-    for (const n of ["New Game", "Quick Demo", "City Map", "Circuit Lab", "Challenge Mode", "Scientific Sandbox", "Quantum Codex", "Settings", "Credits"]) expect(names.some((x) => x.startsWith(n)), n).toBe(true);
-    expect(names).toHaveLength(10);
+    for (const n of ["New Game", "Quick Demo", "City Map", "Circuit Lab", "Crisis Mode", "Challenge Mode", "Scientific Sandbox", "Quantum Codex", "Settings", "Credits"]) expect(names.some((x) => x.startsWith(n)), n).toBe(true);
+    expect(names).toHaveLength(11);
   });
 });
 

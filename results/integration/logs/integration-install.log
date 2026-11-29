@@ -1,0 +1,24 @@
+Obtaining file:///workspace/QTA6
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: qta6
+  Building editable for qta6 (pyproject.toml): started
+  Building editable for qta6 (pyproject.toml): finished with status 'done'
+  Created wheel for qta6: filename=qta6-1.0.0-0.editable-py3-none-any.whl size=10865 sha256=9b1c02b85037a3f8f3ed60e7c4aad3e67abcfdd7332a922ef5ce15d986733f40
+  Stored in directory: /tmp/pip-ephem-wheel-cache-1bsxlwfq/wheels/3b/43/39/3c84aaf5da9101ca13a62a976405d321a4c8a00b6ee2037c2a
+Successfully built qta6
+Installing collected packages: qta6
+  Attempting uninstall: qta6
+    Found existing installation: qta6 0.1.0
+    Uninstalling qta6-0.1.0:
+      Successfully uninstalled qta6-0.1.0
+Successfully installed qta6-1.0.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip

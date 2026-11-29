@@ -1,4 +1,4 @@
-// Plays the whole campaign (all 37 missions: the 29 story missions and the eight optional side operations, in unlock order, from a fresh save) in a real Chromium against a served
+// Plays the whole campaign (all 45 missions: the 37 story missions and the eight optional side operations, in unlock order, from a fresh save) in a real Chromium against a served
 // production build. Usage: node e2e/campaign.cjs [baseUrl] [outJson] [shotDir]
 const browsers = require("./browsers.cjs");
 const fs = require("fs");

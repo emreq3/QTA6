@@ -1,0 +1,68 @@
+
+> qta6-frontend@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 96 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                               0.66 kB │ gzip:   0.38 kB
+dist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2                4.92 kB
+dist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2                5.20 kB
+dist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2                5.46 kB
+dist/assets/orbitron-latin-900-normal-DrIi7unX.woff2          6.40 kB
+dist/assets/orbitron-latin-700-normal-4jsRXGGJ.woff2          6.52 kB
+dist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2          6.90 kB
+dist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2           10.34 kB
+dist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2          13.56 kB
+dist/assets/rajdhani-latin-500-normal-ByNUCHrt.woff2         15.08 kB
+dist/assets/rajdhani-latin-700-normal-BPDUZo87.woff2         15.68 kB
+dist/assets/rajdhani-latin-600-normal-CXCVEoA9.woff2         15.73 kB
+dist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2             16.40 kB
+dist/assets/KaTeX_Math-Italic-t53AETM-.woff2                 16.44 kB
+dist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2             16.78 kB
+dist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2                 16.98 kB
+dist/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2   21.16 kB
+dist/assets/inter-latin-400-normal-C38fXH4l.woff2            23.66 kB
+dist/assets/inter-latin-600-normal-LgqL8muc.woff2            24.45 kB
+dist/assets/KaTeX_Main-Bold-Cx986IdX.woff2                   25.32 kB
+dist/assets/KaTeX_Main-Regular-B22Nviop.woff2                26.27 kB
+dist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2                 28.07 kB
+dist/assets/katex-DypYxliu.css                               26.22 kB │ gzip:   7.39 kB
+dist/assets/index-vJqaoh9A.css                               49.14 kB │ gzip:  11.61 kB
+dist/assets/sfx-B2yiUegu.js                                   1.97 kB │ gzip:   0.87 kB
+dist/assets/Codex-BkOw1gCM.js                                 4.64 kB │ gzip:   1.79 kB
+dist/assets/Credits-D6gCL4_Y.js                               5.07 kB │ gzip:   2.20 kB
+dist/assets/tracks-X45TtJJh.js                                5.28 kB │ gzip:   2.62 kB
+dist/assets/voices-DdDJ9GtE.js                                6.11 kB │ gzip:   2.14 kB
+dist/assets/CircuitLab-CaYmPvk8.js                            6.38 kB │ gzip:   2.68 kB
+dist/assets/charts-DkWKwud6.js                                7.32 kB │ gzip:   2.74 kB
+dist/assets/LiveHistogram-Cw_HPRTf.js                         7.37 kB │ gzip:   2.96 kB
+dist/assets/Settings-DzG2rLyh.js                             11.17 kB │ gzip:   3.93 kB
+dist/assets/Crisis-Bb8C2Z5e.js                               11.63 kB │ gzip:   4.04 kB
+dist/assets/Sandbox-DhyIOisN.js                              18.29 kB │ gzip:   5.96 kB
+dist/assets/validate-D3Q-2Cue.js                             68.20 kB │ gzip:   6.78 kB
+dist/assets/MissionScreen-Bs6Boo1q.js                       137.82 kB │ gzip:  40.62 kB
+dist/assets/katex-tZ1cVlMg.js                               259.32 kB │ gzip:  77.75 kB
+dist/assets/index-BDdofG8C.js                               467.12 kB │ gzip: 152.39 kB
+
+✓ built in 1.06s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> qta6-frontend@1.0.0 verify:dist
+> node scripts/verify_dist.mjs dist
+
+  · assets/Sandbox-DhyIOisN.js: mentions a loopback address (check it is only a hint text)
+  · campaign.json: 45 missions, 5.86 MB raw, 321 kB gzip
+  · files: 54, total 9.06 MB; entry JS+CSS (gzip, excluding lazy chunks and data) 163 kB
+verify_dist: OK
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -8,7 +8,7 @@
 
 ## Project Overview
 
-QTA6 is a browser-based quantum strategy game set in Quantum City in 2046. As engineer Alex Morgan, the player restores a fictional city's failing systems by detecting, mitigating and correcting quantum errors within qubit, shot, round and credit budgets. Its campaign contains **6 districts, 29 main-story missions and 8 optional side operations: 37 implemented missions in total**. A separate **6-mission Quick Demo** introduces the core ideas without changing the campaign save.
+QTA6 is a browser-based quantum strategy game set in Quantum City in 2046. As engineer Alex Morgan, the player restores a fictional city's failing systems by detecting, mitigating and correcting quantum errors within qubit, shot, round and credit budgets. Its campaign contains **6 districts, 37 main-story missions and 8 optional side operations: 45 implemented missions in total**. A separate **6-mission Quick Demo** introduces the core ideas without changing the campaign save.
 
 The campaign replays scientifically labelled, precomputed simulation results. Circuit Lab and circuit puzzles additionally run exact state-vector calculations in the browser. The fictional city is not a claim about present-day quantum infrastructure. **No quantum-hardware execution is claimed.**
 
@@ -19,7 +19,7 @@ The campaign replays scientifically labelled, precomputed simulation results. Ci
 - No installation, terminal, account or Python is needed to play the online campaign. Progress is stored locally; Settings offers save-file export/import.
 - The optional live-science Sandbox requires the Python API; GitHub Pages does not run that backend. The game explains this distinction.
 
-GitHub Pages deployment and its Chromium/Firefox/WebKit live checks passed for the UI release in [this workflow run](https://github.com/emreq3/QTA6/actions/runs/46274137998). This is deployment evidence, not an availability guarantee. Direct live-site requests from the current documentation workspace are blocked by its network policy; the linked run supplies the recorded live verification. These documentation/Credits edits have not yet been pushed or published.
+GitHub Pages deployment and its Chromium/Firefox/WebKit live checks passed for the UI release in [this workflow run](https://github.com/emreq3/QTA6/actions/runs/46274137998). This is deployment evidence, not an availability guarantee. Direct live-site requests from the current documentation workspace are blocked by its network policy; the linked run supplies the recorded live verification. Deployment state is recorded by the linked Actions runs; local checks alone do not publish an update.
 
 | Play | Quick Demo |
 |---|---|
@@ -60,6 +60,8 @@ The opening starts on black with the original **GTU QOS GAMES PRESENTS** logo, f
 | A4 | Protect the Message | Ocean District | Three-qubit repetition code | The three-qubit repetition code corrects any single bit-flip but not phase errors. | Main story · repetition |
 | A5 | Spin the Sphere | Ocean District | Bloch-sphere rotations | Reach a target single-qubit state with as few gates as possible; see how each gate turns the Bloch vector. | Optional side operation · puzzle |
 | A7 | Quantum Link | Ocean District | Bell-state preparation | Build Bell states with H, CNOT and single-qubit gates; correlations in different bases tell the four Bell states apart. | Optional side operation · puzzle |
+| A8 | Circuit Workshop | Ocean District | Exact circuit state-vector simulation | Gates are operations: H makes a superposition, CNOT copies a bit into entanglement, X and Z flip a bit or a sign. | Main story · circuit |
+| A9 | Decoherence Control Room | Ocean District | Relaxation, dephasing and echo control | A slow frequency offset dephases a qubit (T2*); echo pulses refocus it, but cannot undo T1/T2 decay and add their own errors. | Main story · choice |
 | D1 | Sentinel Deployment | Neon Heights | Spacetime Pauli checks | Spacetime Pauli checks detect faults on the wires they monitor; post-selection keeps only quiet shots. | Main story · detection |
 | D2 | The Ancilla Budget | Neon Heights | Detection overhead and acceptance | Detection shows diminishing returns: each extra check adds gates that add faults and removes accepted shots. | Main story · detection |
 | D3 | Hidden Fault | Neon Heights | Syndrome-based fault diagnosis | A syndrome is consistent with many fault locations; only locations whose flow anticommutes with the fired checks qualify. | Main story · diagnosis |
@@ -74,6 +76,8 @@ The opening starts on black with the original **GTU QOS GAMES PRESENTS** logo, f
 | M4 | The Variance Trap | Sunset Keys | Bias–variance trade-off | With few shots, a high-order extrapolation can increase total error because it amplifies statistical noise. | Main story · mitigation |
 | M5 | Adaptive Calibration | Sunset Keys | Neyman/adaptive allocation | Neyman allocation gives more shots to the terms that contribute most variance; pilot shots are an overhead. | Main story · mitigation |
 | M6 | Precision Under Pressure | Sunset Keys | Joint mitigation optimisation | Compose readout mitigation, ZNE and allocation under a fixed shot budget and compare against the Pareto front. | Main story · mitigation |
+| M7 | Coherent Build-up | Sunset Keys | Coherent error and Pauli twirling | Coherent errors add in amplitude and grow like the square of the depth; Pauli twirling turns them into random flips that add in probability. | Main story · choice |
+| M8 | PEC Budget | Sunset Keys | Probabilistic error cancellation and sampling variance | PEC is unbiased with the right noise model, but its variance grows exponentially with the number of noisy layers; a stale noise model leaves a bias no shot budget removes. | Main story · choice |
 | M11 | The Perfect Estimate | Sunset Keys | Noise-dependent mitigation portfolios | Compare no mitigation, readout calibration, zero-noise extrapolation and their combination by accuracy and by QPU time. On a quiet day, doing nothing can be the best answer. | Optional side operation · portfolio |
 | M12 | Operation Lost Frequencies | Sunset Keys | Multi-system shot allocation | Limited shots must be allocated across systems with different noise: calibration and extrapolation pay off only where the noise is, and only with enough shots to afford them. | Optional side operation · portfolio |
 | C1 | Syndrome Initiation | Crystal Heights | Repetition-code recovery | Syndromes locate single bit flips; a correct recovery restores the logical state exactly. | Main story · repetition |
@@ -84,17 +88,43 @@ The opening starts on black with the original **GTU QOS GAMES PRESENTS** logo, f
 | C6 | Distance Decision | Crystal Heights | Code distance and qubit overhead | Larger distance needs more qubits; below the crossover noise level it suppresses logical errors, above it it does not. | Main story · distance |
 | C7 | Time Is a Resource | Crystal Heights | Space–time decoding | Repeated rounds expose measurement errors as time-like edges; the decoder must match in space-time. | Main story · decoding |
 | C8 | Human vs MWPM | Crystal Heights | Minimum-weight perfect matching | Compare validity, path cost and logical outcome; alternative corrections can be equally valid. | Main story · decoding |
+| C9 | Decoder Duel | Crystal Heights | MWPM versus union-find decoding | Decoders trade accuracy for computation: compare exact logical failure rates with the cost of each decoder. | Main story · choice |
+| C10 | Ambiguous Syndrome | Crystal Heights | Degeneracy and maximum-likelihood logical classes | The most likely single error is not always in the most likely logical class: decoding is about classes of errors (degeneracy). | Main story · choice |
+| C11 | Correlations Matter | Crystal Heights | Correlated matching in circuit-level noise | Correlated matching uses the decomposition of X-and-Z errors; better noise knowledge buys a lower logical failure at the same distance. | Main story · choice |
+| C12 | Twin Errors | Crystal Heights | Correlated pair errors and decoding assumptions | Equal single-qubit error rates do not mean equal noise: correlations show up in checks that compare qubits, and a decoder must know them. | Main story · choice |
 | O1 | Limited Qubits | Circuit Harbor | Constrained protection design | Constrained optimization over an enumerated action space. | Main story · optimization |
 | O2 | Calibration Drift | Circuit Harbor | Calibration drift and regret | Strategies tuned to stale noise estimates can lose to robust choices when the true noise has drifted. | Main story · drift |
 | O3 | Pareto Challenge | Circuit Harbor | Pareto dominance | Pareto dominance: no free lunch between fidelity, acceptance, gates and ancillas. | Main story · optimization |
 | O4 | Resource Crisis | Circuit Harbor | Shared detection/mitigation/correction budget | Allocate a shared budget across tasks while keeping their scientific metrics separate. | Main story · joint |
 | O5 | Hardware Shortage | Circuit Harbor | Physical-qubit constraints | A hardware limit counts physical qubits, not just ancillas. The best protection that fits is often far from the best protection that exists. | Optional side operation · optimization |
 | O7 | Efficient Factory | Circuit Harbor | Cost-efficient Pareto design | Multi-objective optimisation: fidelity, acceptance, extra gates and ancillas trade off; the best design inside a specification is the cheapest efficient one. | Optional side operation · optimization |
-| N1 | City-Wide Blackout | Nexus Downtown | Integrated quantum error budget | Allocate qubits, shots, rounds and credits across detection, mitigation and correction; each task keeps its own metric. | Main story · integrated |
+| N1 | Quantum Meltdown | Nexus Downtown | Integrated quantum error budget | Allocate qubits, shots, rounds and credits across detection, mitigation and correction; each task keeps its own metric. N1 judges three separate scientific tasks that share one budget: it does not apply detection, mitigation and correction one after another to the same circuit, which would be a research extension that has not been designed or validated here. | Main story · integrated |
 
-Names, district membership, mission kinds and objectives are verified against [the shipped campaign data](frontend/public/data/campaign.json). The table uses each mission's source learning target; pass/fail predicates and resource caps remain in the game data. Optional operations are not required to complete the 29-mission story.
+Names, district membership, mission kinds and objectives are verified against [the shipped campaign data](frontend/public/data/campaign.json). The table uses each mission's source learning target; pass/fail predicates and resource caps remain in the game data. Optional operations are not required to complete the 37-mission story.
 
 The Quick Demo uses **A2, D1, M2, C3, C6 and N1** as six guided steps with isolated progress. Planned content in design documents is excluded from the implemented totals. [Standalone catalogue](docs/mission_catalogue.md).
+
+## Integrated features from mnoxu-features
+
+The existing intro, GTU QOS GAMES identity, team credits and text-containment fixes are retained. The catalogue now includes eight additional story missions (A8, A9, M7, M8, C9–C12), with **45 missions total**. The existing 37 missions remain present.
+
+- **70 verified variants across 14 missions**, loaded by district; the Quick Demo keeps the original scenarios.
+- **Crisis Mode** is available from the main menu and city map: four rounds of drifting noise, shared shots/qubits, calibration decisions and carried credits. Its records are separate from campaign progression.
+- **Fault Lab** traces X/Y/Z propagation and sentinel checks. Residual-operator comparisons distinguish a cleared syndrome from logical recovery.
+- **Lesson links** in Settings open a selected mission/variant/sample without overwriting campaign progress.
+- **Grading separates success and efficiency:** new attempts missing a goal score 0; passing attempts score 60–100 by relative efficiency. Existing save records/best scores are retained, not retroactively regraded. This is a pedagogical game rule, not a physical observable.
+- **Scientific Sandbox** adds charts, same-budget comparisons and exports; it still requires the optional local API. New campaign tasks replay executed model results or clearly labelled exact browser calculations.
+- **Typed data validation** checks generated Python/JSON Schema/TypeScript contracts and rejects invalid missions with a reason.
+
+Screenshots from the verified integrated production build (original intro images above are retained):
+
+| Crisis Mode | Fault Lab |
+| --- | --- |
+| ![Four-round crisis result](docs/screenshots/integration/crisis.webp) | ![Interactive fault propagation](docs/screenshots/integration/fault-lab.webp) |
+| Circuit Workshop result | Correlations Matter result |
+| ![Circuit Workshop metrics and result](docs/screenshots/integration/circuit-result.webp) | ![Correlated matching result and rendered mathematics](docs/screenshots/integration/correlation-result.webp) |
+
+Models and limits are stated per mission: toy PEC/twirling examples, simplified decoder comparisons and circuit-level correlated matching are not claims of hardware advantage. [Integration evidence and limitations](docs/mnoxu_integration.md).
 
 ## Scientific Foundations
 
@@ -136,6 +166,8 @@ flowchart LR
 The precomputed campaign runs without a backend. React/TypeScript handle play, KaTeX renders mathematics, procedural SVG supplies the artwork, and Web Audio synthesizes music/effects. [Architecture](docs/architecture.md) · [API](docs/frontend_and_api.md) · [Data contract](docs/game_data_contract.md).
 
 ## Testing and Validation
+
+The mnoxu integration passed **393 Python tests and 356 frontend tests**, the generated-contract check and production build. A fresh-save browser run completed **45/45 missions** with no raw LaTeX across 157 campaign screen states. The preserved intro and new Crisis/Fault Lab/lesson-link flows are covered separately; [current integration evidence](docs/mnoxu_integration.md) distinguishes initial failures and final checks.
 
 The UI release recorded **330 passing Python tests**, **326 passing frontend tests**, a successful production build, a fresh-save **37/37 mission** browser playthrough and **792 screen/viewport checks** with zero reported geometry/raw-LaTeX issues. The latter cover 640×360, 1280×720, 1920×1080, 2560×1440, 3840×2160 and a 360×800 phone viewport. Local axe scans reported zero violations in 68 game screens and the mobile intro; automated scans do not establish full accessibility compliance.
 
