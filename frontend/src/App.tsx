@@ -13,7 +13,7 @@ import { Share } from "./screens/Share";
 import { SettingsProvider, useSettings } from "./settings";
 import { GameProvider, useGame } from "./store";
 import { UiProvider, useUi } from "./ui";
-import { CircuitLab, Codex, Credits, MissionScreen, Sandbox, SettingsScreen } from "./screens/lazy";
+import { CircuitLab, Codex, Credits, Crisis, MissionScreen, Sandbox, SettingsScreen } from "./screens/lazy";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { hashFor, parseHash, type OverlayRoute, type Route } from "./routing";
 import { ErrorBoundary } from "./components/ErrorBoundary";
@@ -38,7 +38,7 @@ function Screen() {
 }
 
 const SCREEN_TITLE: Record<string, string> = { main_menu: "Main menu", district_selection: "City map", mission_briefing: "Mission briefing", strategy_configuration: "Mission workspace", resource_allocation: "Mission workspace", experiment_execution: "Mission workspace", scientific_analysis: "Mission workspace", replay: "Mission workspace", mission_success: "Mission complete", mission_failure: "Mission result", campaign_complete: "Campaign complete" };
-const OVERLAY_TITLE: Record<string, string> = { codex: "Quantum Codex", sandbox: "Scientific sandbox", settings: "Settings", credits: "Credits", lab: "Circuit Lab", share: "Share Game", challenge: "Challenge Mode" };
+const OVERLAY_TITLE: Record<string, string> = { codex: "Quantum Codex", sandbox: "Scientific sandbox", settings: "Settings", credits: "Credits", lab: "Circuit Lab", share: "Share Game", challenge: "Challenge Mode", crisis: "Crisis mode" };
 
 /** Opens the screen named by the address (#/demo, #/city, #/lab, #/codex, #/mission/A1 ...) and keeps the address in step with the game. */
 function useHashRoutes(introActive: boolean) {
@@ -127,6 +127,7 @@ function Shell() {
         {overlay === "lab" && <CircuitLab onClose={close} />}
         {overlay === "share" && <Share onClose={close} />}
         {overlay === "challenge" && <Challenge onClose={close} />}
+        {overlay === "crisis" && <Crisis onClose={close} />}
       </main>
       {phone && !introActive && <QPhone onClose={() => setPhone(false)} />}
       <footer className="center muted small site-foot" inert={introActive}>

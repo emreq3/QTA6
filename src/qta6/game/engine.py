@@ -17,6 +17,7 @@ from typing import Any
 from ..correction.manual import DecodingInstance, GraphEdge, evaluate_correction
 from ..core.resources import ResourceError
 from .economy import MissionWallet
+from .grading import grade_live
 
 SAVE_SCHEMA = "qta6.save/2"
 LEGACY_SAVE_SCHEMAS = ("qta6.save/1",)  # migrated on load (v2 only adds the per-mission failure counter)
@@ -213,7 +214,8 @@ class Game:
         res["explanation"] = fb.correction_feedback(res)
         res["instance"] = instance_id
         res["reference_revealed"] = {"hidden_logical_flip": hid["hidden_logical_flip"], "mwpm_edges": hid["mwpm_edges"],
-                                     "mwpm_logical_correct": hid["mwpm_logical"] == hid["hidden_logical_flip"]}
+                                     "mwpm_logical_correct": hid["mwpm_logical"] == hid["hidden_logical_flip"],
+                                     "hidden_error": hid.get("hidden_error"), "paths": hid.get("paths")}
         self.go(State.SCIENTIFIC_ANALYSIS)
         self.solved[instance_id] = bool(res["success"]) or self.solved.get(instance_id, False)
         res["mission_success"] = self._instances_done()
@@ -236,7 +238,7 @@ class Game:
         tp = len(true & sel)
         precision = tp / len(sel) if sel else 0.0
         recall = tp / len(true) if true else 1.0
-        res = {"precision": precision, "recall": recall, "success": sel == true, "score": round(100 * (precision + recall) / 2, 1),
+        res = {"precision": precision, "recall": recall, "success": sel == true, "score": grade_live(sel == true, 1.0),
                "revealed": {"hidden_fault": m["reference"]["hidden_fault_id"], "hidden_outcome": m["reference"]["hidden_outcome"],
                             "syndromes": m["reference"]["syndromes"]},
                "explanation": {"plain": "Every location whose fault flips exactly the fired checks is consistent with the alarm." if sel == true else
@@ -267,7 +269,30 @@ class Game:
                                      "math": r"$F=|\langle\psi|\phi_s\rangle|^2$ with $|\phi_s\rangle$ the normalised data state in the ancilla pattern $s$ produced by the fault.",
                                      "refs": ["research/03_error_detection.md"]},
                      "revealed": {"labels": truth, "reasons": m["reference"]["reasons"]}}
+        res["score"] = grade_live(res["success"], 1.0)  # mission result first (qta6.game.grading)
         self.go(State.SCIENTIFIC_ANALYSIS)
+        self.last_result = res
+        return res
+
+    def submit_circuit(self, instance_id: str, gates: list[list]) -> dict:
+        """Circuit puzzle: evaluate a submitted gate list with Qiskit (no resource cost)."""
+        from ..scenarios.circuit_puzzle import evaluate
+        if self.current is None:
+            raise InvalidAction("no mission selected")
+        m = self.missions[self.current]
+        if m["kind"] != "circuit":
+            raise InvalidAction("this mission has no circuit puzzle")
+        inst = next((i for i in m["ui"]["instances"] if i["id"] == instance_id), None)
+        ref = next((r for r in m["reference"]["instances"] if r["id"] == instance_id), None)
+        if inst is None or ref is None:
+            raise InvalidAction(f"unknown instance '{instance_id}'")
+        self._begin_run(f"circuit:{instance_id}", {})
+        res = evaluate(inst, ref, gates, m["ui"]["max_gates"])
+        res["score"] = grade_live(res["success"], min(1.0, res["reference_gates"] / max(1, res["gates_used"])))
+        res["instance"] = instance_id
+        self.go(State.SCIENTIFIC_ANALYSIS)
+        self.solved[instance_id] = bool(res["success"]) or self.solved.get(instance_id, False)
+        res["mission_success"] = self._instances_done()
         self.last_result = res
         return res
 
@@ -282,11 +307,11 @@ class Game:
         if self.state != State.SCIENTIFIC_ANALYSIS or self.last_result is None or self.current is None:
             raise InvalidAction("nothing to resolve")
         m = self.missions[self.current]
-        if m["kind"] in ("decoding", "repetition"):
+        if m["kind"] in ("decoding", "repetition", "circuit"):
             ok = self._instances_done()
         else:
             ok = bool(self.last_result.get("success"))
-        if not ok and m["kind"] in ("decoding", "repetition"):
+        if not ok and m["kind"] in ("decoding", "repetition", "circuit"):
             self.go(State.STRATEGY_CONFIGURATION)  # more instances remain: keep playing without failing the mission
             return self.state
         score = float(self.last_result.get("score") or 0.0)
@@ -351,12 +376,18 @@ def finalize_decoding(res: dict, mode: str) -> dict:
         res["success"] = bool(res["valid"] and res["clears_syndrome"] and res["path_cost"] <= res["mwpm_cost"] + 1e-9)
     else:
         res["success"] = bool(res["valid"] and res["logically_correct"])
-    if res["valid"]:
-        res["score"] = round(100 * (0.6 * bool(res["logically_correct"]) + 0.2 * bool(res["clears_syndrome"])
-                                    + 0.2 * max(0.0, 1 - max(0.0, res["path_cost"] - res["mwpm_cost"]) / 3)), 1)
-    else:
-        res["score"] = 0.0
+    # success is the gate (qta6.game.grading): a failed correction scores 0; a passing one 60-100 by its cost efficiency against MWPM
+    eff = decoding_efficiency(res)
+    res["efficiency"] = round(eff, 4) if res["success"] else None
+    res["score"] = grade_live(res["success"], eff)
     return res
+
+
+def decoding_efficiency(res: dict) -> float:
+    """MWPM cost / your cost (1 when your correction is at least as light as MWPM's)."""
+    if not res.get("valid") or not res.get("path_cost"):
+        return 1.0
+    return min(1.0, res["mwpm_cost"] / res["path_cost"])
 
 
 def evaluate_decoding(instance: dict, hidden: dict, chosen: list[int]) -> dict:

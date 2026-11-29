@@ -155,8 +155,17 @@ export function RepetitionWorkspace() {
             <div key={i.id} className="panel" style={{ margin: "8px 0" }}>
               <strong>Message {i.id.slice(1)}</strong> {i.required ? "" : <span className="chip">bonus</span>} {solved[i.id] && <span className="ok"><Icon name="check" /> recovered</span>}
               <div className="row">
-                <svg viewBox="0 0 260 64" width="260" role="img" aria-label={`Three data qubits and two parity checks; syndrome ${i.syndrome.join("")}`}>
-                  {[0, 1, 2].map((q) => <g key={q}><circle cx={40 + q * 90} cy={40} r={15} fill="#F3EDFF" stroke="#8F3FE0" strokeWidth={2} /><text x={40 + q * 90} y={44} textAnchor="middle" fontSize={11} fill="#1B1446" fontFamily="JetBrains Mono, monospace">q{q}</text></g>)}
+                <svg viewBox="0 0 260 64" width="260" role="group" aria-label={`Error Hunter: three data qubits and two parity checks; syndrome ${i.syndrome.join("")}. Select a qubit to apply X to it.`}>
+                  {[0, 1, 2].map((q) => {
+                    const hit = out && out.instance === i.id && out.injected_error === `X${q}`;
+                    return (
+                      <g key={q} role="button" tabIndex={state === "strategy_configuration" ? 0 : -1} className="edge-target" aria-label={`apply X to q${q} of message ${i.id.slice(1)}`}
+                         onClick={() => state === "strategy_configuration" && run(`${i.id}|${q}`)} onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && state === "strategy_configuration") { e.preventDefault(); run(`${i.id}|${q}`); } }}>
+                        <circle cx={40 + q * 90} cy={40} r={22} fill="transparent" />
+                        <circle cx={40 + q * 90} cy={40} r={15} fill={hit ? "#FF71CE" : "#F3EDFF"} stroke={hit ? "#E0489E" : "#8F3FE0"} strokeWidth={2} className={hit ? "pulse-dot" : undefined} />
+                        <text x={40 + q * 90} y={44} textAnchor="middle" fontSize={11} fill="#1B1446" fontFamily="JetBrains Mono, monospace">q{q}</text>
+                      </g>);
+                  })}
                   {[0, 1].map((c) => <g key={c}><rect x={72 + c * 90} y={4} width={28} height={18} rx={3} fill={i.syndrome[c] ? "#FF71CE" : "#E3F8FF"} stroke="#0092BB" /><text x={86 + c * 90} y={17} textAnchor="middle" fontSize={11} fill={i.syndrome[c] ? "#1B1446" : "#1B1446"} fontWeight={700}>{i.syndrome[c] ? "1 !" : "0"}</text></g>)}
                 </svg>
                 <span className="muted small"><ScientificText text={String.raw`syndrome $(Z_0Z_1,\,Z_1Z_2)=(${i.syndrome.join(",")})$`} /></span>

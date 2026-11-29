@@ -2,7 +2,10 @@
 // they come from the precomputed campaign data (produced by the Python engine). The only arithmetic is
 // set algebra for manual decoding, which is verified against Python-generated conformance vectors.
 
-export type Json = any; // campaign data is schema-validated on the Python side
+// The campaign itself is typed (src/generated/campaign.ts, generated from the Python models) and validated against the generated schema
+// when it loads (src/validate.ts). `Json` remains only as the escape hatch for per-kind presentation data inside the mission workspaces,
+// whose shape that validation has already guaranteed.
+export type Json = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 export const SAVE_SCHEMA = "qta6.save/2";
 export const LEGACY_SAVE_SCHEMAS = ["qta6.save/1"]; // migrated on load: v2 only adds the failure counter
@@ -133,7 +136,7 @@ export function lockReason(progress: Progress, mission: Json, data: Json): strin
 
 // ---- Quick Demo ---------------------------------------------------------------------------------------
 // A curated path through six of the campaign's own missions (nothing is re-simulated or re-labelled). Each has a verified winning
-// strategy (tests/gameplay/test_campaign_solvability.py plays all 29), and demo progress is stored apart from the campaign save.
+// strategy (tests/gameplay/test_campaign_solvability.py plays all 36), and demo progress is stored apart from the campaign save.
 export interface DemoStep { id: string; concept: string }
 export const DEMO_STEPS: DemoStep[] = [
   { id: "A2", concept: "A simple error: some noise is invisible in the wrong measurement basis." },
@@ -215,6 +218,55 @@ export function evaluateTriage(truth: Record<string, string>, chosen: Record<str
   const right = ids.filter((c) => chosen[c] === truth[c]);
   const wrong = ids.filter((c) => c in chosen && chosen[c] !== truth[c]);
   return { correct: right.length, total: ids.length, wrong, unlabelled, success: wrong.length === 0 && unlabelled.length === 0, score: Math.round((1000 * right.length) / ids.length) / 10 };
+}
+
+// ---- verified mission variants (mirrors qta6.export.campaign.apply_variant) ----
+/** Number of scenarios of a mission: the original plus its verified variants. */
+export const scenarioCount = (m: Json): number => 1 + (m?.variants_index?.length ?? 0);
+/** The mission as played with variant `v` (null = the original): the variant replaces the scientific payload and any text it overrides. */
+export function applyVariant(m: Json, v: Json | null, index: number): Json {
+  if (!v) return { ...m, variant: { id: "v0", label: "original scenario", index: 0, of: scenarioCount(m) } };
+  const { id, label, params: _p, lesson: _l, ...payload } = v;
+  return { ...m, ...payload, variant: { id, label, index, of: scenarioCount(m) } };
+}
+/** Which scenario an attempt plays: the original first, then each finished attempt moves to the next verified variant. */
+export const scenarioFor = (m: Json, finishedAttempts: number): number => finishedAttempts % scenarioCount(m);
+
+// ---- grading (mirrors qta6.game.grading: success is the gate, efficiency is ranked only among passing plans) ----
+export const PASS_FLOOR = 60;
+/** 0 for a failed attempt; 60-100 for a passing one (60 + 40 x efficiency). */
+export function gradeLive(success: boolean, efficiency: number): number {
+  return success ? Math.round(10 * (PASS_FLOOR + (100 - PASS_FLOOR) * Math.max(0, Math.min(1, efficiency)))) / 10 : 0;
+}
+/** MWPM cost / your cost, capped at 1 (mirrors qta6.game.engine.decoding_efficiency). */
+export function decodingEfficiency(valid: boolean, pathCost: number | null, mwpmCost: number): number {
+  if (!valid || !pathCost) return 1;
+  return Math.min(1, mwpmCost / pathCost);
+}
+
+// ---- residual operator after a correction (mirrors qta6.correction.manual.residual_analysis) ----
+export interface XCheck { index: number; support: number[] }
+export interface Residual { residual: number[]; class: "stabilizer" | "logical" | "syndrome_left"; stabilizers: number[] | null }
+
+const xorSet = (ids: number[]) => { const s = new Set<number>(); for (const i of ids) { if (s.has(i)) s.delete(i); else s.add(i); } return s; };
+
+/** residual = injected error XOR correction: a product of X-type checks (harmless), a logical X (the qubit is flipped), or not syndrome-free. */
+export function residualAnalysis(edges: Edge[], checks: XCheck[], hidden: number[], chosen: number[]): Residual {
+  const h = xorSet(hidden), c = xorSet(chosen);
+  const residual = [...h].filter((i) => !c.has(i)).concat([...c].filter((i) => !h.has(i))).sort((a, b) => a - b);
+  const byId = new Map(edges.map((e) => [e.id, e] as const));
+  const syn = new Set<number>();
+  const flip = (n: number) => (syn.has(n) ? syn.delete(n) : syn.add(n));
+  let obs = 0;
+  for (const i of residual) { const e = byId.get(i)!; flip(e.u); if (e.v !== null) flip(e.v); obs ^= e.obs; }
+  if (syn.size) return { residual, class: "syndrome_left", stabilizers: null };
+  if (obs) return { residual, class: "logical", stabilizers: null };
+  const target = residual.join(",");
+  for (let mask = 0; mask < 1 << checks.length; mask++) {
+    const acc = xorSet(checks.flatMap((ck, k) => ((mask >> k) & 1 ? ck.support : [])));
+    if ([...acc].sort((a, b) => a - b).join(",") === target) return { residual, class: "stabilizer", stabilizers: checks.filter((_, k) => (mask >> k) & 1).map((ck) => ck.index) };
+  }
+  throw new Error("a syndrome-free residual with even logical parity must be a product of X checks");
 }
 
 // ---- action keys -----------------------------------------------------------------------------------

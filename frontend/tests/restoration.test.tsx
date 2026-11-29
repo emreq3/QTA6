@@ -16,7 +16,7 @@ const all = (axes: number) => save(Object.fromEntries(data.missions.map((m: { id
 describe("restoration arithmetic", () => {
   it("an empty save is 0 % and Critical, in every district and in the city", () => {
     const p = emptyProgress();
-    expect(cityRestoration(data, p)).toMatchObject({ done: 0, total: 37, percent: 0, status: "Critical" });
+    expect(cityRestoration(data, p)).toMatchObject({ done: 0, total: 45, percent: 0, status: "Critical" });
     for (const d of data.districts) expect(districtRestoration(data, p, d.id)).toMatchObject({ percent: 0, status: "Critical" });
   });
   it("a mission is worth 70 points for solving it and 10 per star; an unsolved one is worth nothing", () => {
@@ -27,20 +27,20 @@ describe("restoration arithmetic", () => {
   });
   it("a district is the mean of its missions; status follows the thresholds and Restored needs every mission solved", () => {
     const academy = data.missions.filter((m: { district: string }) => m.district === "academy").map((m: { id: string }) => m.id);
-    expect(academy).toHaveLength(6); // A1-A4, A5 and A7
+    expect(academy).toHaveLength(8); // A1-A4, the side operations A5 and A7, and A8-A9
     const one = save({ [academy[0]]: { best_score: 1, attempts: 1 } });
-    expect(districtRestoration(data, one, "academy")).toMatchObject({ done: 1, total: 6, percent: 13, status: "Critical" }); // 80/6
-    const two = save({ [academy[0]]: { best_score: 1, attempts: 1 }, [academy[1]]: { best_score: 1, attempts: 1 } });
-    expect(districtRestoration(data, two, "academy")).toMatchObject({ percent: 27, status: "Stabilizing" });
-    const four = save(Object.fromEntries(academy.slice(0, 4).map((id: string) => [id, { best_score: 1, attempts: 1, axes: 7 }])));
-    expect(districtRestoration(data, four, "academy")).toMatchObject({ percent: 67, status: "Recovery" });
+    expect(districtRestoration(data, one, "academy")).toMatchObject({ done: 1, total: 8, percent: 10, status: "Critical" }); // 80/8
+    const three = save(Object.fromEntries(academy.slice(0, 3).map((id: string) => [id, { best_score: 1, attempts: 1 }])));
+    expect(districtRestoration(data, three, "academy")).toMatchObject({ percent: 30, status: "Stabilizing" }); // 240/8
+    const five = save(Object.fromEntries(academy.slice(0, 5).map((id: string) => [id, { best_score: 1, attempts: 1, axes: 7 }])));
+    expect(districtRestoration(data, five, "academy")).toMatchObject({ percent: 63, status: "Recovery" }); // 500/8
     const all6 = save(Object.fromEntries(academy.map((id: string) => [id, { best_score: 1, attempts: 1 }])));
-    expect(districtRestoration(data, all6, "academy")).toMatchObject({ done: 6, percent: 80, status: "Restored" });
+    expect(districtRestoration(data, all6, "academy")).toMatchObject({ done: 8, percent: 80, status: "Restored" });
     expect(STATUS_AT.stabilizing).toBeLessThan(STATUS_AT.recovery);
   });
-  it("all 37 missions at three stars is 100 % Restored; with one star each it is 80 %; nothing exceeds 100", () => {
-    expect(cityRestoration(data, all(7))).toMatchObject({ percent: 100, status: "Restored", stars: 111, maxStars: 111 });
-    expect(cityRestoration(data, all(1))).toMatchObject({ percent: 80, status: "Restored", stars: 37 });
+  it("all 45 missions at three stars is 100 % Restored; with one star each it is 80 %; nothing exceeds 100", () => {
+    expect(cityRestoration(data, all(7))).toMatchObject({ percent: 100, status: "Restored", stars: 135, maxStars: 135 });
+    expect(cityRestoration(data, all(1))).toMatchObject({ percent: 80, status: "Restored", stars: 45 });
   });
   it("it cannot be farmed: the same save always gives the same number, replays cannot push a mission past three stars", () => {
     const p = all(7);
@@ -56,8 +56,8 @@ describe("restoration on the map", () => {
     localStorage.setItem(SAVE_KEY, JSON.stringify(save({ A1: { best_score: 50, attempts: 1 }, A2: { best_score: 60, attempts: 1, axes: 7 } })));
     render(<App initialData={data} skipIntro />);
     const chip = await screen.findByText(/City restoration/);
-    expect(chip).toHaveTextContent("City restoration 5 % · Critical"); // (80 + 100) / 37 = 4.9
-    expect(within(screen.getByRole("tablist", { name: "Districts" })).getByRole("tab", { name: /Ocean District/ })).toHaveTextContent("30 % Stabilizing");
+    expect(chip).toHaveTextContent("City restoration 4 % · Critical"); // (80 + 100) / 45 = 4
+    expect(within(screen.getByRole("tablist", { name: "Districts" })).getByRole("tab", { name: /Ocean District/ })).toHaveTextContent("23 % Critical");
   });
   it("is absent from the Quick Demo hub", async () => {
     window.history.replaceState(null, "", "/#/demo");

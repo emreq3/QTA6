@@ -24,6 +24,7 @@ from ..detection.faults import FaultLocation, enumerate_locations, syndrome_of_f
 from ..game import feedback as fb
 from ..game.economy import credit_cost
 from ..game.engine import _units
+from ..game.grading import grade_table
 from ..game.missions import DET_PAYLOAD, _m
 from ..game.scoring import Component, lower_better, higher_better, score_from_components
 from ..mitigation.experiments import Strategy, evaluate_strategy, make_task, prepare_task_data
@@ -502,6 +503,15 @@ def _build_one(m: dict, size: dict) -> dict:
     for o in outcomes.values():
         if o.get("feasible") is not False and "units" not in o:
             o["units"] = _units({"kind": m["kind"]}, o)
+    if outcomes:  # mission result first, efficiency among passing plans second (qta6.game.grading), as for the story missions
+        texts = ui.get("condition_text") or {}  # compact portfolio rows keep their condition wording once in ui: lend it for the verdicts
+        for o in outcomes.values():
+            for c in o.get("conditions") or []:
+                c.setdefault("text", texts.get(c["id"], c["id"]))
+        ref["grading"] = grade_table(outcomes, dict(m["resources"]["caps"]), m["resources"].get("credits"), credit_cost)
+        if texts:
+            for o in outcomes.values():
+                o["conditions"] = [{k: v for k, v in c.items() if k != "text"} for c in o.get("conditions") or []]
     entry = {k: v for k, v in m.items() if k != "config"}
     entry["role"] = "side_operation"
     entry["noise"] = B.noise_info(m["noise_profile"])

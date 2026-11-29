@@ -27,7 +27,7 @@ export function MapScreen() {
 }
 
 function CampaignMap() {
-  const { data, progress, selectMission, go, isUnlocked, notice, mode } = useGame();
+  const { data, progress, selectMission, go, isUnlocked, notice, mode, dataIssues } = useGame();
   const { sfx } = useSettings();
   const missions: Json[] = data?.missions ?? [];
   const districts: Json[] = data?.districts ?? [];
@@ -59,6 +59,7 @@ function CampaignMap() {
           <span className="chip"><Icon name="star" /> {total} / {missions.length} missions</span>
         </span>
       </div>
+      {dataIssues.length > 0 && <p className="warn small" role="status">{dataIssues.length} mission{dataIssues.length > 1 ? "s are" : " is"} unavailable because {dataIssues.length > 1 ? "their" : "its"} data failed validation: {dataIssues.map((d) => `${d.id} (${d.errors[0]})`).join("; ")}.</p>}
       {notice && <p className="notice" role="alert">{notice}</p>}
       {mode !== "demo" && <OperatorPanel />}
       {objective && (
