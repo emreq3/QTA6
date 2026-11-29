@@ -33,6 +33,8 @@ Both PNG and SVG QR codes are decoded back to the exact game/demo URLs during do
 
 [![QTA6: Quantum City gameplay trailer](frontend/public/media/QTA6_teaser.webp)](https://emreq3.github.io/QTA6/video.html)
 
+**[▶ Full walkthrough demo (2:44)](submission/demo/QTA6_walkthrough.mp4)**: the updated interface, Quick Demo missions, Crisis Mode, Fault Lab, Circuit Lab and the Codex, with English captions.
+
 [Download MP4](submission/demo/QTA6_teaser.mp4) · [English captions](submission/demo/QTA6_teaser.srt) · [Capture and editing notes](submission/demo/README.md) · [Archival branch demo (2:08)](submission/demo/QTA6_demo.mp4)
 
 

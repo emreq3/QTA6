@@ -7,6 +7,7 @@ One coherent package for the QuantumGrad Qiskit Fall Fest 2026 entry (Beyond tra
 | [`SUBMIT_THIS.md`](SUBMIT_THIS.md) | exact form answers, link decision, owner actions |
 | [`project_writeup.md`](project_writeup.md) / [`.pdf`](project_writeup.pdf) / [`.tex`](project_writeup.tex) | the short write-up (the `.tex` is pandoc-generated and not compiled) |
 | [`presentation/`](presentation) | seven-slide deck (`.pptx` and a PDF export), built from the real screenshots and benchmark data |
+| [`demo/QTA6_walkthrough.mp4`](demo/QTA6_walkthrough.mp4) | current full walkthrough (2 min 44 s, captioned, silent): updated interface, Quick Demo missions D1/M2/C3/N1, Crisis Mode, Fault Lab, Circuit Lab, Codex |
 | [`demo/QTA6_teaser.mp4`](demo/QTA6_teaser.mp4) | current short trailer: English captions, original game music, real production footage; [watch online](https://emreq3.github.io/QTA6/video.html) |
 | [`demo/QTA6_demo.mp4`](demo/QTA6_demo.mp4) | archival scripted, silent recording, also present on mnoxu-features (2 min 8 s; older UI) |
 | [`release/`](release) | `QTA6-v1.0-static.zip` (the playable game, no install) and its SHA-256 |

@@ -1,3 +1,9 @@
+# Full walkthrough demo
+
+[`QTA6_walkthrough.mp4`](QTA6_walkthrough.mp4): **163.6 seconds (2:44), 1280×720, 25 fps H.264, silent, English captions burned in**. SHA-256 `77f8a2e6736a913b5a247fa075f15dba11184ac546918452ff20d8eb0d939666`.
+
+It shows the current build with the updated interface: the opening, the main menu, the 45-mission City Map, the Quick Demo missions D1, M2, C3 and N1 played through the real interface, three rounds of Crisis Mode, the Fault Lab tracing one error through the D1 circuit until two sentinels fire, a Bell state in the Circuit Lab and the Codex mathematics. Every frame is a real Chromium capture of the production build. Playwright drives the clicks, so this is a scripted demonstration, not a human playthrough. The footage does not claim quantum-hardware execution.
+
 # Current gameplay trailer
 
 [Watch online](https://emreq3.github.io/QTA6/video.html) · [MP4](QTA6_teaser.mp4) · [English SRT](QTA6_teaser.srt) · [Metadata and SHA-256](QTA6_teaser.json)
