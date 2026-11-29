@@ -1,0 +1,60 @@
+
+> qta6-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 82 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                               0.66 kB │ gzip:   0.38 kB
+dist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2                4.92 kB
+dist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2                5.20 kB
+dist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2                5.46 kB
+dist/assets/orbitron-latin-900-normal-DrIi7unX.woff2          6.40 kB
+dist/assets/orbitron-latin-700-normal-4jsRXGGJ.woff2          6.52 kB
+dist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2          6.90 kB
+dist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2           10.34 kB
+dist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2          13.56 kB
+dist/assets/rajdhani-latin-500-normal-ByNUCHrt.woff2         15.08 kB
+dist/assets/rajdhani-latin-700-normal-BPDUZo87.woff2         15.68 kB
+dist/assets/rajdhani-latin-600-normal-CXCVEoA9.woff2         15.73 kB
+dist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2             16.40 kB
+dist/assets/KaTeX_Math-Italic-t53AETM-.woff2                 16.44 kB
+dist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2             16.78 kB
+dist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2                 16.98 kB
+dist/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2   21.16 kB
+dist/assets/inter-latin-400-normal-C38fXH4l.woff2            23.66 kB
+dist/assets/inter-latin-600-normal-LgqL8muc.woff2            24.45 kB
+dist/assets/KaTeX_Main-Bold-Cx986IdX.woff2                   25.32 kB
+dist/assets/KaTeX_Main-Regular-B22Nviop.woff2                26.27 kB
+dist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2                 28.07 kB
+dist/assets/katex-DypYxliu.css                               26.22 kB │ gzip:   7.39 kB
+dist/assets/index-g7qFPbHC.css                               44.08 kB │ gzip:  10.65 kB
+dist/assets/sfx-O4Zwm4Oi.js                                   1.97 kB │ gzip:   0.87 kB
+dist/assets/Codex-Cgdr8WGB.js                                 4.63 kB │ gzip:   1.80 kB
+dist/assets/Credits-B9MGTCbo.js                               5.07 kB │ gzip:   2.20 kB
+dist/assets/tracks-DiwCO9Nw.js                                5.28 kB │ gzip:   2.62 kB
+dist/assets/voices-Bo3gN9DC.js                                6.11 kB │ gzip:   2.14 kB
+dist/assets/CircuitLab-CcB4ZmDF.js                            6.38 kB │ gzip:   2.69 kB
+dist/assets/Sandbox-CumslPoU.js                               6.80 kB │ gzip:   2.32 kB
+dist/assets/LiveHistogram-CwLX7jP3.js                         7.37 kB │ gzip:   2.96 kB
+dist/assets/Settings-ggAWj0GR.js                              8.82 kB │ gzip:   3.22 kB
+dist/assets/MissionScreen-DjS3PtlT.js                       104.50 kB │ gzip:  30.57 kB
+dist/assets/katex-tZ1cVlMg.js                               259.32 kB │ gzip:  77.75 kB
+dist/assets/index-BwvyCPuq.js                               449.64 kB │ gzip: 146.44 kB
+
+✓ built in 353ms
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> qta6-frontend@0.1.0 verify:dist
+> node scripts/verify_dist.mjs dist
+
+  · assets/Sandbox-CumslPoU.js: mentions a loopback address (check it is only a hint text)
+  · campaign.json: 37 missions, 4.27 MB raw, 227 kB gzip
+  · files: 46, total 5.55 MB; entry JS+CSS (gzip, excluding lazy chunks and data) 156 kB
+verify_dist: OK

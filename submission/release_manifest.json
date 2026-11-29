@@ -1,18 +1,20 @@
 {
  "project": "QTA6 \u2014 Quantum City",
- "repository": "https://github.com/emreq3/quantumgrad",
- "verified_at_commit": "1c0f04da40f892baf51b3b37b83df8c4cbc53422",
- "note": "later commits may change documentation only; the static archive's VERSION.txt names the frontend source commit it was built from",
+ "repository": "https://github.com/emreq3/QTA6",
+ "verified_at_commit": null,
+ "prepared_from_commit": "0ef43099cc8ac7fba545c00ca77ff9af5db70d3b",
+ "working_tree_state": "uncommitted changes",
+ "note": "Prepared artifact checksums; not a claim that the uncommitted revision was published. The retained static archive names its original source commit in VERSION.txt.",
  "files": [
   {
    "path": "submission/README.md",
-   "bytes": 1597,
-   "sha256": "cb1b8d277c6319ac42dee08bce7c4e3f89d0434ce9c51e77663d6d3a653fd153"
+   "bytes": 2954,
+   "sha256": "38494c2decb89a5b25ee872201a472175bbe705cabceb394cf5510394b42c45e"
   },
   {
    "path": "submission/SUBMIT_THIS.md",
-   "bytes": 8445,
-   "sha256": "f180ed42d95f874832e3390e71fc0303f945f57547e9570d7c2723e29f50ae70"
+   "bytes": 7778,
+   "sha256": "87a14c6ef4dd9478f9d9622519a128ec01a1883869da3d62164e317a0c449258"
   },
   {
    "path": "submission/audio_previews/README.md",
@@ -185,29 +187,39 @@
    "sha256": "09487761e23f9642ff0663849d58f8de3f668e0b03033610a32a5be12edc3043"
   },
   {
+   "path": "submission/presentation/QTA6_presentation.html",
+   "bytes": 2929931,
+   "sha256": "9a7bf6724582b24918fc78b8c4edf2fcd2f808c2e0dfea7e7ff8d74c713b675d"
+  },
+  {
    "path": "submission/presentation/QTA6_presentation.pdf",
-   "bytes": 706656,
-   "sha256": "a7c21e631e4cf52834ad996e04dfe5a36293162695d2db3bc01bb79d623c180a"
+   "bytes": 2547864,
+   "sha256": "cb660c004d79da12ec2a7ba9e2534acde0c16768d9b86c4d915901c6ccff9aa9"
   },
   {
    "path": "submission/presentation/QTA6_presentation.pptx",
-   "bytes": 2372542,
-   "sha256": "32de1edafe48a5baa24fa603f8a231c4ba82e78cc1bdc144bda8e6af20dd53f3"
+   "bytes": 2191142,
+   "sha256": "4cf77b0897dece592ea06f32be67ce90a0d2670eab2acaeb9aa5aa368b2b4a64"
+  },
+  {
+   "path": "submission/presentation/gtu-qos-games-logo.png",
+   "bytes": 111215,
+   "sha256": "03e2cb22ce45774361a0e56ca67f679c4cdbe89325d0aa5d6ecdfea68d2cd209"
   },
   {
    "path": "submission/project_writeup.md",
-   "bytes": 18712,
-   "sha256": "f39aa5fd7c3051688da01370516e70774cbedf08c4b631218501fbc062261475"
+   "bytes": 18954,
+   "sha256": "f801f986d01a40438d73db54f509bd7395fb0c35591ab5fa3682fe89c5ca19f4"
   },
   {
    "path": "submission/project_writeup.pdf",
-   "bytes": 2058488,
-   "sha256": "e0337470b781d99a3df4e0730e0da231658f5d5cfea0775c647f83131462b3a8"
+   "bytes": 1665661,
+   "sha256": "e8f2b71ea0645ce069a106dab0e32336e34e852a3f9a81acd958ef8cebc74d89"
   },
   {
    "path": "submission/project_writeup.tex",
-   "bytes": 24801,
-   "sha256": "ce89825203dc4061b6957fdc6b53e5d18db7845ecd72ba64a0717d7dd2d329df"
+   "bytes": 24813,
+   "sha256": "1efbf39c2f4290deb4a653a1b68a051d94de72e41f0d02229327dbd898cf8f1c"
   },
   {
    "path": "submission/release/QTA6-v1.0-static.zip",
@@ -235,9 +247,69 @@
    "sha256": "67663142385d8b820ee7ab3adaabc2e7333cb14b3a755d9ec625c7dfe2cf17a3"
   },
   {
+   "path": "submission/screenshots/correction.webp",
+   "bytes": 96116,
+   "sha256": "465f2844aa4e57d478a404680ccd8d0505d0100ae25634048b48f1907ba9b723"
+  },
+  {
+   "path": "submission/screenshots/demo.webp",
+   "bytes": 75844,
+   "sha256": "9ee180201ad22b85833883f060d7c897cf42373fac74ef8e9d7b5c6c7a7f472c"
+  },
+  {
+   "path": "submission/screenshots/final.webp",
+   "bytes": 78408,
+   "sha256": "ddbf3ad168b19206d4af2cb02e8d06e56efb87b97d1048ed2ff61a0b3086c00b"
+  },
+  {
+   "path": "submission/screenshots/intro.webp",
+   "bytes": 105448,
+   "sha256": "aed44f3ec6bf0ecfca6f8a33f1a28a5464a622ea76665f64fb628a1e6b97c4a0"
+  },
+  {
+   "path": "submission/screenshots/menu.webp",
+   "bytes": 71730,
+   "sha256": "140e9b9d7dfd3d783ab6bd7448e3f20d4bd1b77a42b2cb4a3c0d559ff28e58d5"
+  },
+  {
+   "path": "submission/screenshots/result.webp",
+   "bytes": 75996,
+   "sha256": "7a4f0710deebc3a83ee2ebe54d2f522dd94ed30bc0aed3f29f42d012c0af2346"
+  },
+  {
    "path": "notebooks/qta6_scientific_demo.ipynb",
    "bytes": 173517,
    "sha256": "972990768feb67a083d3530c9ae478b34cda840d42d82d4e18ac13ee5551902b"
+  },
+  {
+   "path": "README.md",
+   "bytes": 21815,
+   "sha256": "b70c1de7ddddd039cb6ab9475de348879c900c88c1370e45fa42e0bf5d639d14"
+  },
+  {
+   "path": "docs/ai_assistance.md",
+   "bytes": 4049,
+   "sha256": "9bf5b1af08a5a295e35b93c13dbfec1b175172494753f6fc345dde4615d36fa9"
+  },
+  {
+   "path": "docs/ai_assistance_history.md",
+   "bytes": 7854,
+   "sha256": "9ced6df3a08fff3affd0d0a4fd1eaf89fabdefb4d21a4564ee908eececcd892c"
+  },
+  {
+   "path": "docs/team_contributions.md",
+   "bytes": 679,
+   "sha256": "561a8bc2c543d7998675db9330549453503911e9355a72a75ab6772a1dd0cc9d"
+  },
+  {
+   "path": "docs/mission_catalogue.md",
+   "bytes": 8498,
+   "sha256": "d1479fdf8d4020f3b5b9cdcbddc5ae386e8a38619f442049685ef6fc6087e319"
+  },
+  {
+   "path": "docs/documentation_update.md",
+   "bytes": 5125,
+   "sha256": "076dcc9553cccac2db80c2ccea339e1bb60acae4b8a133060500208754550553"
   }
  ]
 }

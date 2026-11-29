@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "districts": 6,
+  "main_missions": 29,
+  "side_operations": 8,
+  "total_missions": 37,
+  "demo_ids": [
+    "A2",
+    "D1",
+    "M2",
+    "C3",
+    "C6",
+    "N1"
+  ],
+  "names": [
+    "Emre Yücel",
+    "Atakan Berkan Karadeniz",
+    "Mert Efe Sakaroğlu",
+    "Kadir Korkut"
+  ],
+  "local_link_errors": [],
+  "report_scientific_methods_and_results_unchanged": true,
+  "scientific_source_data_and_workflows_unchanged": true
+}

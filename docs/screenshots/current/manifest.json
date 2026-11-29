@@ -1,0 +1,158 @@
+{
+  "base": "http://127.0.0.1:4173/",
+  "recorded_at": "2026-11-29T14:53:06.857Z",
+  "browser": "chromium",
+  "version": "156.0.8078.79",
+  "note": "Seeded showcase save unlocks screens; recorded workspace results were executed through real UI drivers.",
+  "captures": [
+    {
+      "name": "intro",
+      "screen": "Integrated opening; single bar and Skip Intro",
+      "seeded_progress": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "file": "intro.webp",
+      "sha256": "aed44f3ec6bf0ecfca6f8a33f1a28a5464a622ea76665f64fb628a1e6b97c4a0"
+    },
+    {
+      "name": "menu",
+      "screen": "Main menu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "menu.webp",
+      "sha256": "140e9b9d7dfd3d783ab6bd7448e3f20d4bd1b77a42b2cb4a3c0d559ff28e58d5"
+    },
+    {
+      "name": "city",
+      "screen": "Six-district city map",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "city.webp",
+      "sha256": "2e032c4244949365ce3067a6fc60e6f0f2638096ee608eadd54641e9ec3762cf"
+    },
+    {
+      "name": "qphone",
+      "screen": "Q-PHONE",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "qphone.webp",
+      "sha256": "4e4ca24d4eaabe217513fbfc7ea4275ba24b3badaa2a5e249ccd6432a3e25402"
+    },
+    {
+      "name": "detection",
+      "screen": "Executed mission workspace",
+      "mission": "D1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "detection.webp",
+      "sha256": "32c50f5b76e4a47fed24f7bf6f37d00f118247ce7ccb89273bb89ca02b671c70"
+    },
+    {
+      "name": "result",
+      "screen": "Executed result; contained metric labels",
+      "mission": "D1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "result.webp",
+      "sha256": "7a4f0710deebc3a83ee2ebe54d2f522dd94ed30bc0aed3f29f42d012c0af2346"
+    },
+    {
+      "name": "mitigation",
+      "screen": "Executed mission workspace",
+      "mission": "M2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "mitigation.webp",
+      "sha256": "dabd2d2162aecfa3fe353b61c797ca2ad2fb331a91726e1076f44fb52203bfa0"
+    },
+    {
+      "name": "correction",
+      "screen": "Executed mission workspace",
+      "mission": "C3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "correction.webp",
+      "sha256": "465f2844aa4e57d478a404680ccd8d0505d0100ae25634048b48f1907ba9b723"
+    },
+    {
+      "name": "final",
+      "screen": "Executed mission workspace",
+      "mission": "N1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "final.webp",
+      "sha256": "ddbf3ad168b19206d4af2cb02e8d06e56efb87b97d1048ed2ff61a0b3086c00b"
+    },
+    {
+      "name": "lab",
+      "screen": "Circuit Lab",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "lab.webp",
+      "sha256": "adc1a7fb4dd7aa40630d6d12a71fc20d215218a8d8404eb73400d0c57b3c7c26"
+    },
+    {
+      "name": "credits",
+      "screen": "Developer names and separate AI disclosure",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "credits.webp",
+      "sha256": "5af558759b576401a6f666b2cd21c7930c89b6f18d85e580fb8b378f9f95541d"
+    },
+    {
+      "name": "demo",
+      "screen": "Six-step Quick Demo",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "local production build",
+      "seeded_progress": true,
+      "file": "demo.webp",
+      "sha256": "9ee180201ad22b85833883f060d7c897cf42373fac74ef8e9d7b5c6c7a7f472c"
+    }
+  ]
+}

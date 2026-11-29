@@ -29,6 +29,6 @@ export function normalizeApiBase(v: string): string | null {
   }
 }
 
-/** Team member names are not recorded anywhere in the repository; list them here when known (shown in Credits). */
-export const TEAM_MEMBERS: string[] = [];
+/** Developers and creators supplied by the project owner; no individual role allocation. */
+export const TEAM_MEMBERS: string[] = ["Emre Yücel", "Atakan Berkan Karadeniz", "Mert Efe Sakaroğlu", "Kadir Korkut"];
 export const REPO_OWNER = "emreq3";

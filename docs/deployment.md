@@ -2,14 +2,9 @@
 
 Target address: **<https://emreq3.github.io/QTA6/>** (Quick Demo: <https://emreq3.github.io/QTA6/#/demo>).
 
-**Status, stated plainly:** the game, the deployment workflow and the live-site check are in the repository and pass every test that can be run without the real URL. **The site is not confirmed online**, because two things are outside what the development environment can do:
+**Current deployment evidence (29 November 2026):** GitHub Pages deployment and its three-engine live checks completed successfully in [workflow run 46274137998](https://github.com/emreq3/QTA6/actions/runs/46274137998). The published target is the game/demo URL above. Direct github.io requests from this workspace are blocked by the environment network policy; this statement relies on the published run, not a local HTTP success. Current uncommitted documentation/Credits changes are not yet deployed.
 
-1. GitHub Pages must be switched on **once by the repository owner** (the environment's GitHub access can neither change repository settings nor read the Pages settings; `has_pages` is `false` and the About "Website" field is empty at the time of writing).
-2. The environment's network cannot reach `*.github.io`, so the published site could not be opened from here. The live check (`frontend/e2e/live_check.cjs`) is therefore wired to run **inside GitHub Actions after every deployment**, where it can.
-
-Nothing in the README, the game or the submission files claims that the link works.
-
-## Owner steps (about two minutes)
+## Existing configuration and redeployment (reference)
 
 1. Repository → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. Repository → **Actions → "Deploy static game (GitHub Pages)" → Run workflow** (branch `main`). This always attempts a deployment. When it finishes, the three **live check** jobs show whether the published site passes (opening, menu, deep links, reload, 404 page, data file, honest Sandbox, no failed request).
