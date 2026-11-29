@@ -1,0 +1,21 @@
+{
+  "expected": {
+    "qr-game": "https://emreq3.github.io/QTA6/",
+    "qr-demo": "https://emreq3.github.io/QTA6/#/demo"
+  },
+  "decoded": {
+    "qr-game.png": [
+      "https://emreq3.github.io/QTA6/"
+    ],
+    "qr-game.svg": [
+      "https://emreq3.github.io/QTA6/"
+    ],
+    "qr-demo.png": [
+      "https://emreq3.github.io/QTA6/#/demo"
+    ],
+    "qr-demo.svg": [
+      "https://emreq3.github.io/QTA6/#/demo"
+    ]
+  },
+  "ok": true
+}

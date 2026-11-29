@@ -1,0 +1,32 @@
+{
+  "qta6": "0.1.0",
+  "git_revision": "unknown+dirty",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "cpu_count": 5,
+  "ram_gb": 33.3,
+  "disk_free_gb": 62.9,
+  "node": "v24.22.3",
+  "packages": {
+    "python": "3.12.14",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-paulice": "0.3",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.4",
+    "fastapi": "0.165.0"
+  },
+  "checks": {
+    "qiskit+aer+paulice detection": "ok (0.10s)",
+    "mitigation (aer + sampling)": "ok (0.16s)",
+    "stim+pymatching surface code": "ok (0.01s)"
+  }
+}

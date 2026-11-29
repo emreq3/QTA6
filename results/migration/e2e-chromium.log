@@ -1,0 +1,92 @@
+
+> qta6-frontend@0.1.0 e2e
+> node e2e/run_all.cjs
+
+
+=== e2e: campaign
+{"completed_in_save":37,"states_scanned_for_raw_latex":130,"raw_latex_states":0,"missions":37,"passed":37,"failed":0,"campaign_complete_screen":true,"seconds":40.794} no console errors
+
+=== e2e: demo
+{"steps":6,"passed":6,"demoCompleteShown":true,"campaignSaveUntouched":true,"demoCompleted":6,"automatedSeconds":4.577} no console issues
+
+=== e2e: opening
+{"browser":"chromium","version":"156.0.8078.79","checks":{"starts at once (no click wall)":true,"the studio screen shows the logo and no button, menu or card":true,"the studio logo is centred on the black screen":true,"four segments in the loading bar, LOADING... and a percentage":true,"the formulas on the poster are LaTeX (KaTeX), not drawn text":true,"the poster's drawing contains no SVG text (all formulas are typeset)":true,"studio screen, then four posters in order: Bohr, Feynman, Bell, Shor":true,"the studio screen lasts 5 s plus the engine's first paint (4.6-9 s)":true,"posters 1-3 last one bar each, within the paint latency of a slow runner (1.8-3.8 s)":true,"any two neighbouring posters together last two bars (4.4-6.3 s)":true,"posters 2-4 take three bars from the screen's point of view (7.5-9.5 s)":true,"the whole sequence ends by itself (14.5-22 s)":true,"the loading percentage only ever goes up, from the first poster to 100 %":true,"lands on the playable main menu":true,"Escape skips at once (under 600 ms)":true,"the menu is there after the skip":true,"the opening is not replayed on reload in the same session":true,"the Skip button works":true,"reduced motion: still posters (no camera animation)":true,"reduced motion: shorter (under 11 s) and the same studio screen and four posters":true,"phone: the portrait is horizontally inside the screen (the slow camera may bleed the shoulders off the bottom edge)":true,"phone: the title is readable inside the screen and above the portrait":true,"phone: no horizontal overflow":true,"phone: a tap skips":true},"measured":{"scene_order":["studio","bohr","feynman","bell","shor"],"scene_seconds":[5.15,2.67,2.67,2.7],"total_seconds":16.14,"progress_values":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100],"three_bars_seconds":8.32,"skip_ms":25,"reduced_total_seconds":7.76},"issues":[],"ok":true}
+
+=== e2e: n1_paths
+{"states_scanned":15,"raw_latex":[],"browser":"chromium","version":"156.0.8078.79","failing_plan":"0|none#unmitigated#3000#3","winning_plan":"2|none#readout#9000#5","checks":{"nothing_spent_before_execute":true,"failure_marked":true,"alternate_ending_shown":true,"advice_shown":true,"not_saved_as_complete":true,"retry_restores_full_budget":true,"all_three_restored":true,"success_ending_shown":true,"saved_as_complete":true,"no_raw_latex_visible":true},"issues":[],"ok":true}
+
+=== e2e: math
+{"screens":66,"katex":336,"errors":0,"raw":0,"overflow":0,"wideWithoutScroll":0,"notHidden":0} no console issues
+
+=== e2e: keyboard
+PASS A1 completed with the keyboard only (menu → map → briefing → measure → result) 
+PASS a lattice error target can be toggled on with Enter 
+PASS Ctrl+Z undoes the last toggle from the keyboard 
+PASS a correction was selected, submitted and evaluated with the keyboard only (Enter and Space both work) 
+PASS opening a dialog moves focus into it 
+PASS Tab stays trapped inside the dialog 
+PASS Escape closes the dialog and focus returns to the control that opened it 
+PASS the opening can be skipped with Escape 
+PASS after the opening, keyboard focus is placed on the main content 
+PASS on a normal page load the first Tab stop is the 'Skip to content' link 
+PASS activating the skip link moves focus to the main content 
+
+=== e2e: responsive
+viewport 320x568
+viewport 360x800
+viewport 390x844
+viewport 430x932
+viewport 768x1024
+viewport 1024x768
+viewport 844x390
+viewport 1280x720
+viewport 1366x768
+viewport 1920x1080
+checked 200 screen/viewport combinations; with problems: 0
+
+=== e2e: a11y
+scanned 68 screens; distinct violated rules: 0
+
+=== e2e: a11y_tree
+{"screens":21,"problems":0,"controlsUnder44px":90} no console issues
+
+=== e2e: audio
+{"browser":"chromium","version":"156.0.8078.79","supported":true,"contexts_before_opt_in":0,"contexts_after_opt_in":1,"state_during_intro":"running","audio_clock_advances":true,"opening_voices_first_seconds":0,"opening_music_voices_per_2s":26,"opening_voices_while_muted":0,"volume_persisted":true,"opening_resumes_after_unmute":true,"opening_ended_by_itself":true,"longest_silence_between_new_voices_ms":512,"contexts_after_opening":1,"menu_music_voices_per_3s":65,"menu_music_runs":true,"live_voices_menu":35,"muted":true,"voices_created_while_muted":0,"live_voices_after_mute":0,"resumed_after_unmute":true,"max_live_voices_in_12_samples":28,"state_when_tab_hidden":"suspended","state_when_tab_visible":"running","contexts_total":1,"page_errors":[],"ok":true}
+
+=== e2e: subpath
+{"base":"http://127.0.0.2:4200/QTA6/","played_A1_under_subpath":true,"reload_keeps_progress":true,"fonts_loaded":[["Orbitron",true],["Rajdhani",true],["Inter",true],["JetBrains Mono",true]],"requests_outside_prefix":[],"failed_requests":[],"page_errors":[],"distinct_urls_served":27,"ok":true}
+
+=== e2e: live_check
+  ✓ the page answers 200 — status 200
+  ✓ the cinematic opening plays first (no menu behind it)
+  ✓ pressing Escape skips the opening at once (it is really gone, not only hidden) — 1 press
+  ✓ skipping the opening reaches the main menu
+  ✓ the main menu offers Play and Quick Demo
+  ✓ document title is the game's — QTA6 — Quantum City
+  ✓ deep link #/city opens the city map — QTA6 — Quantum City: City map
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ reloading on #/city stays on the city map (no 404)
+  ✓ deep link #/demo opens the Quick Demo — QTA6 — Quantum City: City map
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ deep link #/lab opens the Circuit Lab — QTA6 — Quantum City: Circuit Lab
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ deep link #/codex opens the Quantum Codex — QTA6 — Quantum City: Quantum Codex
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ deep link #/sandbox opens the Sandbox — QTA6 — Quantum City: Scientific sandbox
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ the Sandbox says honestly that no backend is reachable (static hosting)
+  ✓ a link to the final mission N1 does not skip the unlock chain (stays on the map, says locked)
+  ✓ an unknown path shows the game's own 404 page with a link back — status 404
+  ✓ a plain path /city is forwarded to #/city (needs a *.github.io host name: checked in the simulated and the live run) — skipped for the local socket server
+  ✓ data/campaign.json is served and parses — status 200, 37 missions, content-encoding: none visible to the page
+  ✓ no failed request (other than the deliberate 404 probes)
+  ✓ no uncaught error and no console error
+
+chromium (local Pages-like server): 24/24 checks passed
+
+summary: campaign=pass  demo=pass  opening=pass  n1_paths=pass  math=pass  keyboard=pass  responsive=pass  a11y=pass  a11y_tree=pass  audio=pass  subpath=pass  live_check=pass
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

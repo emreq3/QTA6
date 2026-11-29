@@ -1,0 +1,134 @@
+name: Deploy static game (GitHub Pages)
+
+# Publishes the game to https://emreq3.github.io/QTA6/ from main.
+#
+# - Every push to main runs the whole gate: install, type check, unit tests (which include the scientific regression digests of the 29 missions and the
+#   routing tests), production build and verification of the build output. A failing step stops the workflow: nothing is deployed and the version that is
+#   already live stays as it is.
+# - The deployment itself happens only when GitHub Pages is switched on for this repository with "Source: GitHub Actions" (a one-time action that only the
+#   repository owner can do; see docs/deployment.md). Until then the gate still runs and the run ends green with a notice, instead of failing on every push.
+# - "Run workflow" (workflow_dispatch) always tries to deploy, so the owner can publish right after enabling Pages.
+# - After a deployment the live URL is checked in three browser engines (e2e/live_check.cjs). If that check fails, the run is red.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false # never cancel a deployment half-way: the live version stays consistent
+
+env:
+  LIVE_URL: https://emreq3.github.io/QTA6/
+
+jobs:
+  build:
+    name: gate and build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # only to ask whether Pages is switched on
+    outputs:
+      deploy: ${{ steps.pages.outputs.deploy }}
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests, including the scientific regression digests
+        run: npm test
+      - name: Scientific regression guard (the 29 missions) on its own, for a clear line in the log
+        run: npx vitest run tests/scientific_regression.test.ts
+      - name: Production build
+        run: npm run build
+      - name: Verify the build output
+        run: npm run verify:dist
+      - name: Is GitHub Pages enabled for this repository?
+        id: pages
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # Reading the Pages settings needs more than this workflow's token may have; "unknown" is treated as "not enabled" unless the variable says otherwise.
+          state=$(gh api "repos/${{ github.repository }}/pages" --jq '.build_type' 2>/dev/null || echo unknown)
+          echo "Pages build_type reported by the API: $state"
+          if [ "$state" = "workflow" ] || [ "${{ vars.PAGES_ENABLED }}" = "true" ] || [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages is not enabled::The gate and the build passed, but nothing was deployed. The repository owner must open Settings > Pages and choose Source: GitHub Actions, then run this workflow once with Run workflow (see docs/deployment.md). Later pushes deploy automatically when the repository variable PAGES_ENABLED is true or the API reports the workflow source."
+          fi
+      - name: Upload the site
+        if: steps.pages.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy:
+    name: deploy to GitHub Pages
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  live-check:
+    # The published game, checked from the outside in three engines: opening, menu, deep links, reload, 404 page, data file, honest Sandbox, no failed request.
+    name: live check (${{ matrix.browser }})
+    needs: deploy
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Wait until the new version is served
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$LIVE_URL")
+            [ "$code" = "200" ] && break
+            echo "waiting for $LIVE_URL (HTTP $code)"; sleep 10
+          done
+          curl -sSf "$LIVE_URL" | grep -q "QTA6"
+      - name: Check the live site
+        run: node e2e/live_check.cjs "$LIVE_URL" --out ../results/e2e/live_${{ matrix.browser }}.json
+        env:
+          QTA6_BROWSER: ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-check-${{ matrix.browser }}
+          path: results/e2e/live_${{ matrix.browser }}.json
+          if-no-files-found: ignore

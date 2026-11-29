@@ -1,0 +1,21 @@
+{
+  "expected": {
+    "qr-game": "https://emreq3.github.io/quantumgrad/",
+    "qr-demo": "https://emreq3.github.io/quantumgrad/#/demo"
+  },
+  "decoded": {
+    "qr-game.png": [
+      "https://emreq3.github.io/quantumgrad/"
+    ],
+    "qr-game.svg": [
+      "https://emreq3.github.io/quantumgrad/"
+    ],
+    "qr-demo.png": [
+      "https://emreq3.github.io/quantumgrad/#/demo"
+    ],
+    "qr-demo.svg": [
+      "https://emreq3.github.io/quantumgrad/#/demo"
+    ]
+  },
+  "ok": true
+}

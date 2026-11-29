@@ -1,0 +1,138 @@
+{
+  "url": "http://127.0.0.2:4201/quantumgrad/",
+  "simulated": false,
+  "browser": "firefox",
+  "when": "2026-11-29T03:50:03.898Z",
+  "skipPresses": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "checks": [
+    {
+      "name": "the page answers 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "the cinematic opening plays first (no menu behind it)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pressing Escape skips the opening at once (it is really gone, not only hidden)",
+      "ok": true,
+      "detail": "1 press"
+    },
+    {
+      "name": "skipping the opening reaches the main menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the main menu offers Play and Quick Demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "document title is the game's",
+      "ok": true,
+      "detail": "QTA6 — Quantum City"
+    },
+    {
+      "name": "deep link #/city opens the city map",
+      "ok": true,
+      "detail": "QTA6 — Quantum City: City map"
+    },
+    {
+      "name": "  … and its content is there (not stuck on \"Loading…\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reloading on #/city stays on the city map (no 404)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deep link #/demo opens the Quick Demo",
+      "ok": true,
+      "detail": "QTA6 — Quantum City: City map"
+    },
+    {
+      "name": "  … and its content is there (not stuck on \"Loading…\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deep link #/lab opens the Circuit Lab",
+      "ok": true,
+      "detail": "QTA6 — Quantum City: Circuit Lab"
+    },
+    {
+      "name": "  … and its content is there (not stuck on \"Loading…\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deep link #/codex opens the Quantum Codex",
+      "ok": true,
+      "detail": "QTA6 — Quantum City: Quantum Codex"
+    },
+    {
+      "name": "  … and its content is there (not stuck on \"Loading…\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deep link #/sandbox opens the Sandbox",
+      "ok": true,
+      "detail": "QTA6 — Quantum City: Scientific sandbox"
+    },
+    {
+      "name": "  … and its content is there (not stuck on \"Loading…\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the Sandbox says honestly that no backend is reachable (static hosting)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a link to the final mission N1 does not skip the unlock chain (stays on the map, says locked)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "an unknown path shows the game's own 404 page with a link back",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "a plain path /city is forwarded to #/city (needs a *.github.io host name: checked in the simulated and the live run)",
+      "ok": true,
+      "detail": "skipped for the local socket server"
+    },
+    {
+      "name": "data/campaign.json is served and parses",
+      "ok": true,
+      "detail": "status 200, 29 missions, content-encoding: none visible to the page"
+    },
+    {
+      "name": "no failed request (other than the deliberate 404 probes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught error and no console error",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": true
+}

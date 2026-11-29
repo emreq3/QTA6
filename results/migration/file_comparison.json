@@ -1,0 +1,30 @@
+{
+  "original_files": 564,
+  "excluded": [],
+  "missing": [],
+  "byte_identical": 543,
+  "changed": [
+    ".github/workflows/pages.yml",
+    "README.md",
+    "docs/deployment.md",
+    "frontend/e2e/live_check.cjs",
+    "frontend/e2e/record_demo.cjs",
+    "frontend/e2e/subpath.cjs",
+    "frontend/public/brand/qr-demo.png",
+    "frontend/public/brand/qr-demo.svg",
+    "frontend/public/brand/qr-game.png",
+    "frontend/public/brand/qr-game.svg",
+    "frontend/scripts/verify_dist.mjs",
+    "frontend/src/config.ts",
+    "frontend/tests/app.test.tsx",
+    "frontend/tests/savefile.test.tsx",
+    "requirements-lock.txt",
+    "schemas/campaign.schema.json",
+    "scripts/build_presentation.py",
+    "scripts/clean_room_check.sh",
+    "scripts/make_manifest.py",
+    "scripts/make_qr.py",
+    "scripts/make_release.py"
+  ],
+  "protected_changes": []
+}
