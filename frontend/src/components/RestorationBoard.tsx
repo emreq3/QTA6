@@ -3,6 +3,7 @@ import { Icon } from "../art";
 import type { Json } from "../engine";
 import { ScientificText } from "../math";
 import { useSettings } from "../settings";
+import { useElementWidth } from "./charts";
 import { Panel } from "./common";
 
 export const SUBSYSTEMS = [
@@ -23,22 +24,30 @@ export function RestorationBoard({ last }: { last: Json }) {
     return () => clearTimeout(t);
   }, [reducedMotion]);
   const restored = SUBSYSTEMS.filter((s) => met(s.id)).length;
+  // On narrow panels a compact 300-unit board is drawn, so tower captions stay readable (about 11-12 px) instead of shrinking to 7 px.
+  const [boxRef, cw] = useElementWidth<HTMLDivElement>(640);
+  const narrow = cw < 420;
+  const G = narrow
+    ? { W: 300, x0: 10, step: 96, tw: 88, wx: 8, wdx: 19, ww: 13, name: 12.5, status: 11.5 }
+    : { W: 480, x0: 30, step: 150, tw: 110, wx: 10, wdx: 25, ww: 14, name: 12, status: 11 };
   return (
     <Panel title="Network status" accent={restored === 3 ? "success" : restored > 0 ? "warning" : "failure"}>
-      <svg viewBox="0 0 480 190" width="100%" style={{ maxWidth: 640 }} role="img" aria-label={`City network: ${restored} of 3 subsystems restored`}>
-        <rect width="480" height="190" fill="#EAF8FF" rx="10" />
+      <div ref={boxRef}>
+      <svg viewBox={`0 0 ${G.W} 190`} width="100%" style={{ maxWidth: narrow ? undefined : 640, display: "block" }} role="img" aria-label={`City network: ${restored} of 3 subsystems restored`}>
+        <rect width={G.W} height="190" fill="#EAF8FF" rx="10" />
         {SUBSYSTEMS.map((s, i) => {
-          const ok = met(s.id), x = 30 + i * 150;
+          const ok = met(s.id), x = G.x0 + i * G.step;
           return (
             <g key={s.id} transform={`translate(${x} 20)`}>
-              <rect width="110" height="120" fill="#FFFFFF" stroke={ok ? "#0FA573" : "#E5395E"} strokeWidth="2" rx="4" strokeDasharray={ok ? undefined : "6 4"} />
-              {Array.from({ length: 20 }, (_, k) => <rect key={k} x={10 + (k % 4) * 25} y={10 + Math.floor(k / 4) * 20} width="14" height="10" fill={ok && lit ? "#FFC857" : "#DCD0FA"} style={{ transition: `fill .5s ${k * 40}ms` }} />)}
-              <text x="55" y="140" textAnchor="middle" fontSize="12" fill="#1B1446" fontFamily="Rajdhani, sans-serif" fontWeight="700">{s.name}</text>
-              <text x="55" y="156" textAnchor="middle" fontSize="11" fill={ok ? "#0A7650" : "#B8123A"}>{ok ? "✔ restored" : "✘ not restored"}</text>
+              <rect width={G.tw} height="120" fill="#FFFFFF" stroke={ok ? "#0FA573" : "#E5395E"} strokeWidth="2" rx="4" strokeDasharray={ok ? undefined : "6 4"} />
+              {Array.from({ length: 20 }, (_, k) => <rect key={k} x={G.wx + (k % 4) * G.wdx} y={10 + Math.floor(k / 4) * 20} width={G.ww} height="10" fill={ok && lit ? "#FFC857" : "#DCD0FA"} style={{ transition: `fill .5s ${k * 40}ms` }} />)}
+              <text x={G.tw / 2} y="140" textAnchor="middle" fontSize={G.name} fill="#1B1446" fontFamily="Rajdhani, sans-serif" fontWeight="700">{s.name}</text>
+              <text x={G.tw / 2} y="156" textAnchor="middle" fontSize={G.status} fill={ok ? "#0A7650" : "#B8123A"}>{ok ? "✔ restored" : "✘ not restored"}</text>
             </g>
           );
         })}
       </svg>
+      </div>
       <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={3} aria-valuenow={restored} aria-label="Subsystems restored"><i style={{ width: `${(100 * restored) / 3}%` }} /></div>
       <ul className="conds">{SUBSYSTEMS.map((s) => <li key={s.id} className={met(s.id) ? "ok" : "bad"}><Icon name={met(s.id) ? "check" : "cross"} label={met(s.id) ? "restored" : "not restored"} /> <span><strong>{s.name}:</strong> <ScientificText text={String(conds.find((c) => c.id === s.id)?.text ?? "")} /></span></li>)}</ul>
     </Panel>

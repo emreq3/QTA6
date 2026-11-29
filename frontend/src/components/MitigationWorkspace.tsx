@@ -4,13 +4,17 @@ import { Icon } from "../art";
 import { modelAt, modelName } from "../mitigationModel";
 import { InlineMath, ScientificText } from "../math";
 import { useGame } from "../store";
-import { BarList } from "./charts";
+import { BarList, niceTicks, useElementWidth } from "./charts";
 import { Details, Metric, Panel, ResultPanel, f3 } from "./common";
 
 function ExtrapolationChart({ out, ui }: { out: Json; ui: Json }) {
   const xs: number[] = out.scales, ys: number[] = out.example_values;
   const extrap: string = out.choice.extrap;
-  const W = 460, H = 280, L = 56, B = 40, T = 16, R = 16;
+  // Below 460 px the viewBox follows the figure width, so on phones the text keeps its stated size instead of shrinking with the chart.
+  const [figRef, cw] = useElementWidth<HTMLElement>(460);
+  const W = Math.max(280, Math.min(460, cw)), narrow = W < 420;
+  const fs = narrow ? 11.5 : 10, fsTitle = narrow ? 12 : 11;
+  const H = narrow ? 290 : 280, L = narrow ? 58 : 56, B = narrow ? 52 : 40, T = 16, R = narrow ? 10 : 16;
   const xmax = Math.max(...xs, 1) + 0.5;
   const exact = xs.map((s) => ui.curve[String(s)]?.exact_observed as number);
   const curve = Array.from({ length: 41 }, (_, i) => { const x = (i / 40) * xmax; return { x, y: modelAt(extrap, xs, ys, x) }; });
@@ -18,21 +22,24 @@ function ExtrapolationChart({ out, ui }: { out: Json; ui: Json }) {
   let lo = Math.min(...all), hi = Math.max(...all);
   const pad = (hi - lo || 0.1) * 0.12; lo -= pad; hi += pad;
   const px = (x: number) => L + (x / xmax) * (W - L - R), py = (y: number) => T + (1 - (y - lo) / (hi - lo)) * (H - T - B);
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => lo + f * (hi - lo));
+  const { ticks, decimals } = niceTicks(lo, hi); // round values at their true positions
+  const xTitle = "noise scale factor λ (1 = native noise; 0 = noiseless)", cut = xTitle.indexOf(" (");
   return (
-    <figure style={{ margin: 0 }}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W }} role="img" aria-label={`Zero-noise extrapolation: measured values at noise scales ${xs.join(", ")} and the extrapolated zero-noise estimate ${f3(out.example_estimate)}; ideal value ${f3(out.ideal)}`}>
+    <figure style={{ margin: 0 }} ref={figRef}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W, display: "block" }} role="img" aria-label={`Zero-noise extrapolation: measured values at noise scales ${xs.join(", ")} and the extrapolated zero-noise estimate ${f3(out.example_estimate)}; ideal value ${f3(out.ideal)}`}>
         <rect x={L} y={T} width={W - L - R} height={H - T - B} fill="#FFFFFF" stroke="#C9BCF2" />
-        {ticks.map((t) => <g key={t}><line x1={L} x2={W - R} y1={py(t)} y2={py(t)} stroke="#E3DAFB" /><text x={L - 6} y={py(t) + 3} fontSize={10} fill="#54498F" textAnchor="end">{t.toFixed(2)}</text></g>)}
-        {[0, ...xs].map((x) => <g key={x}><line x1={px(x)} x2={px(x)} y1={T} y2={H - B} stroke="#E3DAFB" /><text x={px(x)} y={H - B + 14} fontSize={10} fill="#54498F" textAnchor="middle">{x}</text></g>)}
-        <text x={(L + W - R) / 2} y={H - 6} textAnchor="middle" fontSize={11} fill="#1B1446">noise scale factor λ (1 = native noise; 0 = noiseless)</text>
-        <text x={14} y={(T + H - B) / 2} fontSize={11} fill="#1B1446" textAnchor="middle" transform={`rotate(-90 14 ${(T + H - B) / 2})`}>observable ⟨O⟩</text>
+        {ticks.map((t) => <g key={t}><line x1={L} x2={W - R} y1={py(t)} y2={py(t)} stroke="#E3DAFB" /><text x={L - 6} y={py(t) + 3} fontSize={fs} fill="#54498F" textAnchor="end">{(t || 0).toFixed(decimals)}</text></g>)}
+        {[0, ...xs].map((x) => <g key={x}><line x1={px(x)} x2={px(x)} y1={T} y2={H - B} stroke="#E3DAFB" /><text x={px(x)} y={H - B + 14} fontSize={fs} fill="#54498F" textAnchor="middle">{x}</text></g>)}
+        {narrow
+          ? <text x={(L + W - R) / 2} y={H - 22} textAnchor="middle" fontSize={fsTitle} fill="#1B1446">{xTitle.slice(0, cut)}<tspan x={(L + W - R) / 2} dy={14}>{xTitle.slice(cut + 1)}</tspan></text>
+          : <text x={(L + W - R) / 2} y={H - 6} textAnchor="middle" fontSize={fsTitle} fill="#1B1446">{xTitle}</text>}
+        <text x={14} y={(T + H - B) / 2} fontSize={fsTitle} fill="#1B1446" textAnchor="middle" transform={`rotate(-90 14 ${(T + H - B) / 2})`}>observable ⟨O⟩</text>
         <line x1={L} x2={W - R} y1={py(out.ideal)} y2={py(out.ideal)} stroke="#0092BB" strokeDasharray="6 4" strokeWidth={2} />
-        <text x={W - R - 4} y={py(out.ideal) - 5} fontSize={10} fill="#00688F" textAnchor="end">ideal {out.ideal.toFixed(3)} (noiseless)</text>
+        <text x={W - R - 4} y={py(out.ideal) - 5} fontSize={fs} fill="#00688F" textAnchor="end">ideal {out.ideal.toFixed(3)} (noiseless)</text>
         {xs.length > 1 && <path d={curve.map((c, i) => `${i ? "L" : "M"}${px(c.x).toFixed(1)},${py(c.y).toFixed(1)}`).join(" ")} stroke="#8F3FE0" strokeWidth={2} strokeDasharray="2 3" fill="none"><title>{modelName(extrap, xs.length)}</title></path>}
         {exact.map((v, i) => <rect key={`e${i}`} x={px(xs[i]) - 4} y={py(v) - 4} width={8} height={8} fill="none" stroke="#1B1446" opacity={0.8}><title>exact expectation at this scale (infinite shots, saved from the executed circuit)</title></rect>)}
         {ys.map((v, i) => <circle key={i} cx={px(xs[i])} cy={py(v)} r={6} fill="#E0489E"><title>{`measured with ${out.example_allocation[i]} shots: ${v.toFixed(4)}`}</title></circle>)}
-        <g><circle cx={px(0)} cy={py(out.example_estimate)} r={7} fill="#E07A1F" stroke="#1B1446" strokeWidth={2} /><text x={px(0) + 10} y={py(out.example_estimate) + 4} fontSize={10.5} fill="#A24D00">zero-noise estimate {out.example_estimate.toFixed(3)}</text></g>
+        <g><circle cx={px(0)} cy={py(out.example_estimate)} r={7} fill="#E07A1F" stroke="#1B1446" strokeWidth={2} /><text x={px(0) + 10} y={py(out.example_estimate) + 4} fontSize={narrow ? 12 : 10.5} fill="#A24D00">zero-noise estimate {out.example_estimate.toFixed(3)}</text></g>
       </svg>
       <figcaption className="muted small">● measured data points (this run) · □ exact values at each scale (infinite shots) · dotted line: {modelName(extrap, xs.length)} (the fitted model, drawn separately from the data) · ◉ extrapolated estimate. No points are added to smooth the curve.</figcaption>
     </figure>

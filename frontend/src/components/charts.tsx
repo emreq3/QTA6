@@ -1,4 +1,32 @@
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+
+/** Width of an element in CSS px, tracked with a ResizeObserver (falls back to `initial` where none exists, e.g. in tests). */
+export function useElementWidth<T extends Element>(initial: number) {
+  const ref = useRef<T>(null);
+  const [w, setW] = useState(initial);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver((es) => { const cw = es[0]?.contentRect.width; if (cw) setW(Math.round(cw)); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, w] as const;
+}
+
+/** Round axis ticks (step 1, 2 or 5 × 10^k) inside [lo, hi], with the number of decimals the step needs. */
+export function niceTicks(lo: number, hi: number, target = 5): { ticks: number[]; decimals: number } {
+  const span = hi - lo || Math.abs(hi) || 1, k = Math.floor(Math.log10(span / Math.max(1, target - 1)));
+  const count = (st: number) => Math.floor(hi / st + 1e-9) - Math.ceil(lo / st - 1e-9) + 1;
+  // the 1-2-5 step whose tick count is closest to the target (ties: more ticks)
+  const steps = [k - 1, k, k + 1].flatMap((e) => [1, 2, 5].map((m) => m * 10 ** e));
+  const step = steps.reduce((best, st) => { const d = Math.abs(count(st) - target), db = Math.abs(count(best) - target); return d < db || (d === db && st < best) ? st : best; });
+  const decimals = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+  const ticks: number[] = [];
+  for (let i = Math.ceil(lo / step - 1e-9); i * step <= hi + step * 1e-9; i++) ticks.push(Number((i * step).toFixed(decimals + 2)));
+  return { ticks, decimals };
+}
 
 export interface BarRow { label: ReactNode; value: number | null | undefined; text?: string; tone?: "base" | "mine" | "good" | "bad" | "uncertain"; note?: string }
 const TONE: Record<string, string> = { base: "#8E84BD", mine: "#E0489E", good: "#0FA573", bad: "#E5395E", uncertain: "#9D7CEB" };
