@@ -93,8 +93,8 @@ details > summary { cursor:pointer; min-height:36px; display:flex; align-items:c
 /* ---------- top bar / HUD ---------- */
 .topbar { display:flex; align-items:center; gap:14px; padding:8px 20px; background:#ffffffd9; border-bottom:2px solid transparent; border-image:var(--grad) 1; position:sticky; top:0; z-index:20; backdrop-filter:blur(8px); }
 .topbar .brand { font-family:var(--font-display); font-weight:900; letter-spacing:.14em; color:var(--pink-ink); background:none; border:none; padding:4px 6px; min-height:36px; }
-.topbar .spacer { flex:1; } .topbar .tagline { color:var(--muted); font-size:.82rem; }
-@media (max-width:700px) { .topbar .tagline { display:none; } .topbar { padding:6px 10px; gap:6px; } .topbar button.small { padding-left:8px; padding-right:8px; } }
+.topbar .spacer { flex:1; }
+@media (max-width:700px) { .topbar { padding:6px 10px; gap:6px; } .topbar button.small { padding-left:8px; padding-right:8px; } }
 @media (max-width:380px) { .topbar { gap:4px; padding:6px 6px; } .topbar .brand { letter-spacing:.06em; padding:4px 2px; } .topbar button.small { padding-left:6px; padding-right:6px; } }
 .hud { position:sticky; top:52px; z-index:15; background:linear-gradient(180deg,#fffffff5,#f6f1fff5); border:1px solid var(--line-2); border-radius:16px; padding:10px 14px; margin:8px 0 12px; box-shadow:0 8px 28px #b967ff33; backdrop-filter:blur(6px); }
 /* a sticky HUD would cover the circuit and lattice targets on phones and on short (landscape) screens: it only sticks when there is room */

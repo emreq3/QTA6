@@ -108,7 +108,6 @@ function Shell() {
       {introActive && <ErrorBoundary fallback={null} onError={finishIntro}><Opening onDone={finishIntro} /></ErrorBoundary>}
       <header className="topbar" inert={introActive}>
         <button className="brand" onClick={brand} aria-label="QTA6 — main menu">QTA6</button>
-        <span className="tagline">quantum error detection · mitigation · correction</span>
         <span className="spacer" />
         <button className="small ghost" onClick={() => (state === "district_selection" ? go("main_menu") : go("district_selection"))} hidden={inMission}><Icon name="map" /> {state === "district_selection" ? "Menu" : "Map"}</button>
         <button className="small ghost" onClick={() => setPhone(!phone)} aria-label="Open Q-PHONE" aria-expanded={phone}><Icon name="users" /></button>
