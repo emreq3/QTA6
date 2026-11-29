@@ -48,8 +48,15 @@ const path = require("path");
   res.audio_clock_advances = (await page.evaluate(() => window.__ctx[0].currentTime)) > t1;
   res.opening_voices_first_seconds = await created();
   // inside the opening: mute fades and stops the music, turning sound on again rejoins at a bar line, the volume slider is there and works
+  // The restored studio ident deliberately delays the original track to the first scientist.
+  // Measure sustained scheduling during Bohr rather than inside that silent lead-in.
+  await page.waitForSelector('.opening[data-scene="bohr"]', { timeout: 10000 });
   const waitCreated = async (ms) => { const c0 = await created(); await page.waitForTimeout(ms); return (await created()) - c0; };
-  res.opening_music_voices_per_2s = await waitCreated(1500); // (the opening lasts 10.7 s: the steps below are timed to finish inside it)
+  res.opening_initial_live_voices = await live();
+  // Bar 1 is a sustained pad/sub chord; new voices need not start in every 1.5 s slice.
+  // Cover a whole 90-BPM bar and require both live sound sources and continuing scheduling.
+  res.opening_music_window_ms = 2800;
+  res.opening_music_voices_per_bar = await waitCreated(2800); // (the opening lasts about 13.2 s: the steps below are timed to finish inside it)
   await page.getByRole("button", { name: /Mute sound/ }).click();
   await page.waitForTimeout(700);
   res.opening_voices_while_muted = await waitCreated(1500);
@@ -97,7 +104,7 @@ const path = require("path");
   res.state_when_tab_visible = await state();
   res.contexts_total = await page.evaluate(() => window.__ctx.length);
   res.page_errors = errs;
-  res.ok = res.supported ? (res.contexts_before_opt_in === 0 && res.contexts_total === 1 && res.state_during_intro === "running" && res.audio_clock_advances && res.opening_music_voices_per_2s > 0 && res.opening_voices_while_muted === 0 && res.opening_resumes_after_unmute && res.volume_persisted && res.opening_ended_by_itself && res.longest_silence_between_new_voices_ms < 3200 && res.contexts_after_opening === 1 && res.menu_music_runs && res.muted
+  res.ok = res.supported ? (res.contexts_before_opt_in === 0 && res.contexts_total === 1 && res.state_during_intro === "running" && res.audio_clock_advances && res.opening_initial_live_voices > 0 && res.opening_music_voices_per_bar > 0 && res.opening_voices_while_muted === 0 && res.opening_resumes_after_unmute && res.volume_persisted && res.opening_ended_by_itself && res.longest_silence_between_new_voices_ms < 3200 && res.contexts_after_opening === 1 && res.menu_music_runs && res.muted
     && res.voices_created_while_muted === 0 && res.resumed_after_unmute && res.max_live_voices_in_12_samples < 400 && res.state_when_tab_hidden === "suspended" && res.state_when_tab_visible === "running" && !errs.length) : false;
   fs.mkdirSync(path.dirname(outJson), { recursive: true });
   fs.writeFileSync(outJson, JSON.stringify(res, null, 1));

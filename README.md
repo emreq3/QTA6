@@ -33,7 +33,11 @@ The following are **real captures of the current local production build**, not m
 
 | Screen | Current production capture |
 |---|---|
-| Integrated opening — one bar, 25/50/75/100%, immediate Skip Intro | ![Opening](docs/screenshots/current/intro.webp) |
+| Studio ident — original GTU QOS GAMES PRESENTS, 2.5-second fade | ![Studio](docs/screenshots/current/intro-studio.webp) |
+| Niels Bohr — 25% | ![Bohr](docs/screenshots/current/intro.webp) |
+| Richard Feynman — 50% | ![Feynman](docs/screenshots/current/intro-feynman.webp) |
+| John Bell — 75% | ![Bell](docs/screenshots/current/intro-bell.webp) |
+| Peter Shor — 100% | ![Shor](docs/screenshots/current/intro-shor.webp) |
 | Main menu | ![Main menu](docs/screenshots/current/menu.webp) |
 | Six-district city map | ![City map](docs/screenshots/current/city.webp) |
 | Q-PHONE | ![Q-PHONE](docs/screenshots/current/qphone.webp) |
@@ -44,7 +48,7 @@ The following are **real captures of the current local production build**, not m
 | N1: City-Wide Blackout | ![Final mission](docs/screenshots/current/final.webp) |
 | Development team and separate AI disclosure | ![Credits](docs/screenshots/current/credits.webp) |
 
-The four original scientist illustrations, GTU QOS GAMES logo and existing palette are retained. Skip Intro is immediately available, keyboard accessible and save-neutral. Q-PHONE provides messages, missions, contacts, city status and a research log; game progression awards stars, Quantum XP and badges from executed results.
+The opening starts on black with the original **GTU QOS GAMES PRESENTS** logo, fading in and out over **2.5 seconds**. The original scientist portraits, formulas, backdrops and cinematic effects then appear in order: **Niels Bohr → Richard Feynman → John Bell → Peter Shor**, approximately one 90-BPM bar (2.67 seconds) each. **One fixed-position progress bar** marks 25%, 50%, 75% and 100%; these are scene milestones, while pending resource loads are reported separately. The original opt-in music continues into the main menu. Reduced motion uses still scenes and a shorter scientist sequence. The existing palette is retained. Skip Intro is available from the very first studio frame, keyboard accessible and save-neutral. [Current cinematic validation](docs/cinematic_intro.md). Q-PHONE provides messages, missions, contacts, city status and a research log; game progression awards stars, Quantum XP and badges from executed results.
 
 ## Mission Catalogue
 

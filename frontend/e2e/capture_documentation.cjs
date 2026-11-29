@@ -5,7 +5,12 @@ const {loadData,fullSave,openMission}=require('./common.cjs'),{drivers}=require(
  const base=process.argv[2]||'http://127.0.0.1:4173/',out=process.argv[3]||'/workspace/documentation-captures';fs.mkdirSync(out,{recursive:true});
  const browser=await browsers.launch(),data=loadData(),records=[];
  const capture=async(page,name,details)=>{await page.waitForTimeout(450);await page.screenshot({path:path.join(out,name+'.png')});records.push({name,...details,viewport:{width:1440,height:900},source:'local production build',seeded_progress:true});};
- let ctx=await browser.newContext({viewport:{width:1440,height:900}}),page=await ctx.newPage();await page.goto(base);await page.locator('.opening').waitFor();await capture(page,'intro',{screen:'Integrated opening; single bar and Skip Intro',seeded_progress:false});await ctx.close();
+ let ctx=await browser.newContext({viewport:{width:1440,height:900}}),page=await ctx.newPage();await page.goto(base);
+ for (const [scene,name] of [['studio','intro-studio'],['bohr','intro'],['feynman','intro-feynman'],['bell','intro-bell'],['shor','intro-shor']]) {
+   await page.waitForSelector(`.opening[data-scene="${scene}"]`);
+   await capture(page,name,{screen:`Cinematic opening: ${scene}; fixed single progress track`,seeded_progress:false});
+ }
+ await ctx.close();
  ctx=await browser.newContext({viewport:{width:1440,height:900}});page=await ctx.newPage();await page.addInitScript(s=>{sessionStorage.setItem('qta6.intro.seen','1');localStorage.setItem('qta6.save',s)},fullSave(data));
  const home=async()=>{await page.goto(base);await page.getByRole('navigation',{name:'Main menu'}).waitFor();};await home();await capture(page,'menu',{screen:'Main menu'});await page.getByRole('button',{name:/^City Map$/}).click();await capture(page,'city',{screen:'Six-district city map'});
  await home();await page.getByRole('button',{name:'Open Q-PHONE'}).click();await capture(page,'qphone',{screen:'Q-PHONE'});

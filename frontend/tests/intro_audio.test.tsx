@@ -24,7 +24,7 @@ describe("opening sequence", () => {
   it("starts at once with no click wall: a single illustrated screen with sound opt-in and immediate skip", async () => {
     boot();
     expect(screen.getByRole("dialog", { name: /press any key or tap to skip/ })).toBeInTheDocument();
-    expect(document.querySelector(".opening-brand svg")).toBeInTheDocument();
+    expect(document.querySelector(".studio svg")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Skip Intro" })).toBeInTheDocument();
     await pastStudio();
     expect(document.querySelector(".studio")).not.toBeInTheDocument();
@@ -135,10 +135,10 @@ describe("opening sequence", () => {
 
   it("the timeline highlights four progress steps of one bar each at 90 BPM, in the order Bohr, Feynman, Bell, Shor (about 2.7 s each)", () => {
     expect(BAR_SECONDS).toBeCloseTo(2.6667, 3);
-    expect(STUDIO_SECONDS).toBe(0);
-    expect(OPENING_DURATION).toBeCloseTo(4 * BAR_SECONDS, 6);
+    expect(STUDIO_SECONDS).toBe(2.5);
+    expect(OPENING_DURATION).toBeCloseTo(STUDIO_SECONDS + 4 * BAR_SECONDS, 6);
     expect(OPENING_SCENES.map((s) => s.id)).toEqual(["bohr", "feynman", "bell", "shor"]);
-    expect(OPENING_SCENES.map((s) => [+s.from.toFixed(3), +s.to.toFixed(3)])).toEqual([[0, 2.667], [2.667, 5.333], [5.333, 8], [8, 10.667]]);
+    expect(OPENING_SCENES.map((s) => [+s.from.toFixed(3), +s.to.toFixed(3)])).toEqual([[2.5, 5.167], [5.167, 7.833], [7.833, 10.5], [10.5, 13.167]]);
   });
 });
 

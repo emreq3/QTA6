@@ -1,0 +1,18 @@
+{
+  "unchanged_paths": [
+    "src",
+    "research",
+    "notebooks",
+    "frontend/public/data",
+    "frontend/src/engine.ts",
+    "frontend/src/qsim.ts",
+    "frontend/src/store.tsx",
+    "frontend/src/progression.ts",
+    "frontend/src/art",
+    "frontend/src/audio",
+    ".github"
+  ],
+  "changed_protected_files": [],
+  "original_art_and_music_sources_unchanged": true,
+  "head": "ffa3b469205f91c9660d856af4fcbde0b9b714cd"
+}

@@ -16,6 +16,8 @@ import {
   BAR_SECONDS,
   OPENING_DURATION,
   REDUCED_CARD_S,
+  STUDIO_SECONDS,
+  STUDIO_REDUCED_S,
 } from "../src/screens/Opening";
 import { PHYSICISTS } from "../src/art/physicists";
 import { WARM_TIMEOUT_MS, warmLazyModules } from "./warm";
@@ -26,7 +28,7 @@ const data = JSON.parse(
   readFileSync(resolve(process.cwd(), "public/data/campaign.json"), "utf8"),
 );
 const dialog = () => screen.queryByRole("dialog", { name: /Opening sequence/ });
-const bar = () => screen.getByRole("progressbar", { name: "Loading the game" });
+const bar = () => screen.getByRole("progressbar", { name: "Intro progress" });
 const percent = () => Number(bar().getAttribute("aria-valuenow"));
 const tick = async (seconds: number) => {
   for (let left = seconds; left > 1e-9; left -= 0.25)
@@ -54,19 +56,19 @@ afterEach(() => {
   vi.restoreAllMocks();
   delete (window as unknown as { matchMedia?: unknown }).matchMedia;
 });
-describe("one integrated opening", () => {
-  it("shows the logo, all four portraits, a single bar and immediate Skip Intro", () => {
+describe("studio and sequential scientists", () => {
+  it("shows the studio logo, single bar and immediate Skip Intro", () => {
     render(<App initialData={data} />);
-    expect(dialog()).toHaveAttribute("data-scene", "integrated");
+    expect(dialog()).toHaveAttribute("data-scene", "studio");
     expect(
       document.querySelectorAll('.poster[data-state="active"]'),
-    ).toHaveLength(4);
-    expect(document.querySelector(".opening-brand svg")).toBeInTheDocument();
+    ).toHaveLength(0);
+    expect(document.querySelector(".studio svg")).toBeInTheDocument();
     expect(screen.getAllByRole("progressbar")).toHaveLength(1);
     expect(screen.getByRole("button", { name: "Skip Intro" })).toBeEnabled();
     expect(document.querySelector("main")).toHaveAttribute("inert");
   });
-  it("keeps the same canvas and all portraits throughout the sequence", async () => {
+  it("keeps one canvas and preloaded original portraits throughout the sequence", async () => {
     render(<App initialData={data} />);
     const canvas = dialog();
     for (let i = 0; i < 4; i++) {
@@ -138,14 +140,14 @@ describe("one integrated opening", () => {
     render(<App initialData={data} />);
     expect(dialog()).toHaveAttribute("data-reduced");
     expect(document.querySelectorAll(".poster[data-reduced]")).toHaveLength(4);
-    await tick(4 * REDUCED_CARD_S + 0.5);
+    await tick(STUDIO_REDUCED_S + 4 * REDUCED_CARD_S + 0.5);
     expect(dialog()).not.toBeInTheDocument();
   });
 });
 describe("one stepped loading track", () => {
   it("advances through exactly 25, 50, 75 and 100 percent", async () => {
     render(<App initialData={data} />);
-    await tick(0.2);
+    await tick(STUDIO_SECONDS + 0.2);
     const marks = [percent()];
     for (let i = 0; i < 3; i++) {
       await tick(BAR_SECONDS);
@@ -155,7 +157,7 @@ describe("one stepped loading track", () => {
   });
   it("uses one continuous fill instead of four segments", async () => {
     render(<App initialData={data} />);
-    await tick(0.2);
+    await tick(STUDIO_SECONDS + 0.2);
     expect(bar().querySelectorAll(".intro-progress-fill")).toHaveLength(1);
     expect(bar().querySelector(".seg")).toBeNull();
     expect(
@@ -166,7 +168,7 @@ describe("one stepped loading track", () => {
     render(<App initialData={data} />);
     await tick(4);
     expect(dialog()!.querySelector(".loadtext")).toHaveTextContent(
-      "Loading...",
+      "Quantum City",
     );
     expect(dialog()!.querySelector(".loadpct")).toHaveTextContent(
       `${percent()}%`,
@@ -190,11 +192,11 @@ describe("one stepped loading track", () => {
       "aria-valuetext",
       expect.stringMatching(/Preparing the game: 3 of 4/),
     );
-    expect(percent()).toBe(75);
+    expect(percent()).toBe(100);
     await tick(12);
     expect(dialog()).not.toBeInTheDocument();
   });
-  it("never claims more progress than the completed resources", async () => {
+  it("keeps scene progress separate from pending real resources", async () => {
     const math = await import("../src/math");
     vi.spyOn(math, "whenMathReady").mockReturnValue(
       new Promise<void>(() => undefined),
@@ -203,7 +205,7 @@ describe("one stepped loading track", () => {
     for (let i = 0; i < 4; i++) {
       await tick(2);
       const done = Number(bar().getAttribute("data-tasks")!.split("/")[0]);
-      expect(percent()).toBeLessThanOrEqual(done * 25);
+      expect(done).toBeLessThan(4);
       expect([0, 25, 50, 75, 100]).toContain(percent());
     }
   });
@@ -250,5 +252,21 @@ describe("menu title", () => {
     expect(screen.getByRole("navigation", { name: "Main menu" })).toBeInTheDocument();
     expect(document.querySelector(".tagline")).toBeNull();
     expect(document.body).not.toHaveTextContent("quantum error detection · mitigation · correction");
+  });
+});
+
+describe("sequential cinematic timeline", () => {
+  it("keeps the studio for 2.5 seconds, then pairs each original scientist with a quarter milestone on the same track", async () => {
+    render(<App initialData={data} />);
+    const originalBar=bar();
+    expect(percent()).toBe(0); await tick(2.25); expect(dialog()).toHaveAttribute('data-scene','studio');
+    await tick(.5);
+    for(const [i,id]of ['bohr','feynman','bell','shor'].entries()){
+      if(i)await tick(BAR_SECONDS);
+      expect(dialog()).toHaveAttribute('data-scene',id);
+      expect(document.querySelectorAll('.poster[data-state="active"]')).toHaveLength(1);
+      expect(document.querySelector('.poster[data-state="active"]')).toHaveAttribute('data-id',id);
+      expect(bar()).toBe(originalBar);expect(percent()).toBe((i+1)*25);
+    }
   });
 });

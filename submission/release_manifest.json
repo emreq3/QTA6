@@ -2,7 +2,7 @@
  "project": "QTA6 \u2014 Quantum City",
  "repository": "https://github.com/emreq3/QTA6",
  "verified_at_commit": null,
- "prepared_from_commit": "0ef43099cc8ac7fba545c00ca77ff9af5db70d3b",
+ "prepared_from_commit": "ffa3b469205f91c9660d856af4fcbde0b9b714cd",
  "working_tree_state": "uncommitted changes",
  "note": "Prepared artifact checksums; not a claim that the uncommitted revision was published. The retained static archive names its original source commit in VERSION.txt.",
  "files": [
@@ -188,18 +188,18 @@
   },
   {
    "path": "submission/presentation/QTA6_presentation.html",
-   "bytes": 2929931,
-   "sha256": "9a7bf6724582b24918fc78b8c4edf2fcd2f808c2e0dfea7e7ff8d74c713b675d"
+   "bytes": 2527315,
+   "sha256": "ade68db29b4f3614d482293c6b69b504c8ec88cd3dd5bb29c9024b1e967badd3"
   },
   {
    "path": "submission/presentation/QTA6_presentation.pdf",
-   "bytes": 2547864,
-   "sha256": "cb660c004d79da12ec2a7ba9e2534acde0c16768d9b86c4d915901c6ccff9aa9"
+   "bytes": 2147993,
+   "sha256": "92c8d3e5ccdb01cc8be3ac28860c819a829346e373189579ce127fc3a587c2eb"
   },
   {
    "path": "submission/presentation/QTA6_presentation.pptx",
-   "bytes": 2191142,
-   "sha256": "4cf77b0897dece592ea06f32be67ce90a0d2670eab2acaeb9aa5aa368b2b4a64"
+   "bytes": 1890475,
+   "sha256": "c83bb2c35c571e10b2c38bec502dd5349df753311614a92567ac51ff3204b4b1"
   },
   {
    "path": "submission/presentation/gtu-qos-games-logo.png",
@@ -208,18 +208,18 @@
   },
   {
    "path": "submission/project_writeup.md",
-   "bytes": 18954,
-   "sha256": "f801f986d01a40438d73db54f509bd7395fb0c35591ab5fa3682fe89c5ca19f4"
+   "bytes": 19105,
+   "sha256": "2bd480b33f49b500c356cc0bb6f64293f22a4109f77130f0242f5f666547943e"
   },
   {
    "path": "submission/project_writeup.pdf",
-   "bytes": 1665661,
-   "sha256": "e8f2b71ea0645ce069a106dab0e32336e34e852a3f9a81acd958ef8cebc74d89"
+   "bytes": 1665845,
+   "sha256": "ea1d06da1d1bc3bb91c306fa8c10457a1368a2decdb31f8f61f4fe009a8700c3"
   },
   {
    "path": "submission/project_writeup.tex",
-   "bytes": 24813,
-   "sha256": "1efbf39c2f4290deb4a653a1b68a051d94de72e41f0d02229327dbd898cf8f1c"
+   "bytes": 24964,
+   "sha256": "92c10b1bbfa36b4ee33d735b55ddc5403d91d0c03ef423410d2432d1aa41a002"
   },
   {
    "path": "submission/release/QTA6-v1.0-static.zip",
@@ -263,8 +263,8 @@
   },
   {
    "path": "submission/screenshots/intro.webp",
-   "bytes": 105448,
-   "sha256": "aed44f3ec6bf0ecfca6f8a33f1a28a5464a622ea76665f64fb628a1e6b97c4a0"
+   "bytes": 58406,
+   "sha256": "bdd38629880f0aebacb9cfc734c006b2bdfe4f503e122cc23b1d419e6141ca57"
   },
   {
    "path": "submission/screenshots/menu.webp",
@@ -283,13 +283,13 @@
   },
   {
    "path": "README.md",
-   "bytes": 21815,
-   "sha256": "b70c1de7ddddd039cb6ab9475de348879c900c88c1370e45fa42e0bf5d639d14"
+   "bytes": 22743,
+   "sha256": "3e9a9073c8abae5b0ef7e7018eb67ec2c7f29a071f12940dcaaa1ac925f7cb9f"
   },
   {
    "path": "docs/ai_assistance.md",
-   "bytes": 4049,
-   "sha256": "9bf5b1af08a5a295e35b93c13dbfec1b175172494753f6fc345dde4615d36fa9"
+   "bytes": 4102,
+   "sha256": "e532753096bc5490dbb24701057c81981fef871e9cfcaa2e51307e22b84ce061"
   },
   {
    "path": "docs/ai_assistance_history.md",

@@ -241,13 +241,15 @@ is a free-form puzzle in which gates dragged onto two qubits are
 simulated exactly and live in the browser. The mission tree, the
 scientific engine and the scoring are unchanged.
 
-\textbf{Opening.} One integrated screen retains the four original
-scientist illustrations and the GTU QOS GAMES logo. A single progress
-bar advances through 25\%, 50\%, 75\% and 100\%, bounded by actual
-resource readiness. Skip Intro works from the first frame and does not
-change saves, missions or scores. Sound is opt-in and reduced-motion
-support is retained. Original procedural-art and reference-photo
-provenance is documented in \texttt{docs/portrait\_provenance.md}.
+\textbf{Opening.} The original GTU QOS GAMES PRESENTS logo fades in and
+out on black for 2.5 seconds. The original Niels Bohr, Richard Feynman,
+John Bell and Peter Shor portraits, formulas and scientific backdrops
+then appear in that order with smooth transitions. One fixed-position
+bar marks their scene milestones at 25\%, 50\%, 75\% and 100\%; pending
+resource loads are reported separately. Skip Intro is enabled from the
+first studio frame and never changes saves, missions or scores. The
+original opt-in music and reduced-motion support remain. Portrait
+provenance is retained in \texttt{docs/portrait\_provenance.md}.
 
 \subsection{5. Scientific methods}\label{scientific-methods}
 
@@ -439,7 +441,7 @@ information.}
   corrected a wrong variance statement in 1 184 mitigation explanations
   before release; the corrected wording is covered by analytic tests.
 \item
-  \textbf{Software.} 330 Python tests and 326 frontend tests pass; the
+  \textbf{Software.} 330 Python tests and 327 frontend tests pass; the
   type check and production build pass; CI runs the Python, frontend and
   three-engine browser suites on Linux and a smoke subset (Python unit
   and physics tests, frontend tests, production build) on Windows and

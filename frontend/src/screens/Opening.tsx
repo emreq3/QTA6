@@ -20,12 +20,12 @@ import { useSettings } from "../settings";
 import { useGame } from "../store";
 import { preloadScreens } from "./lazy";
 
-/** One illustrated opening canvas. Four portraits share one screen and one stepped progress bar.
+/** Studio ident followed by the four original scientist posters and one persistent progress track.
  * Real loading runs in parallel; Skip Intro is available from the first render. */
 export const OPENING_BPM = 90;
 export const BAR_SECONDS = (60 / OPENING_BPM) * 4;
-export const STUDIO_SECONDS = 0;
-export const STUDIO_REDUCED_S = 0;
+export const STUDIO_SECONDS = 2.5;
+export const STUDIO_REDUCED_S = 2.5;
 export const REDUCED_CARD_S = 1.3;
 export const OPENING_SCENES = PHYSICISTS.map((p, i) => ({
   id: p.id,
@@ -272,23 +272,25 @@ export function Opening({ onDone }: { onDone: () => void }) {
     };
   }, [finish]);
 
-  const index = Math.min(PHYSICISTS.length - 1, Math.floor(t / len));
-  const percent = Math.min(25 * (index + 1), 25 * progress.done);
+  const inStudio = t < studioLen;
+  const posterTime = Math.max(0, t - studioLen);
+  const index = Math.min(PHYSICISTS.length - 1, Math.floor(posterTime / len));
+  const showPrevious = !reducedMotion && index > 0 && posterTime - index * len < 0.6;
+  // This bar describes the cinematic, not network loading. Pending resources have their own status text.
+  const percent = inStudio ? 0 : 25 * (index + 1);
   return (
     <div
-      className="opening unified-opening"
+      className="opening cinematic-opening"
       role="dialog"
       aria-modal="true"
       aria-label="Opening sequence — press any key or tap to skip"
-      data-scene="integrated"
+      data-scene={inStudio ? "studio" : PHYSICISTS[index].id}
       data-reduced={reducedMotion ? "" : undefined}
     >
-      <header className="opening-brand">
-        <StudioLogo className="opening-studio-logo" />
-        <h1>
-          QTA6 <span>Quantum City</span>
-        </h1>
-      </header>
+      {inStudio && <section className="studio" aria-label="GTU QOS GAMES PRESENTS" data-reduced={reducedMotion ? "" : undefined}>
+        <StudioLogo className="studio-logo" />
+        <p className="sr-only">GTU QOS GAMES PRESENTS</p>
+      </section>}
       <div
         className="opening-gallery"
         aria-label="The ideas behind Quantum City"
@@ -299,7 +301,7 @@ export function Opening({ onDone }: { onDone: () => void }) {
             p={p}
             index={i}
             reduced={reducedMotion}
-            state="active"
+            state={inStudio ? "idle" : i === index ? "active" : showPrevious && i === index - 1 ? "leaving" : i < index ? "done" : "idle"}
           />
         ))}
       </div>
@@ -339,7 +341,7 @@ export function Opening({ onDone }: { onDone: () => void }) {
           <Logo className="opening-logo" />
           <p className="opening-hint">Press any key or tap to skip</p>
           <span className="loadtext">
-            {holding ? "Preparing the game…" : "Loading..."}
+            {holding ? "Preparing the game…" : inStudio ? "Presents" : "Quantum City"}
           </span>
           <span className="loadpct" aria-hidden="true">
             {percent}%
@@ -348,14 +350,14 @@ export function Opening({ onDone }: { onDone: () => void }) {
         <div
           className="loadseg"
           role="progressbar"
-          aria-label="Loading the game"
+          aria-label="Intro progress"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
           aria-valuetext={
             holding
               ? `Preparing the game: ${progress.done} of ${progress.total} resources ready`
-              : `${percent} percent`
+              : inStudio ? "Studio introduction: 0 percent of the intro" : `${PHYSICISTS[index].name}: ${percent} percent of the intro`
           }
           data-state={
             holding ? "waiting" : progress.ready ? "ready" : "loading"

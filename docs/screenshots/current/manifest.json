@@ -3,20 +3,8 @@
   "recorded_at": "2026-11-29T14:53:06.857Z",
   "browser": "chromium",
   "version": "156.0.8078.79",
-  "note": "Seeded showcase save unlocks screens; recorded workspace results were executed through real UI drivers.",
+  "note": "Current intro captures show the 2.5-second studio ident and ordered original scientist panels. Other showcase captures retain their documented seeded progress.",
   "captures": [
-    {
-      "name": "intro",
-      "screen": "Integrated opening; single bar and Skip Intro",
-      "seeded_progress": true,
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "source": "local production build",
-      "file": "intro.webp",
-      "sha256": "aed44f3ec6bf0ecfca6f8a33f1a28a5464a622ea76665f64fb628a1e6b97c4a0"
-    },
     {
       "name": "menu",
       "screen": "Main menu",
@@ -153,6 +141,66 @@
       "seeded_progress": true,
       "file": "demo.webp",
       "sha256": "9ee180201ad22b85833883f060d7c897cf42373fac74ef8e9d7b5c6c7a7f472c"
+    },
+    {
+      "name": "intro-studio",
+      "screen": "Cinematic opening: studio",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "source": "local production build",
+      "seeded_progress": false,
+      "file": "intro-studio.webp",
+      "sha256": "24fb48978ef3fae9480b1f2861e14af5bc66056e5262553346ac530a0823c5c0"
+    },
+    {
+      "name": "intro",
+      "screen": "Cinematic opening: bohr",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "source": "local production build",
+      "seeded_progress": false,
+      "file": "intro.webp",
+      "sha256": "bdd38629880f0aebacb9cfc734c006b2bdfe4f503e122cc23b1d419e6141ca57"
+    },
+    {
+      "name": "intro-feynman",
+      "screen": "Cinematic opening: feynman",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "source": "local production build",
+      "seeded_progress": false,
+      "file": "intro-feynman.webp",
+      "sha256": "98a6c51188e5b48e3ce5ba7e31314522d61009a8b443578a5867974169e62274"
+    },
+    {
+      "name": "intro-bell",
+      "screen": "Cinematic opening: bell",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "source": "local production build",
+      "seeded_progress": false,
+      "file": "intro-bell.webp",
+      "sha256": "33086cb23f108b521286126f715d27452833874118dc7a23fc780fb2696833d4"
+    },
+    {
+      "name": "intro-shor",
+      "screen": "Cinematic opening: shor",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "source": "local production build",
+      "seeded_progress": false,
+      "file": "intro-shor.webp",
+      "sha256": "1fa92bc91c625a8c0bf37ba78c9aff1800b1f7b446e2f48cdc485f955d44b386"
     }
   ]
 }
