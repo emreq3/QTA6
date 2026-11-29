@@ -4,6 +4,20 @@ import { project, type Vec3 } from "../stats";
 
 export interface BlochVector { x: number | null; y: number | null; z: number | null }
 const R = 86, C = 110; // sphere radius and centre in the 220 x 220 drawing
+// the drawing is padded around the 220 x 220 sphere box so axis labels placed outside the outline are never cut off
+const VB = { x: -18, y: -4, w: 256, h: 228 };
+
+/** An axis label pushed radially outward from its projected tip, with a halo in the panel colour so sphere lines never run through it, and clamped inside the viewBox. */
+function AxisLabel({ at, text, fill }: { at: { x: number; y: number }; text: string; fill: string }) {
+  const dx = at.x - C, dy = at.y - C, len = Math.hypot(dx, dy);
+  const ux = len > 4 ? dx / len : 0, uy = len > 4 ? dy / len : -1;
+  const anchor = ux > 0.35 ? "start" : ux < -0.35 ? "end" : "middle";
+  const w = [...text].length * 6.2; // approx. advance of the 10 px monospace font
+  const left = anchor === "start" ? 0 : anchor === "end" ? w : w / 2;
+  const x = Math.min(VB.x + VB.w - 2 - (w - left), Math.max(VB.x + 2 + left, at.x + ux * 12));
+  const y = Math.min(VB.y + VB.h - 4, Math.max(VB.y + 11, at.y + uy * 15 + 3.5));
+  return <text x={x} y={y} textAnchor={anchor} fontSize="10" fill={fill} fontFamily="JetBrains Mono, monospace" stroke="var(--panel, #fff)" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke">{text}</text>;
+}
 const ARROW = "#E0489E", IDEAL = "#0092BB", AXIS = "#8F3FE0";
 
 const ring = (f: (t: number) => Vec3, az: number, el: number, front: boolean): string => {
@@ -48,7 +62,7 @@ export function BlochSphere({ vec, ideal = null, radius = 0, label }: { vec: Blo
   const onKey = (e: React.KeyboardEvent) => { if (e.key === "ArrowLeft") { setAz((a) => a - 0.2); e.preventDefault(); } else if (e.key === "ArrowRight") { setAz((a) => a + 0.2); e.preventDefault(); } };
   return (
     <figure className="bloch">
-      <svg viewBox="0 0 220 220" role="img" aria-label={desc} tabIndex={0} onKeyDown={onKey} style={{ touchAction: "none", cursor: "grab" }}
+      <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} role="img" aria-label={desc} tabIndex={0} onKeyDown={onKey} style={{ touchAction: "none", cursor: "grab" }}
         onPointerDown={(e) => { (e.currentTarget as Element).setPointerCapture?.(e.pointerId); drag.current = { x: e.clientX, az }; }}
         onPointerMove={(e) => { if (drag.current) setAz(drag.current.az + (e.clientX - drag.current.x) * 0.012); }}
         onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
@@ -65,8 +79,8 @@ export function BlochSphere({ vec, ideal = null, radius = 0, label }: { vec: Blo
           return (
             <g key={k}>
               <line x1={b.x} y1={b.y} x2={a.x} y2={a.y} stroke={AXIS} strokeWidth="1.2" strokeDasharray={known ? undefined : "4 4"} opacity={known ? 0.85 : 0.5} />
-              <text x={a.x + (a.x >= C ? 5 : -5)} y={a.y + (k === "z" ? -4 : 4)} textAnchor={a.x >= C ? "start" : "end"} fontSize="10" fill="#1B1446" fontFamily="JetBrains Mono, monospace">{plus}{known ? "" : " ?"}</text>
-              <text x={b.x + (b.x >= C ? 5 : -5)} y={b.y + (k === "z" ? 11 : 4)} textAnchor={b.x >= C ? "start" : "end"} fontSize="10" fill="#54498F" fontFamily="JetBrains Mono, monospace">{minus}</text>
+              <AxisLabel at={a} text={`${plus}${known ? "" : " ?"}`} fill="#1B1446" />
+              <AxisLabel at={b} text={minus} fill="#54498F" />
             </g>
           );
         })}

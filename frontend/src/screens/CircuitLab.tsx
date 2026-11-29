@@ -96,7 +96,7 @@ export function CircuitLab({ onClose }: { onClose: () => void }) {
         <div>
           <Panel title="The qubits" accent="cyan">
             <div className="row" style={{ justifyContent: "space-around", alignItems: "flex-start" }}>
-              {[0, 1].map((q) => <div key={q} style={{ flex: "1 1 200px", maxWidth: 260 }}><BlochSphere label={`Qubit ${q}`} vec={bloch(state, q)} /></div>)}
+              {[0, 1].map((q) => <div key={q} style={{ flex: "1 1 200px", maxWidth: 300 }}><BlochSphere label={`Qubit ${q}`} vec={bloch(state, q)} /></div>)}
             </div>
             <p className="muted small">An entangled qubit has no state of its own: its Bloch vector shrinks towards the centre (length 0).</p>
           </Panel>

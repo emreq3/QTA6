@@ -271,10 +271,26 @@ export function MapBlocks({ d }: { d: MapDistrict }) {
   const r = useMemo(() => rng(d.seed * 977), [d.seed]);
   const blocks = useMemo(() => {
     const [cx, cy] = [d.cx, d.cy];
-    return Array.from({ length: 14 }, () => {
-      const w = 14 + r() * 22, h = 10 + r() * 36, x = cx - 110 + r() * 220, y = cy - 60 + r() * 120;
-      return { x, y, w, h, lit: r() > 0.4 };
-    }).sort((a, b) => a.y - b.y);
+    const poly = d.points.split(" ").map((p) => p.split(",").map(Number));
+    // keep every block (incl. its roof offset) a few px inside the district shape and clear of the label + progress dots
+    const inside = (px: number, py: number) => {
+      let c = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const [xi, yi] = poly[i], [xj, yj] = poly[j];
+        if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    };
+    const [lx, ly] = d.label, m = 8;
+    const fits = (x: number, y: number, w: number, h: number) =>
+      [[x - m, y + m], [x + w + 5 + m, y + m], [x - m, y - h - 5 - m], [x + w + 5 + m, y - h - 5 - m]].every(([px, py]) => inside(px, py)) &&
+      (x + w + 5 < lx - 110 || x > lx + 110 || y < ly - 30 || y - h - 5 > ly + 24);
+    const out: { x: number; y: number; w: number; h: number; lit: boolean }[] = [];
+    for (let k = 0; k < 400 && out.length < 14; k++) {
+      const w = 14 + r() * 22, h = 10 + r() * 36, x = cx - 110 + r() * 220, y = cy - 60 + r() * 120, lit = r() > 0.4;
+      if (fits(x, y, w, h)) out.push({ x, y, w, h, lit });
+    }
+    return out.sort((a, b) => a.y - b.y);
   }, [d, r]);
   return <g>{blocks.map((b, i) => <g key={i}><rect x={b.x} y={b.y - b.h} width={b.w} height={b.h} fill="#F3EDFF" stroke={d.color} strokeWidth="1" opacity=".95" /><path d={`M${b.x} ${b.y - b.h}l5 -5h${b.w}l-5 5z`} fill={d.color} opacity=".55" />{b.lit && <rect x={b.x + 3} y={b.y - b.h + 4} width={Math.max(3, b.w - 8)} height="3" fill={d.accent} className="twinkle" style={{ animationDelay: `${(i * 0.3).toFixed(1)}s` }} />}</g>)}</g>;
 }
@@ -305,11 +321,11 @@ export function MapSea() {
       {[400, 740].map((x) => <g key={x}><rect x={x - 22} y="280" width="44" height="40" fill="#FFFFFF" stroke="#0092BB" strokeWidth="2" rx="3" /><path d={`M${x - 22} 288H${x + 22}M${x - 22} 312H${x + 22}`} stroke="#0092BB" strokeWidth="1.4" />{[-16, 0, 16].map((dx) => <circle key={dx} cx={x + dx} cy="284" r="2.4" fill="#FFC3A0" className="twinkle" />)}</g>)}
       <g><path d="M96 296H200M96 304H200" stroke="#FF9F5A" strokeWidth="1.2" opacity=".6" /><path d="M1000 296H1130M1000 304H1130" stroke="#FF9F5A" strokeWidth="1.2" opacity=".6" /></g>
       {/* harbour piers and marina boats */}
-      <g fill="#B9A6EE" stroke="#FF9F5A" strokeWidth="1.5"><rect x="850" y="632" width="14" height="40" /><rect x="900" y="636" width="14" height="36" /><rect x="950" y="630" width="14" height="42" /><rect x="1000" y="624" width="14" height="40" /></g>
+      <g fill="#B9A6EE" stroke="#FF9F5A" strokeWidth="1.5"><rect x="1036" y="618" width="14" height="40" /><rect x="1064" y="606" width="14" height="40" /><rect x="1092" y="590" width="14" height="42" /><rect x="770" y="640" width="14" height="36" /></g>
       <g fill="#FFFFFF" stroke="#9F86E8" strokeWidth="1" opacity=".95">{[[190, 628], [250, 640], [310, 636], [150, 612]].map(([x, y], i) => <path key={i} d={`M${x} ${y}l12 0l-4 -10l-8 -2z`} />)}</g>
-      <g><Palm x={116} y={216} s={0.36} /><Palm x={96} y={420} s={0.34} flip /><Palm x={1128} y={200} s={0.34} flip /><Palm x={1118} y={420} s={0.36} /><Palm x={560} y={36} s={0.28} /></g>
+      <g><Palm x={116} y={216} s={0.36} /><Palm x={96} y={420} s={0.34} flip /><Palm x={1128} y={200} s={0.34} flip /><Palm x={1118} y={420} s={0.36} /><Palm x={706} y={84} s={0.26} /></g>
       <text x="40" y="668" fontSize="12" fill="#6A2BC4" opacity=".8" fontFamily="Rajdhani, sans-serif" fontWeight="600" letterSpacing="3">QUANTUM BAY</text>
-      <text x="1010" y="270" fontSize="11" fill="#00688F" opacity=".85" fontFamily="Rajdhani, sans-serif" fontWeight="600" letterSpacing="3">NEON CANAL</text>
+      <text x="1036" y="276" fontSize="11" fill="#00688F" opacity=".85" fontFamily="Rajdhani, sans-serif" fontWeight="600" letterSpacing="3">NEON CANAL</text>
     </>
   );
 }

@@ -53,7 +53,7 @@ export function SettingsScreen({ onClose }: { onClose: () => void }) {
   );
   const toggleMute = async () => { const muted = !settings.muted; update({ muted }); if (!muted) { await unlockAudio(); window.setTimeout(() => sfx("confirm"), 40); } };
   return (
-    <div>
+    <div className="settings-screen">
       <div className="row"><button onClick={onClose}>← Back</button><h2 style={{ margin: 0 }}>Settings</h2></div>
       <Panel title="Sound" accent="purple">
         <p className="muted small">Sound is optional and original (synthesised in your browser). The game is fully understandable without it. Maximum output is capped.</p>
