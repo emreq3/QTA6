@@ -153,19 +153,20 @@ for (const m of data.missions) {
     let first = true;
     await drivers[m.kind](p, m, { afterExecute: async () => { if (first) { first = false; await openAll(p); await audit("executed"); } } });
     await p.locator(".result-banner").waitFor({ timeout: 8000 }).catch(() => {});
+    await p.waitForTimeout(2200); // star / XP entrance animations of the result screen
     await openAll(p);
   });
 }
 screen("codex", async (p, audit) => {
   await btn(p, "Quantum Codex").click(); await p.getByRole("tab").first().waitFor();
   const n = await p.getByRole("tab").count();
-  for (let i = 0; i < n; i++) { await p.getByRole("tab").nth(i).click(); await openAll(p); await audit(`tab${i + 1}`); }
+  for (let i = 0; i < n; i++) { await p.getByRole("tab").nth(i).click(); await p.waitForTimeout(800); await openAll(p); await audit(`tab${i + 1}`); }
 });
 for (const [name, label] of [["settings", "Settings"], ["credits", "Credits"], ["sandbox", "Scientific Sandbox"], ["circuit-lab", /^Circuit Lab/], ["challenge", /^Challenge Mode/], ["share", "Share Game"]])
   screen(name, async (p) => { await btn(p, label).click(); await p.waitForTimeout(700); await openAll(p); });
 screen("quick-demo", async (p) => { await btn(p, /^Quick Demo/).click(); await p.getByRole("heading", { name: "Quick Demo", level: 2 }).waitFor(); await openAll(p); });
 screen("qphone", async (p, audit) => {
-  await btn(p, "Open Q-PHONE").click(); await p.waitForTimeout(300); await audit("home");
+  await btn(p, "Open Q-PHONE").click(); await p.locator(".qphone").waitFor(); await p.waitForTimeout(400); await audit("home");
   const labels = (await p.getByRole("group", { name: "Apps" }).getByRole("button").allInnerTexts()).map((l) => l.trim());
   for (const l of labels) {
     if (/map|codex/i.test(l)) continue;
@@ -174,7 +175,7 @@ screen("qphone", async (p, audit) => {
     await btn(p, "← Apps").click();
   }
 });
-screen("map-large-text", async (p) => { await btn(p, /^City Map$/).click(); await p.waitForTimeout(300); }, { settings: { text: "large" } });
+screen("map-large-text", async (p) => { await btn(p, /^City Map$/).click(); await p.getByRole("tab").first().waitFor(); await p.waitForTimeout(300); }, { settings: { text: "large" } });
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
