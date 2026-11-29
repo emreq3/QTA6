@@ -66,11 +66,11 @@ function probe() {
     // text-outside: the nearest box (the element itself counts) must contain the text
     if (!tr) continue;
     let box = el, inScroller = false;
-    for (; box && box !== document.body; box = box.parentElement) { const c = getComputedStyle(box); if (hasBox(c)) break; if (scrolls(c)) { inScroller = true; break; } }
+    for (; box && box !== document.body; box = box.parentElement) { const c = getComputedStyle(box); if (scrolls(c)) { inScroller = true; break; } if (hasBox(c)) break; }
     if (inScroller || !box || box === document.body) continue;
     const b = R(box);
     if (tr.left < b.left - T || tr.right > b.right + T || tr.top < b.top - 3 || tr.bottom > b.bottom + 3) push("text-outside", el, { text_box: rr(tr), box: rr(b), container: cssPath(box) });
-    if (tr.right > innerWidth + T || tr.left < -T) push("text-outside-viewport", el, { text_box: rr(tr), viewport: innerWidth });
+    if (tr.right > innerWidth + T || tr.left < -T) { let sc = false; for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (scrolls(getComputedStyle(a)) && R(a).right <= innerWidth + T) { sc = true; break; } if (!sc) push("text-outside-viewport", el, { text_box: rr(tr), viewport: innerWidth }); }
   }
 
   // sticks-out of cards, panels, metrics, buttons
