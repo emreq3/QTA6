@@ -1,0 +1,17 @@
+{
+  "checked_original_protected_files": 126,
+  "changed_original_protected_files": [],
+  "unchanged_since_migration_commit": [
+    ".github",
+    "pyproject.toml",
+    "requirements-lock.txt",
+    "frontend/package.json",
+    "frontend/package-lock.json",
+    "frontend/vite.config.ts",
+    "frontend/src/engine.ts",
+    "frontend/src/qsim.ts",
+    "frontend/src/store.tsx",
+    "frontend/src/progression.ts"
+  ],
+  "head": "630117dcebbf11dac90e98592054e3a62213a7f4"
+}

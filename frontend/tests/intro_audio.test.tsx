@@ -21,15 +21,15 @@ describe("opening sequence", () => {
   beforeEach(() => { localStorage.clear(); sessionStorage.clear(); vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] }); });
   afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); delete (window as unknown as { matchMedia?: unknown }).matchMedia; });
 
-  it("starts at once with no click wall: first the black studio screen without any button, then sound as an opt-in and a visible skip", async () => {
+  it("starts at once with no click wall: a single illustrated screen with sound opt-in and immediate skip", async () => {
     boot();
     expect(screen.getByRole("dialog", { name: /press any key or tap to skip/ })).toBeInTheDocument();
-    expect(document.querySelector(".studio svg[aria-label='GTU QOS GAMES presents']")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Turn sound on|Skip opening/ })).not.toBeInTheDocument(); // no buttons, menus or cards over the studio logo
+    expect(document.querySelector(".opening-brand svg")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Skip Intro" })).toBeInTheDocument();
     await pastStudio();
     expect(document.querySelector(".studio")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Turn sound on/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Skip opening/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Skip Intro/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Start with sound|Start silent/ })).not.toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem("qta6.settings") ?? "{}").muted ?? true).toBe(true); // silent unless the player opts in
   });
@@ -37,7 +37,7 @@ describe("opening sequence", () => {
   it("the Skip button reaches the menu immediately and the intro is not shown again in the same session", async () => {
     const { unmount } = boot();
     await pastStudio();
-    fireEvent.click(screen.getByRole("button", { name: /Skip opening/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Skip Intro/ }));
     expect(introDialog()).not.toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Main menu" })).toBeInTheDocument();
     expect(introSeen()).toBe(true);
@@ -133,12 +133,12 @@ describe("opening sequence", () => {
     expect(cancel).toHaveBeenCalled();
   });
 
-  it("the timeline is the 5 s studio screen, then four posters of one bar each at 90 BPM, in the order Bohr, Feynman, Bell, Shor (about 2.7 s each)", () => {
+  it("the timeline highlights four progress steps of one bar each at 90 BPM, in the order Bohr, Feynman, Bell, Shor (about 2.7 s each)", () => {
     expect(BAR_SECONDS).toBeCloseTo(2.6667, 3);
-    expect(STUDIO_SECONDS).toBe(5);
-    expect(OPENING_DURATION).toBeCloseTo(5 + 4 * BAR_SECONDS, 6);
+    expect(STUDIO_SECONDS).toBe(0);
+    expect(OPENING_DURATION).toBeCloseTo(4 * BAR_SECONDS, 6);
     expect(OPENING_SCENES.map((s) => s.id)).toEqual(["bohr", "feynman", "bell", "shor"]);
-    expect(OPENING_SCENES.map((s) => [+s.from.toFixed(3), +s.to.toFixed(3)])).toEqual([[5, 7.667], [7.667, 10.333], [10.333, 13], [13, 15.667]]);
+    expect(OPENING_SCENES.map((s) => [+s.from.toFixed(3), +s.to.toFixed(3)])).toEqual([[0, 2.667], [2.667, 5.333], [5.333, 8], [8, 10.667]]);
   });
 });
 

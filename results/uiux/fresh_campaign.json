@@ -1,0 +1,240 @@
+{
+ "base": "http://127.0.0.1:4173/",
+ "started": "2026-11-29T14:32:23.115Z",
+ "missions": {
+  "A1": {
+   "kind": "experiment",
+   "status": "PASS",
+   "ms": 2898,
+   "banner": "MISSION COMPLETE"
+  },
+  "A2": {
+   "kind": "experiment",
+   "status": "PASS",
+   "ms": 1392,
+   "banner": "MISSION COMPLETE"
+  },
+  "A3": {
+   "kind": "experiment",
+   "status": "PASS",
+   "ms": 2500,
+   "banner": "MISSION COMPLETE"
+  },
+  "A4": {
+   "kind": "repetition",
+   "status": "PASS",
+   "ms": 2914,
+   "banner": "MISSION COMPLETE"
+  },
+  "A5": {
+   "kind": "puzzle",
+   "status": "PASS",
+   "ms": 7685,
+   "banner": "MISSION COMPLETE"
+  },
+  "A7": {
+   "kind": "puzzle",
+   "status": "PASS",
+   "ms": 6528,
+   "banner": "MISSION COMPLETE"
+  },
+  "D1": {
+   "kind": "detection",
+   "status": "PASS",
+   "ms": 1761,
+   "banner": "MISSION COMPLETE"
+  },
+  "D2": {
+   "kind": "detection",
+   "status": "PASS",
+   "ms": 1487,
+   "banner": "MISSION COMPLETE"
+  },
+  "D3": {
+   "kind": "diagnosis",
+   "status": "PASS",
+   "ms": 1776,
+   "banner": "MISSION COMPLETE"
+  },
+  "D4": {
+   "kind": "detection",
+   "status": "PASS",
+   "ms": 1443,
+   "banner": "MISSION COMPLETE"
+  },
+  "D5": {
+   "kind": "detection",
+   "status": "PASS",
+   "ms": 1306,
+   "banner": "MISSION COMPLETE"
+  },
+  "D6": {
+   "kind": "detection",
+   "status": "PASS",
+   "ms": 1537,
+   "banner": "MISSION COMPLETE"
+  },
+  "D7": {
+   "kind": "triage",
+   "status": "PASS",
+   "ms": 2086,
+   "banner": "MISSION COMPLETE"
+  },
+  "D12": {
+   "kind": "portfolio",
+   "status": "PASS",
+   "ms": 1238,
+   "banner": "MISSION COMPLETE"
+  },
+  "M1": {
+   "kind": "mitigation",
+   "status": "PASS",
+   "ms": 926,
+   "banner": "MISSION COMPLETE"
+  },
+  "M2": {
+   "kind": "mitigation",
+   "status": "PASS",
+   "ms": 983,
+   "banner": "MISSION COMPLETE"
+  },
+  "M3": {
+   "kind": "mitigation",
+   "status": "PASS",
+   "ms": 1534,
+   "banner": "MISSION COMPLETE"
+  },
+  "M4": {
+   "kind": "mitigation",
+   "status": "PASS",
+   "ms": 1438,
+   "banner": "MISSION COMPLETE"
+  },
+  "M5": {
+   "kind": "mitigation",
+   "status": "PASS",
+   "ms": 997,
+   "banner": "MISSION COMPLETE"
+  },
+  "M6": {
+   "kind": "mitigation",
+   "status": "PASS",
+   "ms": 1445,
+   "banner": "MISSION COMPLETE"
+  },
+  "M11": {
+   "kind": "portfolio",
+   "status": "PASS",
+   "ms": 1285,
+   "banner": "MISSION COMPLETE"
+  },
+  "M12": {
+   "kind": "portfolio",
+   "status": "PASS",
+   "ms": 817,
+   "banner": "MISSION COMPLETE"
+  },
+  "C1": {
+   "kind": "repetition",
+   "status": "PASS",
+   "ms": 1211,
+   "banner": "MISSION COMPLETE"
+  },
+  "C2": {
+   "kind": "decoding",
+   "status": "PASS",
+   "ms": 1581,
+   "banner": "MISSION COMPLETE"
+  },
+  "C3": {
+   "kind": "decoding",
+   "status": "PASS",
+   "ms": 1484,
+   "banner": "MISSION COMPLETE"
+  },
+  "C4": {
+   "kind": "decoding",
+   "status": "PASS",
+   "ms": 2640,
+   "banner": "MISSION COMPLETE"
+  },
+  "C5": {
+   "kind": "decoding",
+   "status": "PASS",
+   "ms": 1761,
+   "banner": "MISSION COMPLETE"
+  },
+  "C6": {
+   "kind": "distance",
+   "status": "PASS",
+   "ms": 1028,
+   "banner": "MISSION COMPLETE"
+  },
+  "C7": {
+   "kind": "decoding",
+   "status": "PASS",
+   "ms": 1669,
+   "banner": "MISSION COMPLETE"
+  },
+  "C8": {
+   "kind": "decoding",
+   "status": "PASS",
+   "ms": 1560,
+   "banner": "MISSION COMPLETE"
+  },
+  "O1": {
+   "kind": "optimization",
+   "status": "PASS",
+   "ms": 673,
+   "banner": "MISSION COMPLETE"
+  },
+  "O2": {
+   "kind": "drift",
+   "status": "PASS",
+   "ms": 525,
+   "banner": "MISSION COMPLETE"
+  },
+  "O3": {
+   "kind": "optimization",
+   "status": "PASS",
+   "ms": 917,
+   "banner": "MISSION COMPLETE"
+  },
+  "O4": {
+   "kind": "joint",
+   "status": "PASS",
+   "ms": 447,
+   "banner": "MISSION COMPLETE"
+  },
+  "O5": {
+   "kind": "optimization",
+   "status": "PASS",
+   "ms": 837,
+   "banner": "MISSION COMPLETE"
+  },
+  "O7": {
+   "kind": "optimization",
+   "status": "PASS",
+   "ms": 661,
+   "banner": "MISSION COMPLETE"
+  },
+  "N1": {
+   "kind": "integrated",
+   "status": "PASS",
+   "ms": 1946,
+   "banner": "NETWORK RESTORED"
+  }
+ },
+ "issues": [],
+ "totals": {
+  "completed_in_save": 37,
+  "states_scanned_for_raw_latex": 130,
+  "raw_latex_states": 0,
+  "missions": 37,
+  "passed": 37,
+  "failed": 0,
+  "campaign_complete_screen": true,
+  "seconds": 78.044
+ },
+ "finished": "2026-11-29T14:33:41.160Z"
+}

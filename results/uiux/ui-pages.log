@@ -1,0 +1,26 @@
+  ✓ the page answers 200 — status 200
+  ✓ the cinematic opening plays first (no menu behind it)
+  ✓ pressing Escape skips the opening at once (it is really gone, not only hidden) — 1 press
+  ✓ skipping the opening reaches the main menu
+  ✓ the main menu offers Play and Quick Demo
+  ✓ document title is the game's — QTA6 — Quantum City
+  ✓ deep link #/city opens the city map — QTA6 — Quantum City: City map
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ reloading on #/city stays on the city map (no 404)
+  ✓ deep link #/demo opens the Quick Demo — QTA6 — Quantum City: City map
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ deep link #/lab opens the Circuit Lab — QTA6 — Quantum City: Circuit Lab
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ deep link #/codex opens the Quantum Codex — QTA6 — Quantum City: Quantum Codex
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ deep link #/sandbox opens the Sandbox — QTA6 — Quantum City: Scientific sandbox
+  ✓   … and its content is there (not stuck on "Loading…")
+  ✓ the Sandbox says honestly that no backend is reachable (static hosting)
+  ✓ a link to the final mission N1 does not skip the unlock chain (stays on the map, says locked)
+  ✓ an unknown path shows the game's own 404 page with a link back — status 404
+  ✓ a plain path /city is forwarded to #/city (needs a *.github.io host name: checked in the simulated and the live run) — skipped for the local socket server
+  ✓ data/campaign.json is served and parses — status 200, 37 missions, content-encoding: none visible to the page
+  ✓ no failed request (other than the deliberate 404 probes)
+  ✓ no uncaught error and no console error
+
+chromium (local Pages-like server): 24/24 checks passed

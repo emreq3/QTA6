@@ -19,7 +19,7 @@ export function Metric({ label, value, hint, tone }: { label: string; value: Rea
   return (
     <div className={`metric ${tone ?? ""}`} title={hint}>
       <div className="mv">{value}</div>
-      <div className="ml">{label.includes("$") ? <ScientificText text={label} /> : label}{hint && <span className="sr-only"> ({hint})</span>}</div>
+      <div className="metric-label">{label.includes("$") ? <ScientificText text={label} /> : label}{hint && <span className="sr-only"> ({hint})</span>}</div>
     </div>
   );
 }
